@@ -345,14 +345,22 @@ const blocks=[
  ['事故树综合题','同一道供水题，从画树算到临界重要度。',[19,20,67,21,22,23,24,25,26]],
  ['油库与重大危险源','划单元 → 辨识 → 分级 → 选评价方法',[12,13,14,15,16,17,18]],
  ['指数评价','道化法 → 蒙德法 → 快速排序 → 计算与辨析',[27,28,35,29,30,34,31,32,33]],
- ['安全预测','组成与原则 → 默画十步骤 → 选择方法',[36,37,38,39]],
- ['决策计算','先辨方法，再做加权评分和决策树。',[79,80,81]]
 ];
 const bundled=blocks.flatMap(b=>b[2].map(i=>order[i-1]));
 const paused=new Set((load('sse-paused-v1').ids||[]).filter(i=>order.includes(i)&&!bundled.includes(i)));
 Object.assign(titles,{small:'小知识点',big:'大题专题',later:'稍后背',all:'全部题目'});
 blocks.forEach(([t,s,ns],i)=>{titles['block'+i]=t;sets['block'+i]=ns.map(j=>order[j-1])});
 sets.big=bundled;
+sets.sequence=[36,37,38,39,79,80,81].map(i=>order[i-1]);
+titles.sequence='预测与决策';
+function shortHead(n){
+ const chaptersShort=[[7,'绪论'],[36,'安全预测'],[40,'危险源与控制原则'],[42,'系统与安全工程'],[51,'安全评价'],[56,'系统工程原理'],[68,'事故与危险控制'],[76,'安全决策'],[79,'决策计算'],[82,'评价与补漏']];
+ const part=id=>chaptersShort.filter(([i])=>i<=Number(serial(id))).at(-1);
+ const prev=group[group.indexOf(n)-1];
+ if(prev&&part(prev)===part(n))return '';
+ const run=group.filter(id=>part(id)===part(n));
+ return '<div class="routeHead"><b>'+part(n)[1]+'</b><small>'+run.length+' 题</small></div>'
+}
 function smallSet(){return order.filter(n=>!bundled.includes(n)&&!paused.has(n))}
 function firstSmall(){const a=smallSet();return a.find(n=>!state[n])||a.find(n=>state[n]!=2)||a[0]}
 function pauseBtn(n){return bundled.includes(n)?'':btn('pause:'+n,paused.has(n)?'放回小题':'稍后背','','hold')}
@@ -375,7 +383,8 @@ function choices(){
  if(mode==='recall')return '';
  if(scope==='big')return '<div class="bundleList">'+blocks.map(([t,s,ns],i)=>btn('scope:block'+i,'<b>'+pad(i+1)+'　'+t+'</b><small>'+ns.filter(j=>state[order[j-1]]==2).length+' / '+ns.length+'</small>','','bundleBtn')).join('')+'</div>';
  if(String(scope).startsWith('block'))return '<div class="bundle">'+btn('scope:big','所有专题','left')+'　'+blocks[+scope.slice(5)][1]+'</div>';
- if(scope==='small')return '<div class="miniNav">'+btn('scope:big','大题专题 · '+blocks.length+' 组','notes')+btn('scope:later','稍后背 · '+paused.size,'flag')+btn('sync','复制进度链接')+'</div>';
+ if(scope==='small')return '<div class="miniNav">'+btn('scope:sequence','连背预测与决策','notes')+btn('sync','复制进度链接')+'</div>';
+ if(scope==='sequence')return btn('scope:small','回到小知识点','left');
  if(scope==='later')return btn('scope:small','回到小知识点','left');
  return ''
 }
@@ -396,7 +405,11 @@ function navButton(k,t,ic='',count=''){return btn('scope:'+k,(ic?'':'<span class
 function nav(){
  let completed=getSet('done').length, later=getSet('wrong').length;
  $('modes').innerHTML=[['read','速背','read'],['mask','遮词','mask'],['recall','背诵','focus'],['quiz','模拟卷','test']].map(([k,l,i])=>btn('mode:'+k,l,i,mode==k?'on':'')).join('');
- $('navlinks').innerHTML=[['small','read'],['big','notes'],['later','flag'],['all','all'],['first','notes'],['key','star'],['weak','weak'],['wrong','flag']].map(([k,i])=>navButton(k,titles[k],i,k=='first'?'':getSet(k).length)).join('')+'<div class="caption">章节目录</div>'+chapters.slice(1).map((t,j)=>navButton(j+1,t,'',getSet(j+1).length)).join('')+'<div class="caption">专项练习</div>'+navButton('calc','计算与应用','mask',sets.calc.length)+navButton('sheet','题单回练','notes','13 页')+btn('mode:src','老师原话','src','navitem '+(mode=='src'?'active':''))+navButton('done','已掌握','done',completed);
+ const links=items=>items.map(([k,i])=>navButton(k,titles[k],i,k=='first'?'':getSet(k).length)).join('');
+ $('navlinks').innerHTML=links([['small','read'],['big','notes'],['all','all']])+
+ '<div class="caption">我的进度</div>'+links([['later','flag'],['wrong','weak'],['done','done']])+
+ '<div class="caption">章节目录</div>'+chapters.slice(1).map((t,j)=>navButton(j+1,t,'',getSet(j+1).length)).join('')+
+ '<div class="caption">专项练习</div>'+links([['sequence','right'],['calc','mask'],['first','notes'],['key','star'],['weak','weak']])+navButton('sheet','题单回练','notes','13 页')+btn('mode:src','老师原话','src','navitem '+(mode=='src'?'active':''));
  $('progress').innerHTML='<div class="spread"><small>整课进度</small><span class="num">'+completed+' / 87</span></div><div class="track"><b style="width:'+completed/87*100+'%"></b></div><div class="spread"><small>'+later+' 待回练</small><small>'+Math.round(completed/87*100)+'% 已掌握</small></div>';
  $('tools').innerHTML=btn('size','','fontsize','iconbtn','切换正文字号')+btn('print','','print','iconbtn print','打印当前范围')+btn('resume','接着背','right','solid')
 }
@@ -752,6 +765,7 @@ function routeBar(){
  return '<div class="routeBar">'+stages.slice(0,scope=='key'?5:8).map(([name,reason,ns],i)=>btn('jump:'+ns[0],'<b>'+pad(i+1)+'</b>'+name+'<small>'+ns.filter(n=>state[n]==2).length+'/'+ns.length+'</small>','','routeLink',reason)).join('')+'</div>'
 }
 function stageInfo(n){
+ if(['small','sequence'].includes(scope)&&mode!=='recall')return shortHead(n);
  if(scope==='big'&&mode!=='recall')return blockHead(n);if(!['all','key'].includes(scope))return '';
  const k=stages.findIndex(t=>t[2].includes(n)),[name,reason,ns]=stages[k];
  if(mode!='recall'&&ns[0]!=n)return '';
@@ -817,7 +831,7 @@ function render(move=true){
  let heading=scope=='search'?'“'+kw+'”':title(),sub=mode=='recall'?'闭卷背诵':mode=='mask'?'关键词填空':'速背';
  const breadcrumb='<div class="crumb"><span>'+sub+'</span> / '+(scope=='search'?'搜索':title())+'<span class="end">'+(scope=='sheet'?'<select id="pageNo" aria-label="题单页码">'+Object.keys(sheets).map(v=>'<option value="'+v+'" '+(v==sheet?'selected':'')+'>题单第 '+v+' 页</option>').join('')+'</select>':'')+(mode=='mask'?btn('full',full?'重新遮词':'全部揭晓'):mode=='recall'?btn('prev','上一题','left'):btn('goRecall','从这里背','focus'))+(group.length?'<select id="picker" aria-label="跳至题目"><option value="">跳至题目</option>'+group.map(i=>'<option value="'+i+'">'+serial(i)+' '+esc(card(i).name)+'</option>').join('')+'</select>':'')+'</span></div>';
  let count=mode=='recall'?pad(group.indexOf(active)+1)+'<small>/ '+group.length+'</small>':group.length+'<small>题</small>';
- const kicker=scope=='all'?'8 组 · 按复习优先级排列':scope=='key'?'建议顺序　/　先练前五组':Number(scope)?'第 '+pad(scope)+' 章　/　'+sub:scope=='weak'?'第一批闭卷　/　4 处漏答':sub+'　/　安全系统工程';
+ const kicker=scope==='small'?'按原题号顺序 · 大题另列':scope==='big'?'四个专题 · 集中复习':scope=='all'?'8 组 · 按复习优先级排列':scope=='key'?'建议顺序　/　先练前五组':Number(scope)?'第 '+pad(scope)+' 章　/　'+sub:scope=='weak'?'第一批闭卷　/　4 处漏答':sub+'　/　安全系统工程';
  const content=group.length?(mode=='recall'?stageInfo(active)+recall():(['all','key'].includes(scope)?'<details class="contents"><summary>分组目录</summary>'+routeBar()+btn('sync','复制进度链接')+'<small>　换设备打开，仅补充未标记的题，保留已有进度。链接含题号和状态，不含笔记。</small></details>':'')+group.map(entry).join('')+'<div class="below spread">'+btn('top','回到开头','left')+btn('restart','从头复测','focus','solid')+'</div>'):'<div class="empty"><h2>'+(scope==='later'?'暂时没有搁置的题目':scope==='small'?'小题都已移到「稍后背」':scope=='wrong'?'没有待回练的题目':scope=='done'?'还没有标记已掌握的题目':'未找到相关题目')+'</h2><p class="muted">'+(scope=='wrong'?'在讲义中点「再练」，下次集中复习。':'试试从全部考点选择。')+'</p>'+btn('scope:all','全部考点','read','solid')+'</div>';
  $('main').innerHTML=breadcrumb+'<div class="layout"><div class="sheet">'+head(heading,kicker,count)+choices()+content+'</div><aside id="rail" class="rightcol"></aside></div>';rail()
  }
@@ -906,7 +920,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{if(e.target.id=='picker'&&e.target.value){jump(+e.target.value);e.target.value=''}if(e.target.id=='pageNo'){sheet=+e.target.value;change('sheet')}})
 $('find').oninput=e=>{
- kw=e.target.value.trim();mode='read';scope=kw?'search':'all';active=getSet(scope)[0]||1;
+ kw=e.target.value.trim();mode='read';scope=kw?'search':'small';active=getSet(scope)[0]||1;
  let open=document.body.classList.contains('menu');render();if(open){document.body.classList.add('menu');$('find').focus()}
 }
 $('find').onkeydown=e=>{if(e.key=='Enter'){document.body.classList.remove('menu');$('find').blur()}}
