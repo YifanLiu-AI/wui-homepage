@@ -318,6 +318,19 @@ dialog.enlarge{padding:0;border:0;border-radius:10px;max-width:98vw;max-height:9
 .entry .foot,.entry .foot .right,.flashbar{flex-wrap:wrap}
 @media(max-width:600px){.bundleList{grid-template-columns:1fr}.miniNav{gap:3px}.miniNav button{font-size:13px;padding:6px}}
 @media print{.miniNav,.bundleList,.bundle button{display:none}}
+.plink,.bundleBtn,a.qno,.partRow{color:inherit;text-decoration:none}
+.plink:hover,a.qno:hover,.partRow:hover,.bundleBtn:hover{color:var(--jade);text-decoration:underline}
+.miniNav .plink,.partTools .plink,.bundle .plink{color:var(--jade);font-size:15px;align-self:center;padding:4px 7px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 26px}
+.partRow{display:flex;justify-content:space-between;align-items:center;position:relative;border:1px solid var(--edge);border-radius:10px;overflow:hidden;gap:6px;padding:13px 14px;font-size:16px}
+.partRow i{position:absolute;bottom:0;left:0;height:3px;background:var(--jade)}
+.partRow small{white-space:nowrap;font-size:12px;color:var(--sub)}
+.partTools,.numbers{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.numbers{background:var(--pane);border-radius:10px;padding:11px 15px;justify-content:space-around;font-size:14px}
+.numbers b{font-size:17px;margin-left:3px}
+.numbers span:first-child b{color:var(--jade)}
+@media(max-width:780px){.shelf{grid-template-columns:1fr}.numbers{padding:9px 3px;gap:2px}.numbers span{font-size:13px}}
+@media print{.partTools,#groupStats{display:none}}
 </style></head>
 <body>
 <header><div class="row"><button class="mobile iconbtn" id="menu" aria-label="目录" data-do="menu"></button><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#dc492e"/><path d="M7 11 16 7l9 4-9 4zM7 16l9 4 9-4M7 21l9 4 9-4" stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>安全系统工程<small>2026 秋 · 期末复习</small></div></div>
@@ -354,12 +367,11 @@ sets.big=bundled;
 sets.sequence=[36,37,38,39,79,80,81].map(i=>order[i-1]);
 titles.sequence='预测与决策';
 function shortHead(n){
- const chaptersShort=[[7,'绪论'],[36,'安全预测'],[40,'危险源与控制原则'],[42,'系统与安全工程'],[51,'安全评价'],[56,'系统工程原理'],[68,'事故与危险控制'],[76,'安全决策'],[79,'决策计算'],[82,'评价与补漏']];
- const part=id=>chaptersShort.filter(([i])=>i<=Number(serial(id))).at(-1);
+ const part=partOf;
  const prev=group[group.indexOf(n)-1];
  if(prev&&part(prev)===part(n))return '';
  const run=group.filter(id=>part(id)===part(n));
- return '<div class="routeHead"><b>'+part(n)[1]+'</b><small>'+run.length+' 题</small></div>'
+ return '<div class="routeHead"><b>'+pageLink(part(n)[2],part(n)[1]+' ↗')+'</b><small>'+run.length+' 题</small></div>'
 }
 function smallSet(){return order.filter(n=>!bundled.includes(n)&&!paused.has(n))}
 function firstSmall(){const a=smallSet();return a.find(n=>!state[n])||a.find(n=>state[n]!=2)||a[0]}
@@ -377,18 +389,66 @@ function blockHead(n){
  const j=blocks.findIndex(b=>order[b[2][0]-1]===n);
  if(j<0)return '';
  const [t,s,ns]=blocks[j];
- return '<div class="bundle"><b>'+pad(j+1)+'　'+t+'</b>'+btn('scope:block'+j,'单独背这组','right')+'<div>'+s+'</div></div>'
+ return '<div class="bundle"><b>'+pad(j+1)+'　'+t+'</b>'+pageLink('block'+j,'单独背这组 ↗')+'<div>'+s+'</div></div>'
 }
 function choices(){
  if(mode==='recall')return '';
- if(scope==='big')return '<div class="bundleList">'+blocks.map(([t,s,ns],i)=>btn('scope:block'+i,'<b>'+pad(i+1)+'　'+t+'</b><small>'+ns.filter(j=>state[order[j-1]]==2).length+' / '+ns.length+'</small>','','bundleBtn')).join('')+'</div>';
+ if(partTools())return partTools();
+ if(scope==='big')return '<div class="bundleList">'+blocks.map(([t,s,ns],i)=>pageLink('block'+i,'<b>'+pad(i+1)+'　'+t+'</b><small>'+ns.filter(j=>state[order[j-1]]==2).length+' / '+ns.length+'</small>','bundleBtn')).join('')+'</div>';
  if(String(scope).startsWith('block'))return '<div class="bundle">'+btn('scope:big','所有专题','left')+'　'+blocks[+scope.slice(5)][1]+'</div>';
- if(scope==='small')return '<div class="miniNav">'+btn('scope:sequence','连背预测与决策','notes')+btn('sync','复制进度链接')+'</div>';
+ if(scope==='small')return '<div class="miniNav">'+pageLink('directory','分块目录 ↗')+btn('scope:sequence','连背预测与决策','notes')+btn('sync','复制进度链接')+'</div>';
  if(scope==='sequence')return btn('scope:small','回到小知识点','left');
  if(scope==='later')return btn('scope:small','回到小知识点','left');
  return ''
 }
 scope='small';active=firstSmall()||1;
+const sections=[[7,'绪论','intro'],[36,'安全预测','prediction'],[40,'危险源与控制原则','control'],[42,'系统与安全工程','systems'],[51,'安全评价','evaluation'],[56,'系统工程原理','principles'],[68,'事故与危险控制','accidents'],[76,'安全决策','decision'],[79,'决策计算','decision-math'],[82,'评价与补漏','review']];
+const partOf=n=>sections.filter(([i])=>i<=Number(serial(n))).at(-1);
+const routes=new Map(),indexGroups=[];
+function register(k,path,label,ns){
+ routes.set(String(k),path);if(label)titles[k]=label;if(ns)sets[k]=ns
+}
+for(const k of ['small','all','big','sequence','first','key','calc','later','done','weak','wrong'])register(k,k);
+register('directory','index','分块目录',order);
+sections.forEach(([i,t,k])=>register(k,k,t,order.filter(n=>!bundled.includes(n)&&partOf(n)[2]===k)));
+blocks.forEach((b,i)=>register('block'+i,['methods','fta','oil','indices'][i]));
+chapters.slice(1).forEach((t,i)=>register(String(i+1),'chapter-'+(i+1),t));
+stages.forEach(([t,_,ns],i)=>register('stage'+i,'group-'+(i+1),t,ns));
+order.forEach(n=>register('q'+serial(n),'q'+serial(n),'第 '+serial(n)+' 题 · '+card(n).name,[n]));
+indexGroups.push(['小知识点',sections.map(a=>a[2])],['大题专题',blocks.map((_,i)=>'block'+i)],['分章复习',chapters.slice(1).map((_,i)=>String(i+1))],['原复习顺序',stages.map((_,i)=>'stage'+i)]);
+const pagePath=k=>'?part='+routes.get(String(k));
+const pageLink=(k,t,cls='plink')=>'<a class="'+cls+'" href="'+pagePath(k)+'">'+t+'</a>';
+function routeStart(){
+ if(typeof location==='undefined')return;
+ const path=new URLSearchParams(location.search).get('part');
+ const k=[...routes.keys()].find(k=>routes.get(k)===path);
+ scope=k||'small';active=scope==='small'?firstSmall()||1:getSet(scope)[0]||1;
+}
+function updateAddress(){
+ document.title=(title()||'复习讲义')+' · 安全系统工程';
+ if(typeof location==='undefined'||!routes.has(String(scope)))return;
+ try{const path=pagePath(scope);if(location.search!==path&&!(scope==='small'&&!location.search))history.pushState(null,'',path)}catch{}
+}
+function directory(){
+ return '<div class="sheet solo">'+head('分块目录','安全系统工程 · 独立复习页','87<small>题</small>')+indexGroups.map(([name,ks])=>'<h2>'+name+'</h2><div class="shelf">'+ks.map(k=>{
+ const a=getSet(k),done=a.filter(n=>state[n]==2).length;
+ return pageLink(k,'<b>'+titles[k]+'</b><small>'+done+' / '+a.length+' 已掌握　↗</small><i style="width:'+done/a.length*100+'%"></i>','partRow')
+ }).join('')+'</div>').join('')+'</div>'
+}
+function stats(){
+ const done=group.filter(n=>state[n]==2).length,again=group.filter(n=>state[n]==1).length;
+ return '<div class="numbers"><span>已掌握 <b>'+done+'</b></span><span>待回练 <b>'+again+'</b></span><span>未标记 <b>'+(group.length-done-again)+'</b></span></div>'
+}
+function partTools(){
+ if(!routes.has(String(scope))||['big','small','all','wrong','done','later'].includes(scope))return '';
+ return '<div class="partTools">'+pageLink('directory','‹ 分块目录')+btn('copyPart','复制本页链接')+'</div><div id="groupStats">'+stats()+'</div>'
+}
+window.addEventListener('popstate',()=>{mode='read';kw='';$('find').value='';routeStart();render()});
+window.addEventListener('pageshow',e=>{if(e.persisted){state=load(storeKey);notes=load(prefs).notes||{};render(false)}});
+window.addEventListener('storage',e=>{
+ if(e.key===storeKey){state=load(storeKey);if(mode==='read'&&document.activeElement?.tagName!=='TEXTAREA')render(false)}
+ if(e.key===prefs&&document.activeElement?.id!=='note')notes=load(prefs).notes||{};
+});
 
 function getSet(k){
  if(k==='small')return smallSet();
@@ -405,8 +465,8 @@ function navButton(k,t,ic='',count=''){return btn('scope:'+k,(ic?'':'<span class
 function nav(){
  let completed=getSet('done').length, later=getSet('wrong').length;
  $('modes').innerHTML=[['read','速背','read'],['mask','遮词','mask'],['recall','背诵','focus'],['quiz','模拟卷','test']].map(([k,l,i])=>btn('mode:'+k,l,i,mode==k?'on':'')).join('');
- const links=items=>items.map(([k,i])=>navButton(k,titles[k],i,k=='first'?'':getSet(k).length)).join('');
- $('navlinks').innerHTML=links([['small','read'],['big','notes'],['all','all']])+
+ const links=items=>items.map(([k,i])=>navButton(k,titles[k],i,k=='first'?'':k==='directory'?'↗':getSet(k).length)).join('');
+ $('navlinks').innerHTML=links([['small','read'],['directory','all'],['big','notes'],['all','all']])+
  '<div class="caption">我的进度</div>'+links([['later','flag'],['wrong','weak'],['done','done']])+
  '<div class="caption">章节目录</div>'+chapters.slice(1).map((t,j)=>navButton(j+1,t,'',getSet(j+1).length)).join('')+
  '<div class="caption">专项练习</div>'+links([['sequence','right'],['calc','mask'],['first','notes'],['key','star'],['weak','weak']])+navButton('sheet','题单回练','notes','13 页')+btn('mode:src','老师原话','src','navitem '+(mode=='src'?'active':''));
@@ -754,7 +814,7 @@ function longAnswer(c){
 }
 function hasMemo(n){return [4,7,10,11,17,19,22,37,39,49,58].includes(n);
 }
-function meta(c){return '<span class="qno num">'+serial(c.id)+'</span>'}
+function meta(c){return pageLink('q'+serial(c.id),serial(c.id),'qno num')}
 function evidence(c){return '<div class="evidence" id="e'+c.id+'" hidden>'+(c.tip?'<b>辨析</b>　'+esc(c.tip)+'<br>':'')+esc(c.src)+(c.paper.length?'　题单第 '+c.paper.join('、')+' 页':'')+(c.quote?'<br>课堂转写　'+esc(c.quote):'')+'</div>'}
 function actions(c){const n=c.id;return '<div class="foot">'+(mode=='mask'||!reading(c).chant?btn('hint:'+n,mode=='mask'?'提示':'联想','bulb',''):'')+btn('cite:'+n,'辨析与出处','src','')+'<div class="right">'+pauseBtn(n)+btn('later:'+n,'再练','flag',state[n]==1?'on1':'')+btn('know:'+n,'掌握','ok',state[n]==2?'on2':'')+'</div></div><div id="h'+n+'" class="memory" hidden>'+esc(reminder(c))+'</div>'+evidence(c)}
 function inlineGraphic(n){
@@ -769,7 +829,7 @@ function stageInfo(n){
  if(scope==='big'&&mode!=='recall')return blockHead(n);if(!['all','key'].includes(scope))return '';
  const k=stages.findIndex(t=>t[2].includes(n)),[name,reason,ns]=stages[k];
  if(mode!='recall'&&ns[0]!=n)return '';
- return '<div class="routeHead"><b>第 '+(k+1)+' 组　'+name+'</b><small>顺序 '+pad(order.indexOf(ns[0])+1)+'–'+pad(order.indexOf(ns.at(-1))+1)+'</small>'+'</div>'
+ return '<div class="routeHead"><b>第 '+(k+1)+' 组　'+pageLink('stage'+k,name+' ↗')+'</b><small>顺序 '+pad(order.indexOf(ns[0])+1)+'–'+pad(order.indexOf(ns.at(-1))+1)+'</small>'+'</div>'
 }
 function entry(n){let c=card(n);return stageInfo(n)+'<section id="q'+n+'" data-n="'+n+'" class="entry '+(n==active?'current':'')+'">'+headline(c)+answer(c)+actions(c)+'</section>'}
 function art(content,h=164){return '<figure class="visual"><svg viewBox="0 0 300 '+h+'" role="img" aria-label="考点示意图" font-family="system-ui,sans-serif" font-size="12" fill="#232323">'+content+'</svg></figure>'}
@@ -825,7 +885,7 @@ function grade(){let vals=Object.values(scores);$('grade').textContent='已评 '
 function render(move=true){
  document.body.classList.remove('menu');document.documentElement.style.setProperty('--text',size+'px');
  group=getSet(scope);if(!group.includes(active))active=group[0]||1;
- nav();if(mode=='quiz'){$('main').innerHTML=paper();grade()}
+ updateAddress();nav();if(scope==='directory'&&mode==='read'){$('main').innerHTML=directory();if(move)window.scrollTo(0,0);return}if(mode=='quiz'){$('main').innerHTML=paper();grade()}
  else if(mode=='src')$('main').innerHTML='<div class="sheet solo"><section>'+course.sources+'</section></div>';
  else {
  let heading=scope=='search'?'“'+kw+'”':title(),sub=mode=='recall'?'闭卷背诵':mode=='mask'?'关键词填空':'速背';
@@ -849,10 +909,10 @@ function jump(n){
  if(mode=='recall'){active=n;hinted=solution=false;render()}else{setActive(n);scrollToCard(n)}
 }
 function next(delta){if(group.length)jump(group[(group.indexOf(active)+delta+group.length)%group.length])}
-function change(k){scope=k;active=(k==='small'?firstSmall():getSet(k)[0])||1;kw='';$('find').value='';if(['quiz','src'].includes(mode))mode='read';full=solution=hinted=false;render()}
+function change(k){if(k==='directory')mode='read';scope=k;active=(k==='small'?firstSmall():getSet(k)[0])||1;kw='';$('find').value='';if(['quiz','src'].includes(mode))mode='read';full=solution=hinted=false;render()}
 function mark(n,v){
  let old=state[n],target=group[(group.indexOf(n)+1)%group.length],pos=$('q'+n)?.getBoundingClientRect().top;
- state[n]=old==v&&mode!='recall'?0:v;save();
+ state[n]=old==v&&mode!='recall'?0:v;save();if($('groupStats'))$('groupStats').innerHTML=stats();
  if(scope=='wrong'||scope=='done'){
  const after=getSet(scope);if(!after.includes(n)){
  let anchor=$('q'+target)?.getBoundingClientRect().top;active=after.includes(target)?target:after[0]||1;solution=hinted=false;render(false);
@@ -869,9 +929,9 @@ document.addEventListener('click',e=>{
  const d=document.createElement('dialog');d.className='enlarge';
  d.append(b.querySelector('img').cloneNode());d.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();return
  }
- if(op=='sync'){
- const link=progressLink();
- try{navigator.clipboard.writeText(link).then(()=>msg('进度链接已复制，在另一台设备打开即可'),()=>prompt('复制进度链接',link))}catch{prompt('复制进度链接',link)}return
+ if(op=='sync'||op=='copyPart'){
+ const link=op==='sync'?progressLink():'https://wui.me/sse/'+pagePath(scope);
+ try{navigator.clipboard.writeText(link).then(()=>msg(op==='sync'?'进度链接已复制，在另一台设备打开即可':'已复制本页链接'),()=>prompt('复制链接',link))}catch{prompt('复制链接',link)}return
  }
  if(op=='revise'||op=='original'){
  let c=card(n),prev=revised[n];
@@ -895,7 +955,7 @@ document.addEventListener('click',e=>{
  }
  if(op=='menu'){document.body.classList.toggle('menu');return}
  if(op=='scope')return change(k);
- if(op=='mode'){mode=k;solution=hinted=full=false;render();return}
+ if(op=='mode'){if(scope==='directory')scope='small';mode=k;solution=hinted=full=false;render();return}
  if(op=='gap'){b.classList.toggle('closed');b.setAttribute('aria-label',b.classList.contains('closed')?'显示关键词':b.textContent);return}
  if(op=='top'){window.scrollTo(0,0);setActive(group[0]);return}
  if(op=='full'){full=!full;document.querySelectorAll('.gap').forEach(t=>{t.classList.toggle('closed',!full);t.setAttribute('aria-label',full?t.textContent:'显示关键词')});b.textContent=full?'重新遮词':'全部揭晓';rail();return}
@@ -909,7 +969,7 @@ document.addEventListener('click',e=>{
  if(op=='solution'){solution=true;render(false);let a=document.querySelector('.atlas');if(a&&a.getBoundingClientRect().top>innerHeight-180)a.scrollIntoView({block:'start'});return}
  if(['resume','goRecall','restart'].includes(op)){
  if(!group.length){scope='small';group=smallSet();$('find').value='';kw=''}
- if(op=='resume'){if(['quiz','src'].includes(mode)||scope==='search')scope='small';kw='';$('find').value='';let a=getSet(scope);if(!a.length)return change('small');active=scope==='small'?firstSmall():a.find(i=>state[i]!=2)||a[0]}if(op=='restart')active=group[0]
+ if(op=='resume'){if(scope==='directory')scope='small';if(['quiz','src'].includes(mode)||scope==='search')scope='small';kw='';$('find').value='';let a=getSet(scope);if(!a.length)return change('small');active=scope==='small'?firstSmall():a.find(i=>state[i]!=2)||a[0]}if(op=='restart')active=group[0]
  mode='recall';hinted=solution=false;render()
  }
 })
@@ -935,14 +995,14 @@ document.addEventListener('keydown',e=>{
 })
 window.addEventListener('scroll',()=>{
  clearTimeout(readingID);readingID=setTimeout(()=>{
- if(!['read','mask'].includes(mode)||!group.length||document.activeElement.id=='note'||document.activeElement.tagName=='TEXTAREA')return;
+ if(scope==='directory'||!['read','mask'].includes(mode)||!group.length||document.activeElement.id=='note'||document.activeElement.tagName=='TEXTAREA')return;
  let line=innerWidth<=760?220:194,last=group[0];if(innerWidth<=760&&$('rail')?.getBoundingClientRect().top<innerHeight)return;
  for(let n of group){let box=$('q'+n);if(!box||box.getBoundingClientRect().top>line)break;last=n}
  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3&&innerWidth>760)last=group.at(-1);
  setActive(last)
  },95)
 },{passive:true})
-resumeLink();$('menu').innerHTML=icon('menu');$('searchBox').insertAdjacentHTML('afterbegin',icon('search'));render()
+routeStart();resumeLink();$('menu').innerHTML=icon('menu');$('searchBox').insertAdjacentHTML('afterbegin',icon('search'));render()
 
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#study=')){mode='read';scope='all';resumeLink();render()}})
 
