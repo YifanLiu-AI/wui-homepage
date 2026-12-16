@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>安全系统工程 · 复习讲义</title>
+<style>
+:root{--ink:#202124;--sub:#686a71;--quiet:#797b82;--line:#e5e5e7;--red:#c9422c;--warm:#fff0ea;--gold:#ffeb9c;--canvas:#f6f6f7;--paper:#fff;--gray:#ededf0;--green:#07785a;--text:16px;--side:236px;--top:62px}
+*{box-sizing:border-box}body{margin:0;font:14px/1.52 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;padding:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,color .15s}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #498de0;outline-offset:2px}button:hover:not(:disabled){color:var(--red)}[hidden]{display:none!important}p,h1,h2,h3,h4,figure{margin:0}svg{display:block;max-width:100%}.ico{width:17px;height:17px;flex-shrink:0;vertical-align:middle;display:inline-block}.num,output,kbd{font:500 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.row,header,.brand,.tools,.switch,.titlebar,.foot,.meta,.spread,.crumb{display:flex;align-items:center;gap:9px}.spread,.titlebar,.foot{justify-content:space-between}.muted,small,.meta{color:var(--sub)}small{font-size:12px}a{color:var(--red)}.iconbtn{border-radius:8px;width:33px;height:33px;flex-shrink:0}.iconbtn:hover,.soft:hover,.navitem:hover{background:var(--gray)}.solid,.soft{font-weight:560;padding:7px 13px;border-radius:8px;font-size:13px;white-space:nowrap}.solid{background:var(--ink);color:var(--paper)}.solid:hover:not(:disabled){background:#403e3c;color:white}.soft{border:1px solid var(--line);background:var(--paper)}.red{color:var(--red)}header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);height:var(--top);background:var(--paper);padding:0 21px;justify-content:space-between}.brand{font-weight:690;letter-spacing:-.45px;font-size:18px}.brand svg{width:29px}.brand small{font-weight:500;letter-spacing:0;margin-left:4px;border-left:1px solid var(--line);padding-left:14px}.switch{background:var(--gray);border-radius:10px;padding:3px;gap:2px}.switch button{font-size:13px;font-weight:540;border-radius:7px;color:var(--sub);padding:6px 13px;white-space:nowrap}.switch .on{color:var(--ink);background:var(--paper);box-shadow:0 1px 3px #0002}.tools{gap:4px}.tools .solid{margin-left:8px}.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - var(--top))}
+nav{height:calc(100dvh - var(--top));position:sticky;top:var(--top);background:var(--canvas);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;padding:18px 13px 15px;gap:2px;scrollbar-width:thin}
+.search{display:flex;align-items:center;padding:6px 9px;border-radius:9px;border:1px solid #dddde0;gap:7px;color:var(--sub);background:var(--paper);margin:0 3px 10px}.search input{border:0;outline:none;width:100%;min-width:0;font-size:13px;background:transparent;color:var(--ink)}.search:focus-within{border-color:var(--red)}kbd{color:var(--quiet);font-size:11px;background:var(--canvas);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+.navitem{padding:8px 10px;width:100%;border-radius:8px;justify-content:flex-start;gap:10px;line-height:1.4;font-size:13.5px;text-align:left}.navitem .num{font-size:11px;color:var(--sub);margin-left:auto}.navitem .idx{font:12px ui-monospace,monospace;color:var(--quiet);width:17px}.navitem.active{background:#ffe7df;color:#a73320;font-weight:630}.active .num,.active .idx{color:inherit}.caption{font-size:11px;font-weight:620;color:var(--quiet);letter-spacing:1px;margin:17px 10px 6px}.progress{padding:16px 9px 3px;margin-top:auto}.track{height:5px;border-radius:4px;background:#e1e2e4;margin:9px 0;overflow:hidden}.track b{background:var(--green);height:100%;display:block;border-radius:inherit}.body{min-width:0;max-width:1500px;width:100%;margin:0 auto;padding:18px clamp(18px,2.3vw,44px) 70px}.crumb{font-size:12px;color:var(--sub);margin-bottom:13px}.crumb .end{margin-left:auto;display:flex;gap:10px;align-items:center}.crumb select{max-width:175px;border:0;background:transparent;outline-offset:3px}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,377px);align-items:start;gap:20px}.sheet,.panel{background:var(--paper);border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 5px #17172404;min-width:0}.sheet{padding:0 clamp(20px,2.2vw,40px)}.head{padding:24px 0 19px;border-bottom:1px solid var(--line)}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--red);font:650 11px/1.5 ui-monospace,monospace;letter-spacing:1.4px}.eyebrow:before{content:"";height:3px;width:22px;background:var(--red)}h1{font-size:clamp(25px,2.28vw,38px);letter-spacing:-1px;line-height:1.24;font-weight:730;margin-top:6px;text-wrap:balance}.bigcount{font:500 36px/1.2 ui-monospace,monospace;color:#c9cace;letter-spacing:-2px}.bigcount small{letter-spacing:0;font:12px system-ui;margin-left:4px}.entry{padding:20px 0;scroll-margin-top:calc(var(--top) + 12px);position:relative}.entry+.entry{border-top:1px solid var(--line)}.entry.current:before{content:"";position:absolute;top:25px;left:calc(-1 * clamp(20px,2.2vw,40px));height:22px;width:3px;border-radius:0 5px 5px 0;background:var(--red)}.meta{gap:7px;font-size:12px;flex-wrap:wrap}.meta .num{font-size:11px}.badge{color:var(--red);background:var(--warm);border-radius:5px;font-size:11px;font-weight:600;padding:2px 6px}.entry h2,h2{font-size:calc(var(--text) + 4px);letter-spacing:-.35px;line-height:1.52;font-weight:670;text-wrap:pretty}.entry h2{margin:7px 0 11px}.answer{font-size:var(--text);line-height:1.82;overflow-wrap:anywhere}.answer p+p,.answer p+div{margin-top:6px}.labelrow{display:grid;grid-template-columns:minmax(48px,auto) 1fr;gap:12px;padding:6px 0;align-items:baseline}.labelrow+.labelrow{border-top:1px dashed var(--line)}.labelrow b{min-width:3em;font-size:.96em}.answer mark,.gap{background:linear-gradient(transparent 56%,var(--gold) 56%,var(--gold) 95%,transparent 95%);color:inherit;font-weight:600}.gap{display:inline;line-height:inherit;vertical-align:baseline;border-radius:4px;padding:0 .12em}.gap.closed{background:var(--gray);color:transparent!important;user-select:none;box-shadow:inset 0 -1.5px #bdc0c5}.gap.closed:hover{background:#f8dec4}.memory{display:flex;gap:10px;color:#92510c;background:#fff6df;border-radius:8px;padding:9px 12px;align-items:baseline;margin:11px 0 1px;font-weight:600;font-size:15px}.memory small{flex-shrink:0;color:#98641f}.tip{font-size:13px;color:var(--sub);line-height:1.7;margin:9px 0 0}.tip b{color:var(--ink);margin-right:6px}.foot{margin-top:12px;gap:6px;flex-wrap:wrap}.foot button,.action{font-size:12px;padding:5px 8px;color:var(--sub);border-radius:7px}.foot button:hover,.action:hover{background:var(--canvas)}.foot .ico{width:15px;height:15px}.foot .on1{color:#ab5315;background:#fff0de}.foot .on2{color:var(--green);background:#e3f4ed}.foot .right{margin-left:auto;display:flex;gap:4px}.evidence{font-size:13px;padding:10px 12px;background:var(--canvas);border-radius:7px;margin-top:9px;color:var(--sub);line-height:1.75}.rightcol{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--top) + 14px);max-height:calc(100dvh - var(--top) - 28px);overflow-y:auto;scrollbar-width:thin}.panel{padding:17px 18px;flex-shrink:0}.panel h3{font-size:16px;letter-spacing:-.25px}.panel .titlebar{margin-bottom:10px}.panel p{line-height:1.65;font-size:13px}.panel .num{font-size:11px}.panel .lead{color:var(--sub);margin:6px 0 12px}.visual{border-radius:11px;overflow:hidden;background:#faf7f1;position:relative;margin:9px 0 12px}.visual svg{width:100%;height:auto}.mini button{flex:1;font-size:13px;border:1px solid var(--line);padding:7px;border-radius:8px}.mini{gap:6px;margin:10px 0}.mini .on,.mini .chosen{background:var(--warm);border-color:#edaa99;color:var(--red)}.success{color:var(--green)}.step{display:flex;gap:9px;margin-top:9px;align-items:flex-start}.step span{font-weight:600;color:var(--red);min-width:19px}.step p{font-size:14px}.quote{border-left:2px solid #ed9e84;margin:10px 0;padding-left:10px}.jumpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(31px,1fr));gap:5px}.jumpgrid button{height:29px;border:1px solid var(--line);border-radius:7px;position:relative;font:12px ui-monospace,monospace}.jumpgrid button.key:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;top:3px;right:3px;background:var(--red)}.jumpgrid .s1{background:#ffe8d4;color:#994e19}.jumpgrid .s2{background:#def4ed;color:#075f47}.jumpgrid .picked{outline:1.5px solid var(--ink);outline-offset:-1px}.note{border:0;resize:vertical;width:100%;font:inherit;line-height:1.7;min-height:68px;background:repeating-linear-gradient(transparent,transparent 22.8px,var(--line) 23.8px);padding:0;outline-color:var(--red)}.panel input[type=range]{accent-color:var(--red);width:100%;margin:5px 0}.panel output{font-size:15px;color:var(--red);font-weight:650}.val{display:flex;justify-content:space-between;font-size:13px;margin-top:9px}.result{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}.result strong{display:block;font-size:25px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.panel table{width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}.panel td,.panel th{padding:6px 2px;border-bottom:1px solid var(--line)}.panel td:first-child,.panel th:first-child{text-align:left}.panel th{font-size:11px;color:var(--sub)}.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:10px 0}.process>div{border-radius:7px;padding:8px 10px;background:var(--canvas);font-size:.91em;line-height:1.5}.process .num{color:var(--red);font-size:11px;font-weight:650;display:block;margin-bottom:3px}.compare{border-collapse:collapse;margin:10px 0;width:100%;font-size:14px}.compare td,.compare th{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}.compare th{background:var(--canvas)}.flash{min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:14px}.flash h2{font-size:calc(var(--text) + 9px);line-height:1.52}.flash textarea{font:inherit;min-height:105px;border:1px solid var(--line);background:var(--canvas);padding:12px;border-radius:10px;width:100%;resize:vertical}.flashbar{position:sticky;bottom:0;display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;background:var(--paper);flex-wrap:wrap;z-index:2}.solo{max-width:900px;margin:auto}.solo h2{margin:16px 0 8px}.solo p{margin:7px 0 13px;font-size:var(--text);line-height:1.8}.solo article,.solo>section{padding:10px 0 20px;border-bottom:1px solid var(--line)}.solo details{background:var(--canvas);padding:10px 13px;border-radius:8px;margin:10px 0}.solo summary{cursor:pointer;color:var(--red);font-weight:600}.solo input{width:60px;background:var(--paper);border:1px solid #bbb;border-radius:5px;padding:5px}.alert{position:fixed;z-index:30;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 20px;border-radius:12px;box-shadow:0 4px 20px #0002}.mobile,.veil{display:none}.below{padding:15px 0;border-top:1px solid var(--line)}.empty{padding:35px 0}.empty p{margin:12px 0}
+@media(min-width:1600px){:root{--side:266px;--text:17px}.layout{gap:28px}}
+@media(max-width:1170px){:root{--side:211px}.layout{grid-template-columns:minmax(0,1fr) 282px;gap:13px}.body{padding:14px}.brand small{display:none}.panel{padding:14px}.navitem{padding:8px 7px;font-size:13px}.sheet{padding:0 20px}.entry.current:before{left:-20px}}
+@media(max-width:1000px){.mobile{display:inline-flex}.shell{display:block}nav{display:none}body.menu nav{display:flex;position:fixed;z-index:19;left:0;top:0;height:100dvh;width:min(305px,86vw);padding:20px;box-shadow:8px 0 30px #0001}body.menu .veil{display:block;position:fixed;inset:0;background:#0004;z-index:18}.brand{font-size:16px}.brand svg{width:24px}header{padding:0 12px;gap:4px}.tools .solid{margin:0}.navitem{padding:10px 8px;font-size:15px}.layout{grid-template-columns:minmax(0,1fr) 295px}.tools .print{display:none}}
+@media(max-width:760px){:root{--top:99px}.layout{display:flex;flex-direction:column}.sheet,.rightcol{width:100%}.rightcol{display:grid;grid-template-columns:1fr;position:static;max-height:none;overflow:visible}.panel{padding:16px}.visual svg{max-height:230px}.brand{font-size:16px}header{height:var(--top);padding:0 10px 45px}.switch{position:absolute;bottom:7px;left:12px;right:12px}.switch button{flex:1;padding:6px 0}.tools .solid{font-size:12px;padding:7px 9px}.body{padding:10px 10px 60px}.crumb{margin:2px 4px 10px;gap:4px}.crumb .end{gap:3px}.crumb select{max-width:115px}.sheet{padding:0 16px}.entry.current:before{left:-16px}.head{padding:18px 0 15px}.entry{padding:16px 0}.entry h2{font-size:18px}.foot button{padding:7px 4px}.foot .right{gap:6px}.bigcount{font-size:28px}.labelrow{display:block}.labelrow b{margin-right:10px}.meta{gap:5px}.flashbar button{padding:9px 10px}.flash h2{font-size:21px}.flashbar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.tools .ico{width:16px}.tools{gap:0}.tools .iconbtn{width:29px}.tools .solid .ico{display:none}.brand{gap:6px}.panel,.entry,.rightcol{scroll-margin-top:110px}.crumb .soft{padding:5px 8px}.num{letter-spacing:0}.entry .foot{gap:3px}.jumpgrid{grid-template-columns:repeat(auto-fill,minmax(37px,1fr))}.jumpgrid button{height:36px}.compacthide{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white;--text:12pt}header,nav,.crumb,.rightcol,.foot,.flashbar,.below,.score,.alert,.veil,button:not(.gap){display:none!important}.shell,.layout,.body,.sheet{display:block;margin:0;padding:0;border:none;box-shadow:none}.entry,.solo article{break-inside:avoid;padding:10px 0}.entry.current:before{display:none}.head{padding:8px 0}h1{font-size:20pt}.gap.closed{color:transparent!important;border-bottom:1px solid black}.meta{color:#444}.sheet .entry h2{font-size:14pt}details:not([open])>*{display:none}.flash textarea{display:none}}
+.inlineArt{display:none}.answer{scroll-margin-top:calc(var(--top) + 12px)}.labelrow{grid-template-columns:fit-content(30%) minmax(0,1fr)}.panel .compare th,.panel .compare td{text-align:left}.panel .compare th{white-space:nowrap}
+@media(max-width:760px){.inlineArt{display:block;margin-top:10px;background:var(--canvas);border-radius:9px}.inlineArt summary{padding:9px 12px;cursor:pointer;font-size:13px;color:var(--sub)}.inlineArt .panel{border:0;background:transparent;padding:0 12px 12px}.sideGraphic{display:none}.crumb .soft{white-space:nowrap}.crumb select{max-width:96px}.crumb .end{min-width:0}.crumb{flex-wrap:wrap}.tools .iconbtn{width:32px}.answer{line-height:1.75}.flashbar{gap:5px}.flashbar button{padding:8px}.inlineArt .visual{background:#f8f3e9}}
+@media(max-width:380px){.brand svg{display:none}.tools .iconbtn{width:27px}.brand{font-size:15px}.switch .ico{display:none}.crumb{font-size:11px}.foot button{gap:3px}.bigcount{font-size:21px}.head h1{font-size:22px}.tools .solid{padding:6px}}
+@media print{.inlineArt{display:block}.inlineArt summary{display:none}.entry.current:before{display:none}}
+.routeBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;padding-top:12px}.routeLink{display:flex;justify-content:flex-start;font-size:13px;text-align:left;gap:8px;padding:6px;border-radius:6px}.routeLink:hover{background:var(--canvas)}.routeLink small{margin-left:auto;font-size:11px}.routeLink b{font:600 12px ui-monospace,monospace;color:var(--red)}.routeNote{font-size:12px;color:var(--sub);margin:7px 0 15px}.routeHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:12px 14px;background:#fff4ee;border-radius:9px;margin-top:12px;scroll-margin-top:calc(var(--top) + 10px)}.routeHead b{color:#a43b27;font-size:15px}.routeHead p{width:100%;font-size:13px;color:#645147;line-height:1.65}.routeHead small{font-size:11px}
+@media(max-width:1140px){.routeLink{font-size:12px;gap:5px}.routeLink small{display:none}}
+@media(max-width:530px){.routeBar{gap:2px}.routeLink{font-size:12px;padding:6px 2px;align-items:baseline}.routeLink b{font-size:10px}.routeHead small{display:none}.routeHead{padding:10px}}
+@media print{.routeBar{display:none}.routeHead{break-after:avoid}}
+.qno{display:inline-block;color:#cc4327;font-weight:750;margin-right:.68em;font-size:.91em;letter-spacing:.02em}.entry h2{margin-top:0}.answer p,.answer .labelrow{line-height:1.85}:root{--jade:#10655d;--mist:#eef6f4;--canvas:#f5f6f7;--line:#e1e6e7;--ink:#20292c;--sub:#556369}
+.body{max-width:1280px}
+.layout{grid-template-columns:minmax(0,1fr) clamp(250px,21vw,306px)}
+.sheet .entry{padding:28px 0 24px}
+.sheet .entry h2{font-size:calc(var(--text) + 3px);letter-spacing:0;line-height:1.55;margin:0 0 16px;text-wrap:pretty}
+.atlas{font-size:var(--text);line-height:1.6;overflow-wrap:anywhere;container-type:inline-size}
+.atlas h4{font-size:.86em;color:var(--sub);margin:14px 0 6px}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles>div{min-width:0;background:var(--mist);padding:12px 14px;border-radius:9px}
+.tiles b{display:flex;align-items:baseline;gap:.55em;color:var(--jade);font-weight:650}
+.tiles i{font:600 .74em/1.4 ui-monospace,monospace;color:#487c76;letter-spacing:.02em}
+.tiles span{display:block;font-size:.94em;color:#334247}
+.tiles span:empty{display:none}
+.tiles.bands,.tiles.checklist{grid-template-columns:1fr;gap:0;border-block:1px solid var(--line)}
+.bands>div,.checklist>div{display:grid;grid-template-columns:minmax(7em,28%) minmax(0,1fr);gap:14px;background:transparent;padding:11px 6px;border-radius:0;align-items:baseline}
+.bands>div+div,.checklist>div+div{border-top:1px solid var(--line)}
+.checklist b{color:#1c3438}
+.checklist i{background:#def1ec;border-radius:6px;padding:.25em .44em;color:var(--jade)}
+.chain{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.3em),1fr));gap:10px}
+.chain>div{position:relative;background:#f0f4f8;padding:12px}
+.chain b{display:block;color:#21456a;line-height:1.45}
+.chain i{display:block;margin-bottom:4px;color:#506d92}
+.chain>div:not(:last-child):after{content:'→';position:absolute;right:12px;top:6px;color:#637c9c}
+.chain>div:last-child{background:var(--mist)}
+.chain>div:last-child b,.chain>div:last-child i{color:var(--jade)}
+.chain span{margin-top:.24em}
+.atlas .compare{font-size:.92em;line-height:1.55;margin:0;font-variant-numeric:tabular-nums}
+.atlas .compare th,.atlas .compare td{padding:10px 12px;white-space:normal}
+.atlas .compare th{color:#43515d;background:#eff3f7;font-weight:600}
+.atlas .compare td:first-child{font-weight:630;color:var(--jade)}
+.ledger{overflow:hidden;border:1px solid var(--line);border-radius:9px}
+.atlas tr:last-child td{border-bottom:0}
+.atlas>*+*{margin-top:12px}
+.beside{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:14px}
+.beside .visual{margin:0;background:#fcf8f1;padding:6px}
+.beside svg{display:block;max-height:235px}
+.take{border-left:3px solid #df9e46;background:#fff8e9;font-size:.94em;padding:9px 13px;color:#644716;border-radius:0 6px 6px 0}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;overflow:hidden;border-radius:8px;font-size:.85em;color:#293e42}
+.scale div{padding:10px 2px;background:#dcefe7}
+.scale div:nth-child(2){background:#fcf0bd}.scale div:nth-child(3){background:#ffdfbf}.scale div:last-child{background:#facdc8}
+.scale b{display:block}
+.meter{font-size:.94em}
+.meter>div{display:grid;grid-template-columns:4em 1fr 3.3em;gap:9px;align-items:center;margin-top:9px;font-variant-numeric:tabular-nums}
+.meter>div>div{background:#edf1f3;border-radius:4px;overflow:hidden}
+.meter i{height:14px;background:#6688ba;display:block;border-radius:4px}
+.meter>div:last-child i{background:#218878}
+.verbatim{margin:12px 0 0}
+.verbatim summary,.contents summary{cursor:pointer;color:var(--jade);font-size:15px;font-weight:600;padding:6px 0}
+.verbatim[open] summary{margin-bottom:10px}
+.entry .answer{line-height:1.9;max-width:40em}
+.entry .answer p+p,.entry .answer p+div{margin-top:12px}
+.entry .answer mark{background:none;color:#10655d;font-weight:650}
+.entry .foot{margin-top:9px}
+.contents{margin:5px 0}
+.entry .memory,.entry .evidence{line-height:1.8;font-size:calc(var(--text) - 2px)}
+@container(max-width:530px){.beside{grid-template-columns:1fr}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.bands>div,.checklist>div{display:block;padding:10px 0}.bands span,.checklist span{margin:3px 0 0 1.75em}.scale{grid-template-columns:repeat(2,1fr)}.atlas .compare th,.atlas .compare td{padding:8px 6px}.tiles.pairs>div{padding:10px}.tiles b{gap:.36em}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.rightcol{position:static;max-height:none;overflow:visible}.sheet .entry{padding:22px 0}}
+@media(max-width:530px){.sheet .entry h2{font-size:calc(var(--text) + 1px)}.atlas{font-size:calc(var(--text) - 1px)}.sheet .head{padding:14px 0}.sheet .head h1{font-size:24px}}
+@media print{.contents,.verbatim summary{display:none}.atlas{font-size:11pt;print-color-adjust:exact}.verbatim::details-content{content-visibility:visible}.verbatim .answer{display:block}}
+.atlas{scroll-margin-top:calc(var(--top) + 14px)}
+.beside .visual+.ledger{margin-top:10px}
+@media print{.layout{display:block}.sheet .entry{padding:12px 0}}
+:root{--book:Georgia,"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;--pane:#f5f4f1;--deep:#fff;--edge:#d9d9d6;--blue:#357790;--rust:#ad492e}
+body,button,textarea,input,select,.entry h2,.sheet h1,.num,.atlas .tiles i,.jumpgrid button,.bigcount,.eyebrow,.routeLink,.atlas svg{font-family:var(--book)!important}
+body{-webkit-font-smoothing:auto}
+.sheet,.panel{border:0;box-shadow:none}
+.body{max-width:1210px}
+.sheet{padding-inline:clamp(14px,2.4vw,32px)}
+.sheet .head{padding:12px 0}.head h1{font-size:1.7rem;letter-spacing:0}
+.sheet .entry h2{font-weight:700;line-height:1.6;margin-bottom:12px;text-wrap:pretty}
+.qno{color:inherit;font-size:1em;letter-spacing:0;margin-right:.35em}.qno:after{content:"."}
+.routeHead{background:none;padding:14px 0 0;border-radius:0}.routeHead b{font-size:1.28rem;color:var(--ink)}
+.quick{font-size:1.04em;line-height:1.85;letter-spacing:.012em;max-width:38em;font-weight:600;text-wrap:pretty}
+.quick div+div{margin-top:4px}
+.rhyme,.diagram{background:var(--pane);border:1px solid var(--edge);border-radius:15px;padding:16px;margin:14px 0}
+.rhyme strong{display:block;font-size:1.28em;text-align:center;letter-spacing:.08em}
+.syllables{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;margin-top:12px}
+.syllables span{flex:1 0 4.8em;text-align:center;color:var(--sub);font-size:.88em;padding:0 4px;text-wrap:balance}
+.syllables span+span{border-left:1px solid var(--edge)}
+.syllables b{display:block;font-size:1.45em;font-weight:700;color:var(--jade)}
+.stations,.glyphs{display:flex;gap:10px;align-items:center;text-align:center}
+.stations>*,.glyphs>div{flex:1;min-width:0}
+.stations .diagram{margin:0;text-align:left;align-self:stretch}
+.station{background:var(--deep);padding:10px 6px;border-radius:9px;text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.station small,.glyphs small{display:block;font-size:.85em;color:var(--sub)}
+.diagram p{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px;font-size:.92em;color:var(--sub)}
+.down{text-align:center;color:var(--sub);line-height:1.55}
+.hot .station{background:var(--warm);color:var(--ink)}
+.gradeLine{padding-left:14px;border-left:5px solid;margin:8px 0;font-variant-numeric:tabular-nums}
+.diagram math{margin:1.2em auto;font-size:1.3em}
+.inkfig{width:100%;display:block;color:var(--blue);margin:0 auto 8px;max-width:630px}
+.inkfig text{font-size:14px;text-anchor:middle;stroke:none;fill:var(--ink)}
+.glyphs .inkfig{max-width:118px;fill:color-mix(in srgb,var(--blue) 12%,transparent)}
+.treeA,.treeB{font-weight:650}.treeA,.treeA svg{color:var(--jade)}.treeB,.treeB svg{color:var(--rust)}
+.atlas>.visual{max-width:450px;margin:12px auto}
+.verbatim,.revise{display:inline-block;vertical-align:top;max-width:100%;margin:9px 14px 0 0}
+.verbatim[open],.revise[open]{display:block;margin-right:0}
+.revise summary,.verbatim summary{color:var(--sub);font-size:15px;cursor:pointer;padding:6px 0;font-weight:500}
+.revise label,.revise textarea{display:block;width:100%;margin:8px 0}
+.revise textarea{background:var(--pane);border:1px solid var(--edge);border-radius:8px;color:inherit;font-size:17px;padding:9px;resize:vertical}
+.revise button{margin-right:10px}
+.unit{border-bottom:1px solid var(--line);padding:6px 0}.unitbtn{display:block;text-align:left;padding:5px;line-height:1.55}
+.entry .foot{margin-top:2px}.entry .foot button{font-size:14px;min-height:36px}
+.sheet .entry{padding-block:23px}
+.navitem,.switch button,.search input{font-size:15px}
+.sheet .atlas .compare th{background:transparent}
+.atlas .compare td,.atlas .compare th{padding:9px 6px}
+.rightcol .contents{flex:none}
+@container(max-width:520px){.stations{gap:5px;font-size:.9em}.station{padding:8px 3px}.rhyme,.diagram{padding:11px}.stations:has(>.diagram){flex-direction:column}.glyphs{display:grid;grid-template-columns:1fr 1fr}.syllables span{flex-basis:4.3em}.treeA,.treeB{font-size:.94em}.diagram:has(.treeA) .stations{flex-direction:column;align-items:stretch}.treeA svg,.treeB svg{max-width:235px}.sheet .entry .quick{font-size:1em}}
+@media(max-width:760px){.sheet .entry{padding-block:18px}.sheet .entry h2{font-size:20px}.switch button{font-size:14px}.entry .foot button,.verbatim summary,.revise summary{min-height:44px}.entry .foot button{padding-inline:6px}.sheet{padding-inline:6px}.navitem{min-height:44px}.sheet .head h1{font-size:23px}.jumpgrid button{height:44px}}
+@media screen{
+:root{color-scheme:light dark;--canvas:#f6f6f5;--quiet:#64676a}
+.sheet,.panel{background:var(--paper);color:var(--ink)}
+.panel,.search{border:1px solid var(--line)}
+.eyebrow,.entry .qno{color:var(--ink)}
+.bigcount,.bigcount small{color:var(--sub)}
+.crumb select,.flash textarea,.note,.solo input{color:var(--ink)}
+}
+@media print{:root{color-scheme:light}}
+@media screen and (prefers-color-scheme: dark){
+:root{--ink:#eeede9;--sub:#c1c0bd;--quiet:#a3a3a3;--line:#2c2c2c;--edge:#404040;--paper:#0b0b0b;--canvas:#0b0b0b;--pane:#1c1c1c;--deep:#0c0c0c;--gray:#252525;--mist:#1a2624;--jade:#72c7ac;--red:#ef9477;--rust:#dd896e;--blue:#74a5bd;--warm:#322321;--green:#70cba7;--gold:#5d4720}
+.sheet,.panel,.rightcol,.search,.switch .on,.crumb select,.flash textarea,.note,.solo input{background:var(--paper);color:var(--ink)}
+.panel,.search{border:1px solid var(--line)}
+.navitem.active,.jumpgrid .s1,.foot .on1,.memory,.take,.badge{background:#34251f;color:#f4bd9b}
+.jumpgrid .s2,.foot .on2{background:#16332a;color:#98dbbc}
+.entry .answer mark,.atlas .compare td:first-child{color:var(--jade)}
+.eyebrow,.routeLink b,.entry .qno,.tiles i,.alert,.scale b{color:inherit}
+.tiles span,.tiles b,.chain b,.chain i,.chain>div:last-child b,.chain>div:last-child i,.atlas .compare th{color:var(--ink)}
+.chain>div,.alert,.evidence,.process>div,.solo details,.meter>div>div{background:var(--pane)}
+.visual{background:#202020!important}.visual svg{filter:invert(1) hue-rotate(180deg)}
+.visual svg text{fill:#222}
+.scale div{color:#182222}
+.crumb .soft,.soft,button.iconbtn{color:var(--ink)}
+.foot button:not(.on1):not(.on2){color:var(--sub)}
+.verbatim summary:hover,.revise summary:hover,.unitbtn:hover{color:var(--jade)}
+}
+@media print{.revise,.rightcol{display:none}.verbatim{display:block}.quick{font-size:11pt}}
+.forecast{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@container(max-width:540px){.forecast{grid-template-columns:repeat(2,1fr)}}
+@media screen{.atlas .chain i,.atlas .tiles i,.atlas .bands b{color:var(--jade)}.entry .memory[hidden]{display:none}.entry .memory,.diagram{overflow-wrap:anywhere}.visual svg text{font-family:var(--book)}.sheet .entry .atlas .ledger{border-radius:0;border:0}.verbatim .diagram{font-size:var(--text);line-height:1.85}.diagram .compare th{background:transparent}.track{background:var(--edge)}}
+.syllables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.8em),1fr));align-items:start}
+.syllables span{min-width:0;overflow-wrap:anywhere}
+.syllables span b{font-size:1.22em;line-height:1.6}
+.syllables:has(span:nth-child(8)){grid-template-columns:repeat(4,1fr)}
+.syllables:has(span:nth-child(9)){grid-template-columns:repeat(3,1fr)}
+.rhyme strong{font-size:1.14em;line-height:1.55;letter-spacing:.035em;text-wrap:balance}
+@container(max-width:510px){.syllables,.syllables:has(span:nth-child(8)){grid-template-columns:repeat(3,1fr)}.syllables:has(span:nth-child(4):last-child),.syllables:has(span:nth-child(8):last-child){grid-template-columns:repeat(2,1fr)}}
+.sheet .entry h2{line-height:1.55;letter-spacing:.005em;margin-bottom:.6em}
+.sheet .entry{padding-block:26px}
+.entry .givens{font-size:.94em;font-size:calc(var(--text) - 1px);color:var(--sub);line-height:1.8;margin:0 0 1em;text-wrap:pretty;max-width:40em}
+.entry .quick{font-size:1em;font-weight:500;line-height:1.76}
+.entry .quick:only-child{font-size:1.03em}
+.atlas .quick+.rhyme{margin-top:12px}
+.wordpairs{margin:0}
+.wordpairs>div{display:grid;grid-template-columns:minmax(6.7em,26%) minmax(0,1fr);gap:.6em;align-items:baseline;padding:.44em 0}
+.wordpairs>div+div{border-top:1px solid var(--line)}
+.wordpairs dt{font-weight:700;color:var(--ink)}
+.wordpairs dd{margin:0;color:var(--sub);line-height:1.72}
+.atlas .compare{line-height:1.65;text-wrap:pretty}
+.atlas .compare th{color:var(--sub);font-size:.94em;font-weight:500}
+.atlas .compare td:first-child{font-weight:600}
+.atlas .compare td,.atlas .compare th{vertical-align:middle}
+.atlas .recap{font-size:.94em;line-height:1.76;padding:.2em 0 .2em .85em;border-left:2px solid var(--jade);margin-top:14px;color:var(--ink)}
+.workings{padding:.2em 1em;border:1px solid var(--edge);border-radius:12px;background:var(--pane);font-variant-numeric:tabular-nums}
+.workings>div{display:grid;grid-template-columns:minmax(3.5em,22%) 1fr auto;gap:.8em;align-items:center;padding:.68em 0}
+.workings>div+div{border-top:1px solid var(--edge)}
+.workings small{color:var(--sub);font-size:.87em}
+.workings span{font-size:.98em;line-height:1.65;text-wrap:pretty}
+.workings b{color:var(--jade);font-weight:650;text-align:right}
+.equiv,.mathpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.equiv>div,.mathpair>div{border-radius:13px;background:var(--pane);border:1px solid var(--edge);text-align:center;padding:14px 8px}
+.equiv .inkfig{width:100%;max-width:260px;margin:8px auto}
+.equiv>div:first-child .inkfig{color:var(--jade)}
+.equiv span{font-size:1.04em}
+.mathpair math{margin:.7em auto .2em;font-size:1.26em}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.93em}
+.levels span{border-left:3px solid #55a984;padding-left:.6em}
+.levels span:nth-child(2){border-color:#c6ad50}.levels span:nth-child(3){border-color:#df8749}.levels span:nth-child(4){border-color:#d65c54}
+.lane{display:flex;list-style:none;margin:0;padding:0;gap:8px}
+.lane li{flex:1;display:flex;align-items:center;flex-direction:column;position:relative;text-align:center;border-bottom:2px solid var(--edge);padding:.5em .2em}
+.lane li:last-child{border-color:var(--jade)}
+.lane small{font-size:.77em;color:var(--sub)}
+.lane li:not(:last-child):after{content:'→';position:absolute;right:-.68em;top:15%;font-size:.86em;color:var(--sub)}
+.entry .verbatim[open] .answer{margin-top:.8em}
+.entry .verbatim summary,.entry .revise summary{font-size:14px}
+.entry .verbatim summary{color:var(--jade)}
+.entry .foot button{padding-inline:6px}
+.atlas .syllables{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px 0}
+.atlas .syllables span{font-size:.88em;line-height:1.45;padding:0 .28em;text-wrap:balance}
+.atlas .syllables span b{font-size:1.42em;margin-bottom:.15em}
+.atlas .syllables[data-count="8"]{grid-template-columns:repeat(4,1fr)}
+.atlas .syllables[data-count="9"]{grid-template-columns:repeat(3,1fr)}
+.atlas .syllables[data-count="8"] span:nth-child(5),.atlas .syllables[data-count="9"] span:nth-child(3n+1){border-left:0}
+@container(max-width:585px){
+.atlas .syllables[data-count="7"]{grid-template-columns:repeat(4,1fr)}
+.atlas .syllables[data-count="7"] span:nth-child(5){border-left:0}
+.lane{display:grid;grid-template-columns:repeat(4,1fr)}
+.lane li:nth-child(4):after{content:'↵'}
+.workings>div{grid-template-columns:1fr auto;gap:.3em .7em}
+.workings small{grid-column:1/-1}
+.levels{grid-template-columns:repeat(2,1fr)}
+}
+@container(max-width:435px){
+.atlas .syllables[data-count="5"],.atlas .syllables[data-count="6"]{grid-template-columns:repeat(3,1fr)}
+.atlas .syllables[data-count="5"] span:nth-child(4),.atlas .syllables[data-count="6"] span:nth-child(4){border-left:0}
+.atlas .syllables[data-count="4"]{grid-template-columns:repeat(2,1fr)}
+.atlas .syllables[data-count="4"] span:nth-child(3){border-left:0}
+.wordpairs>div{grid-template-columns:minmax(4.3em,28%) minmax(0,1fr)}
+.workings{padding:0 .7em}
+.workings span,.workings b{font-size:.92em}
+.equiv{grid-template-columns:1fr}
+.equiv .inkfig{max-width:220px}
+.atlas .compare{font-size:.9em}
+.atlas .compare td,.atlas .compare th{padding-inline:4px}
+}
+@media screen and (min-width:1001px){
+.body{max-width:1200px}
+.layout{grid-template-columns:minmax(0,1fr) clamp(214px,18vw,274px);gap:clamp(14px,1.8vw,26px)}
+.sheet{padding-inline:clamp(8px,1.1vw,20px)}
+}
+@media screen and (max-width:1000px){.layout{grid-template-columns:1fr}.sheet{max-width:800px;margin-inline:auto}.rightcol{position:static;max-height:none;overflow:visible}}
+@media print{.givens,.wordpairs dd{color:#222}.entry .verbatim summary{display:none}.entry .atlas{font-size:11pt}}
+.sample{color:var(--sub);font-size:.91em;line-height:1.8}
+.sample summary{cursor:pointer}
+.atlas .syllables[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet .quick{overflow-wrap:anywhere}
+.atlas>.wordpairs+.rhyme{margin-top:14px}
+@media screen and (max-width:760px){.atlas .wordpairs dt,.atlas .wordpairs dd{letter-spacing:0}.atlas>.levels span{font-size:1em}}
+@media screen{
+.sheet .entry{padding:20px 0 15px;container-type:inline-size}
+.sheet .entry h2{font-size:calc(var(--text) + 2px);margin-bottom:.54em}
+.sheet .entry>.atlas{margin-bottom:10px}
+.entry .verbatim,.entry .revise{margin:0 11px 0 0}
+.entry .verbatim[open],.entry .revise[open]{margin:0 0 8px}
+.entry .verbatim summary,.entry .revise summary{line-height:36px;padding:0}
+.entry .verbatim:not([open])+.revise:not([open])+.foot{display:inline-flex;width:calc(100% - 182px);vertical-align:top;margin:0;min-height:36px;gap:4px}
+.entry .foot button{font-size:14px}
+.entry .foot .right{gap:4px}
+.entry .foot button:hover,.entry summary:hover{color:var(--jade)}
+.entry .foot + .memory[hidden],.entry .evidence[hidden]{display:none}
+.atlas .lane:has(li:nth-child(8)){display:grid;grid-template-columns:repeat(4,1fr)}
+.atlas .lane:has(li:nth-child(8)) li:nth-child(4):after{content:'↵'}
+.atlas>.syllables,.rhyme .syllables{align-items:stretch}
+@container(max-width:555px){
+.entry .verbatim:not([open])+.revise:not([open])+.foot{display:flex;width:100%}
+.entry .foot{gap:0}
+.entry .foot button{padding-inline:4px}
+.entry .foot .right{gap:0}
+.entry .foot button .ico{display:none}
+.entry .foot .right button{min-width:44px}
+.entry .foot button,.entry .verbatim summary,.entry .revise summary{font-size:14px;min-height:36px}
+}
+}
+@media screen{
+.entry .verbatim:not([open]){width:88px;margin:0}
+.entry .revise:not([open]){width:76px;margin:0}
+.entry .verbatim:not([open])+.revise:not([open])+.foot{width:calc(100% - 165px)}
+.entry .verbatim:not([open])>:not(summary),.entry .revise:not([open])>:not(summary){display:none}
+.entry .verbatim[open],.entry .revise[open]{width:100%}
+.entry .lane li:not(:last-child):after{right:0;top:12%}
+.entry .lane li{min-width:0}
+.entry .lane li:nth-child(4):not(:last-child):after{right:0}
+.entry .atlas .lane{gap:5px}
+.entry .atlas .lane li{font-size:.92em}
+@container(max-width:555px){
+.entry .verbatim:not([open])+.revise:not([open])+.foot{display:flex;width:100%}
+}
+}
+
+.factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em 1.8em;padding:0 0 0 1.5em;margin:.5em 0 1em;font-size:.91em}
+.factors li::marker{color:var(--jade);font-variant-numeric:tabular-nums}
+.atlas .lane:has(li:nth-child(6):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.atlas .lane:has(li:nth-child(6):last-child) li:nth-child(3):after{content:'↵'}
+.atlas .lane:has(li:nth-child(6):last-child) li:nth-child(4):after{content:'→'}
+@container(max-width:535px){.factors{grid-template-columns:repeat(2,minmax(0,1fr))}.lane:has(li:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}.lane:has(li:nth-child(5):last-child) li:nth-child(3):after{content:'↵'}.lane:has(li:nth-child(5):last-child) li:nth-child(4):after{content:'→'}}
+</style></head>
+<body>
+<header><div class="row"><button class="mobile iconbtn" id="menu" aria-label="目录" data-do="menu"></button><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#dc492e"/><path d="M7 11 16 7l9 4-9 4zM7 16l9 4 9-4M7 21l9 4 9-4" stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>安全系统工程<small>2026 秋 · 期末复习</small></div></div>
+<div class="switch" id="modes"></div><div class="tools" id="tools"></div></header>
+<div class="shell"><div class="veil" data-do="menu"></div><nav id="sidebar" aria-label="复习目录"><label class="search" id="searchBox"><input type="search" id="find" autocomplete="off" aria-label="搜索" placeholder="题号、考点、口诀"><kbd>/</kbd></label><div id="navlinks"></div><div class="progress" id="progress"></div></nav>
+<main class="body" id="main"></main></div><div id="toast" class="alert" role="status" hidden></div>
+<script>const course={"cards": [{"id": 1, "c": 1, "name": "安全、风险、事故", "q": "逐字说出安全、风险、事故的定义。", "hint": "宿舍电池发烫，起火的可能和后果、已经发生的损失，分别怎么说？", "a": ["安全｜指人的身心免受外界（不利）因素影响的存在状态及其保障条件。", "风险｜危险、危害事故发生的可能性与危险、危害事故严重程度的综合指标。", "事故｜是指造成死亡、伤害、职业病、财产损失或其它损失的意外事件。"], "tip": "过去没有事故，不能推出风险为零。", "src": "课件 2 · 蓝字", "quote": "09月14日 02:20:45　“啊，这是一个啊，我蓝色的都是填空的。”", "keys": ["存在状态", "保障条件", "可能性", "严重程度", "综合指标", "死亡、伤害、职业病、财产损失或其它损失", "意外事件"], "paper": [6], "key": true, "brief": "安全＝身心、状态、保障｜风险＝可能、严重、综合｜事故＝损失、意外事件", "chant": "", "links": ""}, {"id": 2, "c": 1, "name": "安全科学、安全工程", "q": "安全科学研究什么？安全工程的内核、关键和先导是什么？", "hint": "研究一场事故，老师追问研究对象、内核、关键和先导各是什么。", "a": ["安全科学以事故为研究对象，研究各种危险状态和存在条件，目标是过程正常、平衡、协调。", "安全工程运用工程技术和相关学科的方法预知、控制和消除危险，预防事故、减轻损失。", "内核是过程安全。关键在本质安全、基础安全。先导是信息论、系统论、控制论。"], "tip": "人才培养抓安全科学理论基础、现代安全管理、现代安全技术。", "src": "课件 8–9", "quote": "09月14日 02:20:45　“啊，这是一个啊，我蓝色的都是填空的。”", "keys": ["事故", "过程安全", "本质安全、基础安全", "信息论、系统论、控制论"], "paper": [], "key": false, "brief": "对象看事故｜内核看过程｜关键看本质和基础｜先导看信息、系统、控制", "chant": "", "links": ""}, {"id": 3, "c": 1, "name": "系统定义与环境交换", "q": "定义系统。它和环境交换什么？约束是什么？", "hint": "食堂收进大米、用电、接订单。三样东西各代表什么？限电又算什么？", "a": ["系统就是由相互作用和相互依赖的若干组成部分结合成的具有特定功能的有机整体，而且该系统本身又是它所从属的一个更大系统的组成部分。", "系统与环境交换物质、能量、信息。环境对系统施加的干扰或限制称为约束条件。"], "tip": "食堂的原料、电力、订单分别是三种输入。限电是约束。安全系统可举为实现安全功能而相互作用的一组要素，注意与第 56 题“系统安全”区分。", "src": "课件 14–18", "quote": "09月14日 02:20:45　“啊，这是一个啊，我蓝色的都是填空的。”", "keys": ["相互作用", "相互依赖", "特定功能", "有机整体", "物质、能量、信息", "约束条件"], "paper": [3], "key": false, "brief": "相互作用、相互依赖 → 有特定功能的有机整体｜交换物质、能量、信息", "chant": "", "links": ""}, {"id": 4, "c": 1, "name": "系统五大属性、三大主要特征", "q": "写系统五大属性。系统论的三个主要特征和最重要的观点呢？", "hint": "整箱木耳换女婿", "a": ["① 整体性　② 相关性　③ 目的性　④ 环境适应性　⑤ 有序性。", "系统论三特征｜目的性、整体性、有序性。最重要的观点是整体效应。"], "tip": "整 → 整体　箱 → 相关　木 → 目的　换 → 环境适应　婿 → 有序。零件都合格，接口不匹配，系统仍不能工作。", "src": "课件 14–18", "quote": "09月14日 02:20:45　“啊，这是一个啊，我蓝色的都是填空的。”", "keys": ["整体性", "相关性", "目的性", "环境适应性", "有序性", "整体效应"], "paper": [6], "key": true, "brief": "整体、相关、目的、环境适应、有序｜三特征取目的、整体、有序｜最重要的是整体效应", "chant": "整箱木耳换女婿", "links": "整整体性 箱相关性 木目的性 换环境适应性 婿有序性"}, {"id": 5, "c": 1, "name": "系统工程三大综合性", "q": "系统工程的高度综合性体现在哪里？", "hint": "研究谁、用什么、看什么效益？", "a": ["① 研究对象的综合性　② 科学知识的综合性　③ 考核效益的综合性。"], "tip": "例如校园出行涉及人车路，要用交通与管理知识，同时考核安全、效率与成本。", "src": "课件 19–21", "quote": "", "keys": ["研究对象", "科学知识", "考核效益"], "paper": [], "key": false, "brief": "研究对象、科学知识、考核效益", "chant": "", "links": ""}, {"id": 6, "c": 1, "name": "系统工程四种常用方法", "q": "系统工程解决安全问题的四种常用方法是什么？", "hint": "分级统筹", "a": ["① 工程逻辑　② 工程分析　③ 统计理论与概率论　④ 运筹学。", "布尔代数推组合，工程原理分析过程，统计概率估算频率，运筹学优化资源分配。"], "tip": "问“研究方法”则答第 11 题的五项。", "src": "课件 22", "quote": "", "keys": ["工程逻辑", "工程分析", "统计理论与概率论", "运筹学"], "paper": [], "key": false, "brief": "工程逻辑推组合｜工程分析看过程｜统计概率估频率｜运筹学选最优", "chant": "分级统筹", "links": "分:工程分析 级:工程逻辑 统:统计理论与概率论 筹:运筹学"}, {"id": 7, "c": 1, "name": "系统工程八大原理", "q": "八大原理分别是什么？怎么区分反馈与封闭？", "hint": "老师发错题统计，你看完就收起来。补上哪一步才算闭环？", "a": ["① 整分合原理 → 先规划再分工再综合。② 系统原理 → 整体优化。", "③ 激励原理 → 调动积极性。④ 能级原理 → 职责与层次相配。", "⑤ 反馈原理 → 结果返回指导调整。⑥ 弹性原理 → 留有余地。", "⑦ 动力原理 → 物质、精神、信息推动。⑧ 封闭原理 → 形成完整回路。"], "tip": "收到错题统计是反馈，补练后再测到达标才形成闭环。", "src": "课件 23", "quote": "", "keys": ["整分合", "系统原理", "激励", "能级", "反馈", "弹性", "动力", "封闭"], "paper": [], "key": false, "brief": "整分合、系统、激励、能级｜反馈、弹性、动力、封闭", "chant": "", "links": ""}, {"id": 8, "c": 1, "name": "系统安全三条命题", "q": "什么是系统安全？写出三条命题。", "hint": "去年没出过事，能承诺今年风险为零吗？", "a": ["在系统寿命周期内运用安全管理和安全系统工程原理，识别危险源、尽量降低危险性，在规定性能、时间和成本范围内达到最佳安全程度。", "① 不可能根除一切危险源和危险。② 可以减少现有危险源的危险性。③ 优先降低总危险性，不能只盯选定的几种危险。"], "tip": "某个局部改进若引入更大的新风险，就要重新比较总体危险性。", "src": "课件 26–27", "quote": "", "keys": ["寿命周期", "性能、时间和成本", "不可能根除", "总危险性"], "paper": [], "key": false, "brief": "寿命周期内追求最佳安全｜危险除不尽、能降低、看总体", "chant": "", "links": ""}, {"id": 9, "c": 1, "name": "安全系统工程定义", "q": "名词解释题怎样完整定义安全系统工程？", "hint": "盖一座楼。拿哪两门学科打地基，派哪三支工程队，做哪三件事，保到什么时候？", "a": ["安全系统工程是以安全学和系统科学为理论基础，以安全工程、系统工程、可靠性工程等为手段，对系统风险进行分析、评价、控制，以期实现系统及其全过程安全目标的科学技术。"], "tip": "收尾写“系统及其全过程”，别把三个工程写成理论基础。", "src": "课件 28–31", "quote": "", "keys": ["安全学和系统科学", "安全工程、系统工程、可靠性工程", "分析、评价、控制", "系统及其全过程"], "paper": [3, 6], "key": true, "brief": "安全学＋系统科学｜安全工程、系统工程、可靠性工程｜分析、评价、控制｜系统及全过程安全", "chant": "", "links": ""}, {"id": 10, "c": 1, "name": "对付事故的两种方法", "q": "对付事故的两种方法分别对应哪类工程方法？", "hint": "出了事才出发，见苗头就发现。哪个在前，哪个在后？", "a": ["问题出发型 → 传统安全工程方法。事故发生后吸取教训，预防同类事故重演。", "问题发现型 → 安全系统工程方法。事前主动发现危险，用系统工程方法控制事故。"], "tip": "填空要把“问题出发型、问题发现型”写完整。", "src": "课件 29", "quote": "09月14日 00:14:50　“所以大家要清楚啊，我们对付事故的两种方法，今天这个课程非常重要。一般来讲，这今天的第一课可能考试大概占在百分之二十多往上。”", "keys": ["问题出发型", "传统安全工程方法", "问题发现型", "安全系统工程方法"], "paper": [6], "key": true, "brief": "出发偏事后，传统安全工程｜发现偏事前，安全系统工程", "chant": "", "links": ""}, {"id": 11, "c": 1, "name": "研究对象、内容、方法", "q": "研究对象、三大内容、五种研究方法各是什么？", "hint": "整本鸡精罐", "a": ["对象｜人—机—环境系统及其相互作用。", "内容｜① 系统安全分析　② 系统安全评价　③ 安全决策与事故控制。", "方法｜① 整 → 从系统整体出发的研究方法。② 本 → 本质安全方法。③ 鸡 → 人机匹配法。④ 精 → 安全经济方法。⑤ 罐 → 系统安全管理方法。"], "tip": "噪声影响人的判断，导致误操作，就是人机环相互作用。 第 41 页写安全决策与事故控制，第 44 页展开为系统危险控制技术。", "src": "课件 36–45", "quote": "", "keys": ["人—机—环境", "系统安全分析", "系统安全评价", "安全决策与事故控制", "系统整体", "本质安全", "人机匹配", "安全经济", "系统安全管理"], "paper": [], "key": true, "brief": "对象是人、机、环境｜分析找危险、评价评风险、决策与控制防事故", "chant": "整本鸡精罐", "links": "整系统整体 本本质安全 鸡人机匹配 精安全经济 罐系统管理"}, {"id": 12, "c": 1, "name": "产生发展、优点、应用阶段", "q": "概述起源、作用及应用阶段。", "hint": "把道化、蒙德、国内推广排进一条时间轴。", "a": ["20 世纪 50 年代美英起步，1964 年美国道化学公司发表火灾爆炸指数评价法，英国随后发展蒙德法，我国在 20 世纪 80 年代推广。", "找薄弱环节、预测危险，优化投入，结合技术和管理，促进标准及数据积累，提高人员水平。", "贯穿规划、设计、研制、生产使用、维修直至报废。", "应用范畴五项｜发现事故隐患、预测由故障引起的危险、设计和调整安全措施方案、实现最优化的安全措施、不断采取改善措施。"], "tip": "早期用预先危险性分析，运行中用检查表，事故后也能用事故树追因。", "src": "课件 32–35 · 教材 PDF 20", "quote": "", "keys": ["1964", "蒙德法", "20 世纪 80 年代"], "paper": [], "key": false, "brief": "美英起步 → 1964 道化 → 英国蒙德 → 国内推广｜规划到报废", "chant": "", "links": ""}, {"id": 13, "c": 2, "name": "系统安全分析定义、意义", "q": "什么是系统安全分析？课件与教材列出的主要内容有什么差异？", "hint": "如果一道控制措施失效，下一步要追问哪两个问题？", "a": ["系统安全分析就是采用安全系统工程的方法和原理找出影响系统正常运行的各种事件出现的条件以及可能导致的后果，寻求消除和控制危险的对策，最大限度地实现系统安全。", "课件第 51 页五项｜调查危险源及相互关系，分析控制或根除特定危险的措施，研究控制措施及最佳实施方法，分析失控或控制减弱的后果，分析失控后防止伤害和损失的防护措施。", "教材 PDF 第 27 页在第一项后另列“环境条件、设备、人员及其他有关因素”，因此教材是六项。"], "tip": "分析找出危险及原因，评价对照准则判断风险能否接受，控制落实措施。", "src": "课件 50–55", "quote": "", "keys": ["条件", "后果", "对策", "系统安全", "危险源及相互关系"], "paper": [3, 7], "key": false, "brief": "找危险和联系 → 研究控制 → 推演失控 → 减少损失｜教材另列人、机、环境等因素", "chant": "", "links": ""}, {"id": 14, "c": 2, "name": "安全检查内容及分类", "q": "安全检查查什么？按性质有哪些形式？", "hint": "管事换盖", "a": ["① 查思想　② 查管理　③ 查隐患　④ 查整改。", "① 一般性检查　② 专业检查　③ 季节性安全检查　④ 节假日前后的检查。"], "tip": "查制度落实属管理，查现场问题属隐患，回看上次问题是否解决属整改。", "src": "课件 57–58", "quote": "09月21日 02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”", "keys": ["查思想", "查管理", "查隐患", "查整改", "一般性", "专业", "季节性", "节假日"], "paper": [7], "key": false, "brief": "查思想、管理、隐患、整改｜一般、专业、季节、节假日", "chant": "管事换盖", "links": "管:查管理 事:查思想 换:查隐患 盖:查整改"}, {"id": 15, "c": 2, "name": "安全检查表定义、分类", "q": "什么是安全检查表 SCL？按用途分哪几类？", "hint": "从设计审查到岗位，另有哪类专业检查表？", "a": ["把工程、工艺、设备、操作环境、管理等方面的不安全因素，以提问方式列成表格，形成事先拟好的安全检查项目清单。", "设计审查用、厂级、车间用、工段及岗位用、专业性安全检查表。"], "tip": "“专业检查”是检查形式，“专业性安全检查表”是工具类别。", "src": "课件 59–78", "quote": "09月21日 02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”", "keys": ["提问", "项目清单", "设计审查", "厂级", "车间", "工段及岗位", "专业性"], "paper": [7], "key": false, "brief": "把不安全因素写成检查问题｜设计、厂级、车间、工段岗位、专业", "chant": "", "links": ""}, {"id": 16, "c": 2, "name": "安全检查表编制及使用", "q": "如何编制和使用安全检查表？", "hint": "叔搜花边", "a": ["① 熟悉系统　② 搜集法规标准、事故和经验资料　③ 划分单元、辨识危险因素　④ 逐项编成可核查的问题。", "使用时列依据、检查结果、问题、责任人及整改期限，签字留证，整改后复查。"], "tip": "把“注意通行安全”改写为“疏散通道有无堆物堵塞？”表外新风险仍需留意。", "src": "课件 59–83", "quote": "09月21日 02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”", "keys": ["熟悉", "搜集", "划分", "复查"], "paper": [7], "key": false, "brief": "熟悉系统 → 收资料 → 划单元、辨危险 → 编问题｜签字、整改、复查", "chant": "叔搜花边", "links": "叔:熟悉系统 搜:搜集资料 花:划单元辨危险 边:编检查项目"}, {"id": 17, "c": 2, "name": "安全检查表五大优点", "q": "安全检查表法有哪些优点？", "hint": "全国检查表", "a": ["全面查找危险因素与薄弱环节，避免疏忽遗漏。", "简明易懂，实施方便，易于掌握。", "监督规章制度执行，使检查标准化、规范化。", "应用范围广，可用于设计、施工、验收和在役管理。", "检查结果是履行职责的凭据，有利于落实安全生产责任制。"], "tip": "“全国检查表”按联想顺序记。卷面写标准化、规范化，最后补检查记录是履职凭据，有利于落实安全生产责任制。", "src": "课件 69–72", "quote": "09月21日 02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”", "keys": ["疏忽遗漏", "简明易懂", "标准化、规范化", "应用范围广", "履行职责", "安全生产责任制"], "paper": [4], "key": true, "brief": "全面 · 简明 · 标准（规范） · 范围广 · 落实责任", "chant": "全国检查表", "links": "全全面 国范围广 检简明 查落实责任 表标准规范"}, {"id": 18, "c": 2, "name": "PHA定义、特点、适用范围", "q": "何为预先危险性分析 PHA？何时首选？", "hint": "图纸还没定，先粗看一遍。要找哪些危险、条件和后果？", "a": ["预先危险性分析是指在一项工程活动（包括设计、施工、生产、维修等）之前，对系统存在的各种危险因素、出现的条件以及导致事故的后果进行宏观、概略分析的定性方法。", "可用于开发研制、方案设计、样机、详细设计以及新建、改建、扩建。及早发现危险，便于从设计、工艺、设备上预防事故。"], "tip": "它能确定后续分析重点，精细的故障组合和概率还要另行分析。", "src": "课件 83–86", "quote": "", "keys": ["之前", "宏观、概略", "定性方法"], "paper": [8], "key": false, "brief": "工程前、概略看、定性判｜危险因素、出现条件、事故后果", "chant": "", "links": ""}, {"id": 19, "c": 2, "name": "PHA七步骤及危险等级", "q": "按序复述 PHA 七步。危险等级和可能性如何分？", "hint": "书院出事因记错", "a": ["熟悉系统 → 识别危险源 → 分析触发事件 → 确定事故情况 → 找出形成事故的原因事件 → 确定危险等级 → 制定安全措施。", "Ⅰ 安全、Ⅱ 临界、Ⅲ 危险、Ⅳ 灾难性。可能性 A 频繁、B 相当可能、C 偶尔、D 很少、E 几乎不发生。"], "tip": "危险源辨识看潜在危险性、存在状态、触发因素。例如物体可坠落伤人，搁在边缘，受碰撞。先背安临危灾，再单列 A～E。", "src": "课件 86–93", "quote": "10月12日 00:07:55　“预先危险性分析主要步骤有哪一些？”", "keys": ["熟悉系统", "识别危险源", "分析触发事件", "确定事故情况", "原因事件", "危险等级", "安全措施", "安全", "临界", "危险", "灾难性"], "paper": [8], "key": true, "brief": "熟悉系统 → 识别危险源 → 触发事件 → 事故情况 → 原因事件 → 定级 → 措施", "chant": "书院出事因记错", "links": "书熟悉系统 院识别危险源 出触发事件 事事故情况 因原因事件 记确定等级 错制定措施"}, {"id": 20, "c": 2, "name": "故障、故障模式、可靠性", "q": "故障、故障模式、故障原因与影响有何区别？", "hint": "灯丝断了，灯不亮，屋里一片黑。哪句是原因、模式、影响？", "a": ["故障指元件、子系统或系统在规定运行时间和条件内达不到设计规定功能，不能完成任务或完成不好。故障模式是故障的表现形式。原因是引起故障的因素，影响是故障对本层、上层及系统产生的后果。", "可靠性是在规定条件、规定时间内完成规定功能的能力。"], "tip": "供电中断是原因，泵不启动是模式，局部无流量、下游断水是影响。", "src": "课件 95–104", "quote": "", "keys": ["完成不好", "表现形式", "规定条件、规定时间"], "paper": [8], "key": false, "brief": "故障＝功能未达标｜原因看为什么坏，模式看怎么坏，影响看坏了怎样", "chant": "", "links": ""}, {"id": 21, "c": 2, "name": "典型设备故障模式", "q": "设备故障模式举例。哪些属于动作时序问题？", "hint": "闹钟提前响、到点不响、响了不停。对应哪三种时序故障？", "a": ["动作过早、规定时间不动作、规定时间不停止均与时序有关。还可能运行中失效、能力降低、输出超量或受阻。", "泵可误启动、误停机、反转。阀门可无法开闭、泄漏、堵塞。电气设备可短路、断路。支承结构可变形或松动。"], "tip": "按“设备＋异常表现”作答，避免把结果写成原因。", "src": "课件 100–104", "quote": "", "keys": ["不动作", "不停止", "反转", "泄漏"], "paper": [8], "key": false, "brief": "时序看早动、不动、不停｜泵反转、阀堵塞、电路断、支承松", "chant": "", "links": ""}, {"id": 22, "c": 2, "name": "FMEA分析步骤", "q": "故障类型和影响分析 FMEA 怎么做？", "hint": "准备、分析、处理，每组填三格。哪两格并排画？", "a": ["明确系统的情况和目的 → 确定分析的层次 → 建立故障模式清单 → 绘制功能框图和可靠性框图 → 分析故障模式和影响 → 评定故障等级 → 研究故障检测方法 → 提出预防措施 → 填写 FMEA 表。", "定义题｜分割系统，逐个分析子系统或元件的潜在故障类型、原因、影响并制定措施，主要用于系统安全设计。"], "tip": "第二、三项在原图并列。功能框图说明谁做什么，可靠性框图说明哪些部分必须成功。 第 106 页是流程图，第 107～110 页把相关步骤合并讲解。", "src": "课件 97、105–110", "quote": "", "keys": ["情况和目的", "层次", "故障模式清单", "功能框图和可靠性框图", "故障模式和影响", "故障等级", "故障检测方法", "预防措施", "FMEA 表"], "paper": [4, 8], "key": true, "brief": "准备：目的、层次、清单｜分析：画图、分析、定级｜处理：检测、措施、填表", "chant": "", "links": ""}, {"id": 23, "c": 2, "name": "致命度分析、FMECA", "q": "名词解释 · 致命度分析是什么？与 FMECA 有何关系？", "hint": "做完 FMEA，还要补算哪两样才能写成 FMECA？", "a": ["对可能造成人员伤亡或重大财产损失的故障类型，进一步分析产生致命影响的概率和等级，称为致命度分析。", "课件将故障类型和影响分析归为定性分析，致命度分析作定量补充，二者结合为故障类型、影响和致命度分析 FMECA。"], "tip": "只写“看后果有多严重”漏了筛选对象和发生概率。", "src": "课件 98", "quote": "", "keys": ["人员伤亡", "重大财产损失", "概率和等级", "定性", "定量"], "paper": [3], "key": false, "brief": "FMEA 定性分析故障和影响｜CA 定量看致命概率与等级｜两者合成 FMECA", "chant": "", "links": ""}, {"id": 24, "c": 2, "name": "HAZOP特点、术语、引导词", "q": "危险和操作性研究 HAZOP 有何特点？", "hint": "多少舞伴不想他", "a": ["从温度、压力、流量等工艺参数出发，研究可能出现的偏差，按影响大小确定防止危险转变为事故的措施。尤其适用于化工、石油化工装置的设计审查和运行分析。", "意图是应完成功能，偏差是偏离意图。用无、多、少、反向、伴随、部分、其他等引导词描述变化。", "引导词辨析｜少是数量不足，部分是缺少应有成分。两种原料都到但总量偏低是“少”，只到一种是“部分”。伴随指额外出现成分或活动，其他指原意图被替代。"], "tip": "“少＋流量”是流量偏低。“泵故障”是原因。“冷却不足”是后果。", "src": "课件 120–124", "quote": "", "keys": ["工艺参数", "偏差", "影响大小", "设计审查", "运行分析"], "paper": [4, 8], "key": true, "brief": "工艺参数＋引导词 → 偏差 → 原因 → 后果 → 对策", "chant": "多少舞伴不想他", "links": "多多 少少 舞无 伴伴随 不部分 想逆向 他其他"}, {"id": 25, "c": 2, "name": "HAZOP分析步骤", "q": "如何组织 HAZOP？以冷却水为例写一行。", "hint": "正常该有水，现在水流变小。沿着节点往下问四句。", "a": ["① 成立多专业研究组　② 收集系统资料　③ 分解系统、选择节点、明确功能　④ 应用引导词找偏差　⑤ 分析原因和后果　⑥ 提出措施、记录并逐节点复查。", "设计意图为按量供水。引导词“少”得到流量低。可能因泵性能下降，导致冷却不足，建议复核流量监测和维护记录。"], "tip": "优势是逐项分析较全面，代价是耗时、依赖详细资料和专业经验。", "src": "课件 122–127", "quote": "", "keys": ["研究组", "收集", "选择节点", "引导词", "原因和后果"], "paper": [8], "key": false, "brief": "组队 → 资料 → 节点分析 → 报告｜节点逐个查偏差、原因、后果、措施", "chant": "", "links": ""}, {"id": 26, "c": 2, "name": "事件树、事故树的区别", "q": "事件树 ETA 与事故树 FTA 各从哪头开始？", "hint": "电影从第一幕往后放，侦探从结局往回查。各是哪棵树？", "a": ["事件树由初始事件顺推，按后续环节成败分支，归纳出多种结局。事故树从不希望的顶事件逆推，用逻辑门演绎原因组合。"], "tip": "问“停泵后有哪些结局”用 ETA。问“哪些原因会导致断水”用 FTA。原因后果分析可以结合两者。", "src": "课件 128–155", "quote": "", "keys": ["初始事件", "归纳", "顶事件", "演绎"], "paper": [], "key": false, "brief": "事件树从原因推结果｜事故树从结果找原因", "chant": "", "links": ""}, {"id": 27, "c": 3, "name": "事故树符号、逻辑门、编制原则", "q": "事故树常用符号和逻辑门是什么？如何编树？", "hint": "从楼顶往下画。画到哪种形状就到了基本事件？哪种表示暂不展开？", "a": ["矩形表示顶事件或中间事件，圆形表示基本事件，菱形表示未展开事件，房形表示正常事件，三角形表示转移。", "任一发生就足够用或门，全部发生才够用与门。顺序与门要求次序，条件门有附加条件，表决门要求 n 项至少 k 项发生。", "界定系统与工况，明确顶事件，逐层找直接原因并判定逻辑关系，直到分析边界，复核遗漏和重复。"], "tip": "门间标出中间事件。重复出现的同一原因沿用同一编号。", "src": "课件 151–190", "quote": "", "keys": ["矩形", "圆形", "菱形", "房形", "三角形", "或门", "与门"], "paper": [9], "key": true, "brief": "事件看形状、逻辑看门、转移看三角｜定边界 → 选顶事件 → 逐层追因 → 复核", "chant": "", "links": ""}, {"id": 28, "c": 3, "name": "割集、径集、重要度定义", "q": "名词解释 · 割集、径集、最小性和三种重要度。", "hint": "想象两份名单。一份全发生就出事，另一份全不发生就安全。删掉一项试试。", "a": ["割集是一组基本事件，全部发生就足以使顶事件发生。径集是一组基本事件，全部不发生就足以使顶事件不发生。", "删去其中任何一个就不再具有上述保证，称最小割集或最小径集。", "结构重要度看逻辑位置，概率重要度看基本事件概率等量变化的影响，临界重要度看等比例变化的相对影响。"], "tip": "最小不等于数量最少。A 与 BC 可以同时是最小割集。", "src": "课件 151–311", "quote": "", "keys": ["全部发生", "全部不发生", "任何一个", "逻辑位置", "等量变化", "等比例变化"], "paper": [2, 3, 10], "key": true, "brief": "割集全发生，顶事件必发生｜径集全不发生，顶事件必不发生｜最小＝再删一个就失去保证", "chant": "", "links": ""}, {"id": 29, "c": 2, "name": "浴盆曲线、可靠性概念", "q": "画出浴盆曲线，并区别可靠性、可靠度、故障率。", "hint": "找藕？好！", "a": ["横轴时间，纵轴故障率 λ。早期故障期递减，偶发故障期近似恒定，磨损故障期递增。对应筛选磨合、维护监测、预防更换。", "可靠性是规定条件、规定时间内完成规定功能的能力。可靠度 R(t) 是该事件的概率。恒定故障率时 R(t)=exp(−λt)，失效概率为 1−R(t)。", "λ 是单位时间的率。平均故障间隔时间 MTBF 可用累计运行时间除以故障次数估计。", "维修度 M 是故障后在允许时间内修好的概率，有效度 A 是可修复系统在规定条件和时间内保持正常状态的概率。MTTF 看首次故障前的平均工作时间，MTBF 看相邻故障间的平均正常工作时间，MTTR 看平均修复时间。", "推导｜由 λ(t)＝−R′(t)÷R(t) 和 R(0)＝1，积分得 ln R(t)＝−∫₀ᵗ λ(u)du。λ 为常量时才化为指数式 exp(−λt)。"], "tip": "故障率恒定时，若 λ＝0.001 每小时，t＝100 小时，R＝exp(−0.1)≈0.9048。课件也用“偶然、耗损”。累计磨损量随时间增大，不能画成浴盆。", "src": "课件 141、332–334、455–458", "quote": "11月09日 00:25:50　“故障率曲线上次也跟你们说过了，这都是考试内容，”", "keys": ["故障率", "递减", "近似恒定", "递增", "能力", "概率", "exp(−λt)"], "paper": [11], "key": true, "brief": "初期下降 ↘　偶发持平 →　磨损上升 ↗｜可靠性是能力，可靠度是概率，故障率是率", "chant": "找藕？好！", "links": "找初期↘ 藕偶发→ 好耗损↗"}, {"id": 30, "c": 4, "name": "安全评价定义、目的、分类", "q": "安全评价是什么？可以按什么阶段划分？", "hint": "一家厂从图纸、试运行到正式生产，三次评价分别叫什么？", "a": ["安全评价也称危险度评价。对系统内存在的危险性及其严重程度，以既定指数、等级或概率值进行分析和评估，针对这些危险制定相应安全对策，使系统安全性达到社会公众所需求的水平。", "可行性研究阶段做安全预评价，建成试运行后做验收评价，已运行系统做现状评价，专门问题做专项评价。"], "tip": "课件另引 AQ 8001—2007 的三类口径，只列预评价、验收评价、现状评价。看清题干。", "src": "课件 314–320", "quote": "10月26日 01:20:15　“现状评价”", "keys": ["危险度评价", "指数、等级或概率值", "预评价", "验收评价", "现状评价", "专项评价"], "paper": [11], "key": false, "brief": "辨识危险 → 评可能性与严重度 → 提对策｜按阶段分三类，专项另列", "chant": "", "links": ""}, {"id": 31, "c": 4, "name": "安全评价七大程序", "q": "按顺序写安全评价的七项程序。", "hint": "评价前先准备什么？最后交什么？", "a": ["① 前期准备 → ② 辨识与分析危险、有害因素 → ③ 划分评价单元 → ④ 定性、定量评价 → ⑤ 提出安全对策措施建议 → ⑥ 作出评价结论 → ⑦ 编制安全评价报告。"], "tip": "PHA 第一步是熟悉系统，评价第一步是前期准备。评价单元在危险辨识之后划分。", "src": "课件 321", "quote": "", "keys": ["前期准备", "辨识与分析", "划分评价单元", "定性、定量评价", "对策措施", "评价结论", "评价报告"], "paper": [11], "key": false, "brief": "准备 → 辨识 → 划分 → 评价 → 措施 → 结论 → 报告", "chant": "", "links": ""}, {"id": 32, "c": 4, "name": "定性、定量、半定量评价", "q": "定性、半定量、定量，怎样从答案辨认？", "hint": "“很高”“80 分”“每年损失两万元”，这三个答案分别是哪一类？", "a": ["① 定性用语言或类别描述危险。② 半定量以分值、指数进行相对比较。③ 定量给出概率、频率或损失等有明确含义的量。"], "tip": "“风险高”“评分 80”“每年期望损失两万元”依次对应。80 分不能解释成 80% 的概率。", "src": "课件 320", "quote": "", "keys": ["类别", "分值、指数", "概率、频率"], "paper": [11], "key": false, "brief": "定性用词，半定量打分，定量算概率或损失", "chant": "", "links": ""}, {"id": 33, "c": 4, "name": "概率评价、风险矩阵", "q": "如何用概率和后果评价风险？甲概率 0.1、损失 100，乙概率 0.01、损失 2000。", "hint": "一个常丢零钱，一个偶尔丢钱包，谁的期望损失更大？", "a": ["风险矩阵按发生可能性和后果严重程度两轴找交点，按给定准则读出等级。", "单一损失情景的期望损失为概率乘损失量，多个互斥情景求加权和。甲 10，乙 20。"], "tip": "乙概率低，期望损失反而更高。矩阵等级由题表决定。", "src": "课件 313、329–330", "quote": "", "keys": ["可能性", "严重程度", "加权和"], "paper": [11], "key": false, "brief": "矩阵看概率与后果的交点｜期望＝概率 × 损失｜甲 10，乙 20", "chant": "", "links": ""}, {"id": 34, "c": 4, "name": "道化法评价步骤", "q": "道化法从选单元到估算损失，怎样走完整流程？", "hint": "在厂区地图上圈出一个单元。怎么算指数，圈多大范围，最后算哪几笔损失？", "a": ["① 选工艺单元　② 查物质系数 MF　③ 求一般及特殊工艺危险系数 F₁、F₂　④ 算 F₃ 和火灾爆炸指数 F&EI　⑤ 查表定级。", "确定暴露半径、面积及区域内财产更换价值，求危害系数和基本最大可能财产损失，结合安全补偿系数得到实际最大可能财产损失。", "再估最大可能工作日损失 MPDO 和停产损失 BI。BI＝月产值×0.7×MPDO÷30。"], "tip": "课件暴露半径 r＝0.84×F&EI，单位英尺。暴露面积 πr²。换成米要先乘 0.3048。", "src": "课件 339–351", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["工艺单元", "物质系数", "暴露半径", "危害系数", "停产损失"], "paper": [11], "key": true, "brief": "选单元 → 查系数 → 算指数 → 定暴露范围 → 估损失、做补偿 → 下结论", "chant": "", "links": ""}, {"id": 35, "c": 4, "name": "道化法的系数", "q": "道化法的 MF、F₁、F₂、F₃、C 分别是什么？", "hint": "两个工艺系数先配对，再找物质系数。最后哪三个 C 一起打折？", "a": ["MF 为物质系数。F₁ 为一般工艺危险系数，F₂ 为特殊工艺危险系数。单元危险系数 F₃＝F₁×F₂。火灾爆炸指数 F&EI＝MF×F₃。", "安全措施补偿系数 C＝C₁工艺控制×C₂物质隔离×C₃防火。补偿后指数为 C×F&EI。"], "tip": "给的是附加罚值就按表加基准值，给的是完整 F₁、F₂ 就直接乘。 F₁ 偏向损害程度，F₂ 偏向事故发生概率。", "src": "课件 344–350", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["一般工艺", "特殊工艺", "F₁×F₂", "MF×F₃", "工艺控制", "物质隔离", "防火"], "paper": [11], "key": true, "brief": "一般 × 特殊＝单元｜单元 × 物质＝指数｜补偿记控、隔、防", "chant": "", "links": ""}, {"id": 36, "c": 4, "name": "蒙德法四大改进", "q": "蒙德法在道化法上做了哪四项改进？", "hint": "独特补光", "a": ["① 增加毒性的概念和计算。② 发展补偿系数。③ 纳入特殊工程类型。④ 扩大对工程及储存设备的适用范围。"], "tip": "遇到“有毒物质”要把毒性评价写进选法理由。课件也写作蒙特法或 ICI Mond。", "src": "课件 352–360", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["毒性", "补偿系数", "特殊工程", "储存设备"], "paper": [12], "key": true, "brief": "毒性 · 补偿 · 特殊工程 · 适用范围", "chant": "独特补光", "links": "独:毒性概念与计算 特:特殊工程类型 补:补偿系数 光:适用范围广"}, {"id": 37, "c": 4, "name": "蒙德法六种补偿措施", "q": "按 K₁ 至 K₆ 写蒙德法六种抵消措施。", "hint": "K₁ 到 K₆，哪两项分别是防火和消防？", "a": ["K₁ 改进容器设计　K₂ 加强工艺过程控制　K₃ 安全态度教育", "K₄ 防火措施　K₅ 隔离危险的装置　K₆ 消防措施", "抵消后危险等级 R₂＝R₁×K₁×K₂×K₃×K₄×K₅×K₆。"], "tip": "K₄ 防火，K₆ 消防。两项要分开写。", "src": "课件 359–360", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["容器设计", "工艺过程控制", "安全态度教育", "防火", "隔离", "消防"], "paper": [12], "key": true, "brief": "容器、工艺｜态度、防火｜隔离、消防", "chant": "", "links": ""}, {"id": 38, "c": 4, "name": "道化法与蒙德法比较", "q": "比较道化法与蒙德法。如何说明选法理由？", "hint": "同一家厂，题干突然多问了毒性。你会换哪种评价法？", "a": ["共同点是按单元考虑物质及工艺危险，再考虑安全措施的补偿。", "道化法侧重火灾爆炸危险和损失，三类补偿。蒙德法扩展到毒性等危险，六种抵消措施，适用范围更广。"], "tip": "仅比较火灾爆炸危险可选道化法。题干要求同时考虑毒性，可选蒙德法。", "src": "课件 326–360", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["火灾爆炸", "毒性", "六种"], "paper": [12], "key": true, "brief": "同看物质、工艺、补偿｜道化重火灾爆炸，三 C｜蒙德加毒性，六 K", "chant": "", "links": ""}, {"id": 39, "c": 4, "name": "快速排序法的 16 类单元", "q": "快速排序法的 16 类单元如何分四组默写？", "hint": "跟着一批物料进厂，走到入库。每一站能认出哪四类单元？", "a": ["① 供料、反应、蒸馏、收集。", "② 破碎、泄料、骤冷、加热或制冷。", "③ 压缩、洗涤、过滤、造粒塔。", "④ 火炬系统、回收部分、储罐等大容器、袋瓶桶装危险物质场所。"], "tip": "四组仅为记忆分组。加热或制冷合为一项。", "src": "课件 362 · 11月9日 00:08:14–00:08:35", "quote": "11月09日 00:08:27　“把生产装置划分成的单元有我会给个3个或者4个你去选择，”", "keys": ["供料", "反应", "蒸馏", "收集", "破碎", "泄料", "骤冷", "加热或制冷", "压缩", "洗涤", "过滤", "造粒塔", "火炬系统", "回收", "储罐", "袋瓶桶"], "paper": [12], "key": true, "brief": "物料处理、化工过程、后续处理、回收储存｜火灾爆炸与毒性分别定级，取高者", "chant": "", "links": ""}, {"id": 40, "c": 4, "name": "生产设备安全评价", "q": "生产设备安全评价从哪些现场证据入手？", "hint": "去车间验一台机器。围着它看一圈，开起来看一遍，再翻哪本记录？", "a": ["划定设备范围，对照标准查安全标志、仪表显示、阀门与管线、警报装置、运行维护情况，记录偏差并按标准评分汇总，提出整改和复核要求。", "按课件四个方面展开，先看设备本体，再看操作运转、环境、维护检修。"], "tip": "仪表示值偏高不一定是实际压力偏高，要核查仪表和现场证据。", "src": "课件 368–385", "quote": "", "keys": ["设备本体", "操作运转", "环境", "维护检修"], "paper": [12], "key": false, "brief": "本体、运转、环境、检修｜看现场 → 对标准 → 记偏差 → 评分整改", "chant": "", "links": ""}, {"id": 41, "c": 4, "name": "安全管理评价", "q": "安全管理评价查什么？如何避免只看文件？", "hint": "培训制度挂在墙上。怎么证明有钱办、有人上、确实办过？", "a": ["查责任制、制度规程、教育培训、安全目标、档案、人员和经费。按指标及权重对照标准评分、综合评价、确定薄弱环节。", "再补“三同时”审批、事故处理“四不放过”、安全工作“五同时”、安全管理图表及部门指标分解。"], "tip": "评价培训要核对计划、签到、考核及岗位表现，不能只看制度文本。", "src": "课件 386–389", "quote": "", "keys": ["责任制", "制度规程", "教育培训", "安全目标"], "paper": [12], "key": false, "brief": "制度、资源、执行、记录｜对标评分 → 加权汇总 → 找薄弱点", "chant": "", "links": ""}, {"id": 42, "c": 4, "name": "综合安全评价及实例", "q": "综合评价为什么要修正固有危险？写出课件关系式。", "hint": "把 H 拆成两部分，再把内在部分往下拆两层。", "a": ["结合固有危险与人、机、环境及管理状态。H＝H内＋H外，H内＝K·B，B＝Wᵦ·D·P。", "Wᵦ 是能量危险系数，D 反映人员密度或出现频次，P 反映事故概率或频数，K 表示可控危险未受控程度。"], "tip": "若 B＝40、K＝0.3、H外＝5，则 H＝17。比较前先统一单元划分与指标口径。", "src": "课件 390–396", "quote": "", "keys": ["H内＋H外", "K·B", "能量危险系数"], "paper": [12], "key": false, "brief": "内外相加｜内部＝未受控程度 × 固有危险｜固有危险看能量、人员、概率", "chant": "", "links": ""}, {"id": 43, "c": 5, "name": "危险控制目的、宏微观控制", "q": "危险控制的目的是什么？宏观和微观有何区别？", "hint": "从全市到一家工厂，控制手段怎么变？哪三项损失指标要降？", "a": ["降低事故发生频率，减少事故严重程度和每次事故的经济损失。", "宏观面向社会或系统整体，运用法制、经济、教育手段。微观针对具体危险源，采用工程技术和管理措施。"], "tip": "行业立规与企业现场整改分属两个尺度。", "src": "课件 419–420", "quote": "", "keys": ["频率", "严重程度", "经济损失", "法制、经济、教育", "工程技术和管理"], "paper": [13], "key": false, "brief": "降频率、减后果、少损失｜宏观看法制、经济、教育，微观看技术、管理", "chant": "", "links": ""}, {"id": 44, "c": 5, "name": "危险控制四大原则", "q": "四大危险控制原则各用什么例子解释？", "hint": "多动必分", "a": ["闭环控制 → 检测、反馈、决策、整改后复核。", "动态控制 → 随系统条件变化实时调整。", "分级控制 → 按危险程度和管理层级分配职责。", "多层次控制 → 同一危险采用多道相互补充的控制。", "多层次六项｜① 根本的预防性控制　② 补充性控制　③ 防止事故扩大的预防性控制　④ 维护性能的控制　⑤ 经常性控制　⑥ 紧急性控制。"], "tip": "分级问“谁负责”，多层次问“有几道措施”。课件一般列六层，按危险程度选用。", "src": "课件 421–424", "quote": "", "keys": ["闭环控制", "动态控制", "分级控制", "多层次控制"], "paper": [13], "key": true, "brief": "闭环看反馈 · 动态看变化 · 分级看职责 · 多层次看多道防护", "chant": "多动必分", "links": "多:多层次控制 动:动态控制 必:闭环控制 分:分级控制"}, {"id": 45, "c": 5, "name": "决策定义、分类", "q": "如何定义决策？确定型、风险型、完全不确定型怎样区分？", "hint": "明天一定晴、七成晴、根本不知道概率。三次出门各是哪类决策？", "a": ["决策是在认识客观规律和主客观条件基础上，寻求并实现最佳准则和行动方案的活动。广义包括准备、优选和实施，狭义侧重选择。", "确定型的条件和结果明确。风险型有多种状态且概率已知。完全不确定型缺少状态概率。"], "tip": "写出多个可能后果，仍需知道各自概率才可按风险型求期望。", "src": "课件 425–438", "quote": "", "keys": ["准备、优选和实施", "概率已知", "缺少状态概率"], "paper": [13], "key": false, "brief": "决策就是择优并实施｜结果明确、概率已知、概率未知", "chant": "", "links": ""}, {"id": 46, "c": 5, "name": "决策过程及要素", "q": "决策过程与决策要素分别有哪些？", "hint": "要不要换设备？从提出问题到实施，中间经过哪三步？", "a": ["过程是① 提出问题　② 明确目标　③ 构造模型　④ 分析评价并决定　⑤ 实施或重新评价。", "要素是① 决策单元与决策者　② 准则体系　③ 结构和环境　④ 决策规则。"], "tip": "过程按时间排。要素回答谁决策、按什么标准、处于什么环境、如何选择。", "src": "课件 425–438", "quote": "", "keys": ["提出问题", "明确目标", "构造模型", "分析评价", "决策规则"], "paper": [13], "key": false, "brief": "问题 → 目标 → 模型 → 评价决定 → 实施｜谁决策、按什么准则、什么环境、什么规则", "chant": "", "links": ""}, {"id": 47, "c": 5, "name": "评分法、决策树法原理", "q": "何时用评分法？何时用决策树？", "hint": "给方案打分，还是画出不同结局？树上的圆和方各干什么？", "a": ["评分法统一指标方向和标准，汇总专家评分，确定权重，计算加权总分后择优。", "决策树把方案和随机状态展开。方形为决策点，圆形为机会点。由右向左，机会点算期望，决策点择优。"], "tip": "权重体现重视程度，概率体现状态发生可能性。两者不能互换。", "src": "课件 425–438", "quote": "", "keys": ["权重", "方形", "圆形", "由右向左"], "paper": [13], "key": false, "brief": "多指标用评分法｜多状态用决策树｜圆算期望，方做选择", "chant": "", "links": ""}, {"id": 48, "c": 5, "name": "固有危险源五大分类", "q": "五大类固有危险源各举一例。", "hint": "花店寄福气", "a": ["① 化学类如有毒物质　② 电气类如带电体　③ 机械类含土木工程如运动部件和不稳构件　④ 辐射类如射线　⑤ 其他类如高温、湿度和生物危害。"], "tip": "有固有危险不等于已经发生事故，还需分析触发因素。 课件把高压气体列入其他危险源，机械类含土木。", "src": "课件 439–444", "quote": "11月16日 00:41:45　“所以到时候我认为我随便挑几个危险源，你选择”", "keys": ["化学", "电气", "机械", "辐射", "其他"], "paper": [], "key": true, "brief": "化学、电气、机械、辐射、其他", "chant": "花店寄福气", "links": "花:化学 店:电气 寄:机械 福:辐射 气:其他"}, {"id": 49, "c": 5, "name": "六种危险控制方法", "q": "控制固有危险有哪六种方法？", "hint": "消防隔空流转", "a": ["① 消除危险　② 控制危险　③ 防护危险　④ 隔离防护　⑤ 保留危险　⑥ 转移危险。", "依次可联想无害替代、限制危险状态、个体防护、空间分离、评估后承担残余风险、保险分担经济损失。"], "tip": "风险转移并不会自动降低设备故障概率。", "src": "课件 445–447", "quote": "", "keys": ["消除危险", "控制危险", "防护危险", "隔离防护", "保留危险", "转移危险"], "paper": [13], "key": false, "brief": "消除、控制、防护、隔离、保留、转移", "chant": "消防隔空流转", "links": "消:消除危险 防:防护危险 隔:隔离防护 空:控制危险 流:保留危险 转:转移危险"}, {"id": 50, "c": 5, "name": "降低事故概率的措施", "q": "降低事故发生概率的四类措施是什么？", "hint": "工人扛机", "a": ["① 提高设备可靠性　② 选用可靠工艺技术降低危险因素的感度　③ 提高系统抗灾能力　④ 减少人为失误。", "可靠性可从元件质量、备用和平行冗余、恶劣环境保护、预防性维修入手。人的方面重视教育、改善劳动条件及自动化。"], "tip": "感度指危险因素转化为事故的难易程度。", "src": "课件 448–460", "quote": "", "keys": ["可靠性", "感度", "抗灾能力", "人为失误"], "paper": [], "key": false, "brief": "设备可靠、工艺低感、系统抗灾、减少人误", "chant": "工人扛机", "links": "工:工艺降感度 人:减少人为失误 扛:系统抗灾 机:设备更可靠"}, {"id": 51, "c": 5, "name": "冗余技术四种分类", "q": "什么是冗余？四种形式如何辨认？", "hint": "冰川备票", "a": ["采用多个部件或通道实现同一功能，提高安全性和可靠性。并联冗余可同时工作，备用冗余需要时接替，表决冗余要求达到规定票数，串联冗余利用串接元件实现特定功能。"], "tip": "先看成功条件。若任一元件失效就导致系统失效，单纯串联会降低可靠度。共用电源还可能带来共因失效。", "src": "课件 450–454", "quote": "", "keys": ["并联冗余", "备用冗余", "表决冗余", "串联冗余"], "paper": [], "key": false, "brief": "并联同时、备用接替、表决看票、串联串接", "chant": "冰川备票", "links": "冰:并联·同时工作 川:串联·串接元件 备:备用·需要时接替 票:表决·票数达标"}, {"id": 52, "c": 5, "name": "设备磨损、人的行为及失误", "q": "磨损曲线分几段？SRK 模型和人误如何区分？", "hint": "熟路换挡、看红灯停车、封路后另找路线，分别靠什么？", "a": ["累计磨损量随时间经历初期磨合、正常磨损、剧烈磨损。故障率则呈浴盆形。", "技艺型依靠熟练动作如换挡，规则型依据信号和规程，知识型分析陌生情境如选择新路线。", "无意识滑误、遗漏与规则性或知识性错误要区分，故意违规又是另一类。"], "tip": "做错动作、忘记动作、选错规则，三种情况对应不同改进措施。", "src": "课件 455–465", "quote": "", "keys": ["初期磨合", "正常磨损", "剧烈磨损", "技艺型", "规则型", "知识型"], "paper": [], "key": false, "brief": "磨合 → 正常 → 剧烈｜技艺靠熟练、规则靠规程、知识靠推理", "chant": "", "links": ""}, {"id": 53, "c": 5, "name": "减轻事故后果的措施", "q": "减轻事故后果从哪四个方面作答？", "hint": "闲人换衣", "a": ["① 限制能量或分散风险　② 防止能量逸散　③ 加装缓冲能量的装置　④ 避免人身伤亡。", "例如限制速度、限制影响范围、缓冲冲击、减少人员暴露并做好应急救助。"], "tip": "“限制能量或分散风险”属第一项。别把预防性维修直接当作减轻后果的例子。", "src": "课件 466–468", "quote": "", "keys": ["限制能量", "分散风险", "能量逸散", "缓冲", "人身伤亡"], "paper": [], "key": false, "brief": "限制能量或分散风险 → 防逸散 → 加缓冲 → 护人员", "chant": "闲人换衣", "links": "闲:限制能量或分散风险 人:避免伤亡 换:加装缓冲装置 衣:防能量逸散"}, {"id": 54, "c": 6, "name": "重大危险源、临界量、单元", "q": "什么是危险化学品重大危险源、临界量、单元？", "hint": "仓库里有两种物质，各自都没到临界量。还要算什么？", "a": ["长期或临时生产、使用或储存危险化学品，且数量等于或超过规定临界量的单元，构成危险化学品重大危险源。", "临界量是规定的数量阈值。单元是辨识和分级的基本边界，分生产单元、储存单元。"], "tip": "按题目和指定标准划单元，同一单元内合并判定。重大危险源是事前概念，重大事故看已发生的后果。", "src": "投影 658–661", "quote": "11月23日 00:31:28　“啊所以生产使用或者是储存危险化学品且危险化学品的数量等于或者超过临界量的单元，”", "keys": ["生产、使用或储存", "等于或超过", "临界量", "生产单元、储存单元"], "paper": [14], "key": true, "brief": "重大危险源＝危险化学品达到临界量的单元｜临界量＝规定数量阈值｜单元＝生产或储存的辨识边界", "chant": "", "links": ""}, {"id": 55, "c": 6, "name": "重大危险源辨识及分级", "q": "重大危险源如何辨识？如何分级？", "hint": "S 刚好等于 1 能不能进门？进门后 R 等于 50 站在哪一级？", "a": ["单一物质 q≥Q 即构成。多种物质同单元 S＝Σ(qᵢ÷Qᵢ)，S≥1 构成。", "构成后计算 R＝αΣ(βᵢ·qᵢ÷Qᵢ)。α 反映周边暴露人员，βᵢ 反映物质危险性。", "R≥100 一级，50≤R＜100 二级，10≤R＜50 三级，R＜10 四级。"], "tip": "按课堂 GB 18218—2018 口径练习。只给 S＝1.1 可辨识，不能直接判断级别。", "src": "投影 663–668、11月23日", "quote": "11月23日 00:40:33　“啊这里取值这里就不用大家记，然后校正系数阿尔法的取值也不需要你记”", "keys": ["S≥1", "暴露人员", "物质危险性", "100", "50", "10"], "paper": [14], "key": true, "brief": "先辨识，看 S 是否达到 1｜再分级，看 R 跨过 10、50、100 哪条线", "chant": "", "links": ""}, {"id": 56, "c": 6, "name": "事故等级、应急预案", "q": "生产安全事故等级按什么划分？三类应急预案如何选？", "hint": "同一起事故，三项指标各报一个等级。听谁的？再默写三行下限。", "a": ["一般、较大、重大、特别重大依次升档。进入后三档的死亡人数下限为 3、10、30 人，重伤人数下限为 10、50、100 人，直接经济损失下限为 1000、5000、10000 万元。任一指标达到即按对应最高档。", "综合应急预案统筹全局，专项应急预案针对某类事故，现场处置方案针对具体场所、装置或设施。"], "tip": "例如死亡 2 人、重伤 12 人、直接经济损失 300 万元，按重伤指标判为较大。重伤含急性工业中毒。", "src": "投影 670 · 11月23日 00:23:58 · 条例第3条", "quote": "", "keys": ["3、10、30", "10、50、100", "1000、5000、10000", "综合应急预案", "专项应急预案", "现场处置方案"], "paper": [14], "key": false, "brief": "死亡 3、10、30 人｜重伤 10、50、100 人｜损失 1000、5000、10000 万元｜取最高档", "chant": "", "links": ""}, {"id": 57, "c": 6, "name": "安全预测定义、组成、分类", "q": "安全预测的定义、四个组成、两种分类是什么？", "hint": "信息分析技术结果", "a": ["从历史和现状推断系统未来安全状况及趋势。四组成为① 预测信息　② 预测分析　③ 预测技术　④ 预测结果。", "按时间分长期、中期、短期。教材按范围分宏观和微观，课堂另讲国家宏观、行业地区中观、单位微观。", "教材 PDF 94 的预测分析分定性、定量、定时、定比、预测结果评价分析。五种分析不同于四个组成部分。"], "tip": "问“组成”不用画流程。预测程序见第 38 题。", "src": "教材 PDF 89–91、投影 675–677", "quote": "11月23日 01:27:10　“预测是由哪4部分构成的？”", "keys": ["预测信息", "预测分析", "预测技术", "预测结果", "宏观", "微观"], "paper": [], "key": true, "brief": "由过去和现在推未来｜信息、分析、技术、结果｜时间分长中短，范围分宏观微观", "chant": "信息分析技术结果", "links": "信息:预测信息 分析:预测分析 技术:预测技术 结果:预测结果"}, {"id": 58, "c": 6, "name": "预测四阶段十步骤", "q": "预测的四阶段十步骤如何画？教材四原则是什么？", "hint": "3232 · 实习看脸", "a": ["确定预测目标和任务｜① 确定预测目的 → ② 制定预测计划 → ③ 确定预测时间", "输入信息｜④ 收集预测资料 → ⑤ 检验现有资料", "预测处理｜⑥ 选择预测方法 → ⑦ 建立预测模型 → ⑧ 进行推测或计算", "输出结果｜⑨ 预测结果的鉴定 → ⑩ 修正预测结果", "教材四原则｜① 连贯的原则　② 系统的原则　③ 实事求是的原则　④ 大量观察的原则。"], "tip": "按教材图 3-2 从左到右画四框，补上从处理后返回处理前的反馈箭头。投影 679–680 的七步是课堂简化版，681 页另讲连贯、类推、相关、系统。末课指定按书答。", "src": "教材 PDF 91 图 3-2、93 页", "quote": "11月23日 01:28:28　“预测可以分为4个阶段10个步骤，那么你用图示”", "keys": ["确定预测目的", "制定预测计划", "确定预测时间", "收集预测资料", "检验现有资料", "选择预测方法", "建立预测模型", "进行推测或计算", "预测结果的鉴定", "修正预测结果", "连贯", "系统的原则", "实事求是", "大量观察"], "paper": [], "key": true, "brief": "目标任务 → 输入信息 → 预测处理 → 输出结果｜画图记反馈", "chant": "3232 · 实习看脸", "links": "实实事求是 习系统 看大量观察 脸连贯"}, {"id": 59, "c": 6, "name": "各类预测方法", "q": "预测方法分哪三类？怎样选用？实际值 12、本期预测 8、α＝0.25，求下期预测。", "hint": "只有专家意见、有历年数据、有变量关系，各找哪类方法？", "a": ["经验推断中德尔菲法用匿名、多轮征询与反馈促成意见收敛。时间序列可用移动平均、指数平滑、趋势分析。", "回归拟合变量关系，马尔柯夫链用当前分布乘转移矩阵，灰色预测适合数据少、信息不完全情形。", "下期预测＝α×本期实际＋(1−α)×本期预测。实际 12、预测 8、α＝0.25，得 9。", "教材三大类｜经验推断预测法、时间序列预测法、计量模型预测法。时间序列还包括周期变动、线性和非线性趋势分析。德尔菲法又译特尔斐法。", "一步转移举例｜当前正常、异常各占 0.8、0.2，正常转异常概率 0.1，异常保持概率 0.6，下一期异常比例＝0.8×0.1＋0.2×0.6＝0.20。", "灰色 GM(1,1)｜原序列 3、4、5 一次累加为 3、7、12，相邻均值为 5、9.5，生成序列相邻作差可还原原值。"], "tip": "最近三期 2、4、6 的三期移动平均为 4。平滑系数越大，越重视新数据。", "src": "教材 PDF 89、94–116", "quote": "11月23日 01:40:19　“预测分类主要预测方法和分类有哪一些？我请同学回答。”", "keys": ["经验推断预测法", "时间序列预测法", "计量模型预测法", "匿名", "多轮"], "paper": [], "key": true, "brief": "经验推断、时间序列、计量模型｜指数平滑＝α × 实际＋(1−α) × 原预测", "chant": "", "links": ""}, {"id": 60, "c": 3, "name": "事故树绘制及布尔代数", "q": "两路供水共用电源 A，支路自身故障为 B、C。两路都停才断水。如何画树并化简？", "hint": "左右两路供水都靠同一个电源。同一个 A 在两条支路里出现，能当两次独立故障吗？", "a": ["左停＝A＋B，右停＝A＋C。顶事件为两者同时发生。", "T＝(A＋B)(A＋C)＝AA＋AC＋AB＋BC＝A＋BC。", "逻辑加为或、乘为与。幂等律 AA＝A，吸收律 A＋AX＝A。"], "tip": "这是自编贯穿例。题单第 2 页只有概率，没有指定树图，不能据此唯一反推结构。 ", "src": "课件 190–224 · 自编供水例", "quote": "11月02日 02:24:54　“你看我一个综合计算题”", "keys": ["A＋BC", "AA＝A", "A＋AX＝A"], "paper": [2], "key": true, "brief": "两路都停用与门，单路停用或门｜共用电源 A 只计一次｜T＝A＋BC", "chant": "", "links": ""}, {"id": 61, "c": 3, "name": "最小割集、最小径集", "q": "T＝A＋BC，求最小割集与最小径集，并写行列法规则。", "hint": "把每个割集写在一行。怎样让每一行都至少有一个事件不发生？", "a": ["割集行列法展开为 A、BC 两行。去重复并吸收超集，得 {A}、{B,C}。", "要让顶事件不发生，A 必须不发生，B、C 至少一个不发生。最小径集为 {A,B}、{A,C}。", "也可交换与或门并取反基本事件，求成功树最小割集。"], "tip": "加练 T＝ABC＋AD＋CE。最小割集为 ABC、AD、CE，最小径集为 AC、AE、CD、BDE。逐个检查是否挡住三行且不能删。", "src": "课件 196–242 · 演练", "quote": "11月02日 02:24:54　“你看我一个综合计算题”", "keys": ["{A}", "{B,C}", "{A,B}", "{A,C}"], "paper": [2, 10], "key": true, "brief": "或分行、与添列、吸收超集｜与或互换、事件取反，求成功树最小割集", "chant": "", "links": ""}, {"id": 62, "c": 3, "name": "等效事故树、结构重要度", "q": "用两类最小集合画 T＝A＋BC 的等效树。结构重要度怎样数？", "hint": "固定另外两个开关，只拨 A。四种搭配里，几种能让顶事件翻转？", "a": ["割集式 A＋BC。径集式 (A＋B)(A＋C)，这里画的是原顶事件。", "固定其余 n−1 项，令第 i 项从 0 变 1，顶事件随之翻转的组合数除以 2ⁿ⁻¹。", "A 在 BC 为 00、01、10 时关键，得 3÷4。B 仅在 A＝0、C＝1 时关键，C 同理。排序 A＞B＝C，数值 0.75、0.25、0.25。"], "tip": "结构重要度不代题给的实际概率。独立模型下也可把其他概率全设为 0.5，再算置 1 减置 0。", "src": "课件 243–265 · 演练", "quote": "10月19日 01:56:23　“结构重要度系数怎么求呢”", "keys": ["0.75", "0.25", "2ⁿ⁻¹"], "paper": [2, 10], "key": true, "brief": "割集上或下与，径集上与下或｜结构重要度＝翻转次数 ÷ 2ⁿ⁻¹", "chant": "", "links": ""}, {"id": 63, "c": 3, "name": "顶事件概率、容斥原理", "q": "T＝A＋BC，独立概率 0.1、0.2、0.3。求 Q，再用容斥复核。", "hint": "把两块重叠面积加起来，交叠的那一块算了几次？", "a": ["Q＝a＋(1−a)bc＝0.1＋0.9×0.2×0.3＝0.154。", "容斥复核 Q＝a＋bc−abc＝0.1＋0.06−0.006＝0.154。", "五事件加练 T＝ABC＋AD＋CE，各概率依次为 0.01 至 0.05，步长 0.01。Q＝abc＋ad＋ce−abcd−abce−acde＋abcde＝0.001904872。"], "tip": "两支路共用 A，不能把 0.28 和 0.37 相乘。容斥中同一基本事件只乘一次。 五事件结构和概率为配套练习，与题单 2 不是同一组数据。", "src": "课件 269–311 · 演练", "quote": "11月02日 02:24:54　“你看我一个综合计算题”", "keys": ["0.154", "0.001904872"], "paper": [2], "key": true, "brief": "独立与门相乘，或门相加减重叠｜Q＝a＋bc−abc＝0.154", "chant": "", "links": ""}, {"id": 64, "c": 3, "name": "概率重要度、临界重要度", "q": "Q＝a＋(1−a)bc，a、b、c 为 0.1、0.2、0.3。求概率与临界重要度。", "hint": "一个概率降 0.01，另一个降 1%。两道题该分别看哪种重要度？", "a": ["概率重要度 Iᵢ＝Q(qᵢ＝1)−Q(qᵢ＝0)，也等于对 qᵢ 求偏导。", "I(A)＝1−bc＝0.94，I(B)＝(1−a)c＝0.27，I(C)＝(1−a)b＝0.18。故 A＞B＞C。", "临界重要度 Cᵢ＝qᵢIᵢ÷Q。依次为 0.6104、0.3506、0.3506。故 A＞B＝C。"], "tip": "0.2×0.27 与 0.3×0.18 相同。临界重要度之和不要求等于 1。", "src": "课件 269–311 · 演练", "quote": "11月02日 02:24:54　“你看我一个综合计算题”", "keys": ["0.94", "0.27", "0.18", "0.6104", "0.3506"], "paper": [2], "key": true, "brief": "结构看位置、概率看等量、临界看等比例｜概率求偏导，临界再乘 qᵢ 除以 Q", "chant": "", "links": ""}, {"id": 65, "c": 2, "name": "事件树及串并联可靠度计算", "q": "题单第 5 页 · A 串 (B 并 C) 串 D。独立可靠度依次 0.95、0.9、0.9、0.9。画事件树求成功率。", "hint": "B 已成功，还要管 C 吗？如果 B 失败，第二条成功路径怎么写？", "a": ["第一条 A成、B成、D成，概率 0.95×0.9×0.9＝0.7695。", "第二条 A成、B败、C成、D成，概率 0.95×0.1×0.9×0.9＝0.07695。", "互斥成功路径相加得 0.84645。独立串并联复核 0.95×[1−(1−0.9)²]×0.9＝0.84645。", "通式｜独立串联 R＝∏Rᵢ。独立并联 R＝1−∏(1−Rᵢ)。所有互斥终态的概率相加应为 1。"], "tip": "一般沿路径乘条件概率，互斥路径相加。直接加 ABD 和 ACD 会重复计算两阀都通的情况。总失败概率 0.15355。", "src": "题单 5 · 课件 128–150", "quote": "", "keys": ["0.7695", "0.07695", "0.84645"], "paper": [5], "key": true, "brief": "独立串联全成功，并联至少一路成功｜同一路径相乘，互斥路径相加", "chant": "", "links": ""}, {"id": 66, "c": 4, "name": "道化法、快速排序法计算", "q": "道化 MF＝16，F₁＝1.5，F₂＝3，三个 C 为 0.8、0.9、0.75。另做快速排序，MF＝20，GPH＝0.5，SPH＝2，Tn＋Ts＝200。", "hint": "把两张草稿纸分开。一张算补偿前后，一张比较火灾爆炸和毒性等级。", "a": ["道化 F₃＝4.5，F&EI＝72（较轻），C＝0.54，补偿后 38.88。", "快速排序 F＝MF(1＋GPH)(1＋SPH)＝90。T＝(Tn＋Ts)(1＋GPH＋SPH)÷100＝7。", "F 以 65、95 分档，T 以 6、10 分档，等号归高档，两者取高。本题均为Ⅱ，故Ⅱ。"], "tip": "财损加练另给原成本 100 万、增长系数 1.2、危害系数 0.4、C＝0.5。更换价值 100×0.82×1.2＝98.4 万，基本损失 39.36 万，实际损失 19.68 万。", "src": "课件 326–367", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["4.5", "72", "0.54", "38.88", "90", "Ⅱ"], "paper": [], "key": true, "brief": "道化 72 × 0.54＝38.88｜快排 F＝90、T＝7，取高为Ⅱ级", "chant": "", "links": ""}, {"id": 67, "c": 5, "name": "加权评分法计算", "q": "技术、经济、社会同向评分，甲为 5、3、4，乙为 4、5、3。权重 0.5、0.3、0.2。选谁？", "hint": "评委给三个项目打分，每票分量不同。最后比高还是比低？", "a": ["甲＝5×0.5＋3×0.3＋4×0.2＝4.2。", "乙＝4×0.5＋5×0.3＋3×0.2＝4.1。", "均满足约束且得分越高越好，选择甲。"], "tip": "先核对权重之和为 1。若某项为成本型，先将方向统一。", "src": "课件 425–438", "quote": "", "keys": ["4.2", "4.1", "选择甲"], "paper": [], "key": false, "brief": "同向、同尺度 → 乘权重 → 加总取高｜甲 4.2 ＞ 乙 4.1", "chant": "", "links": ""}, {"id": 68, "c": 5, "name": "决策树计算", "q": "甲固定成本 8，另有 0.2 概率损失 30。乙固定成本 12，另有 0.05 概率损失 20。求最小期望成本。", "hint": "无论出不出事都要交一笔钱，出事才多交一笔。哪一笔要乘概率？", "a": ["甲＝8＋0.2×30＋0.8×0＝14。", "乙＝12＋0.05×20＋0.95×0＝13。", "满足约束时，按期望成本最小选择乙。"], "tip": "若末端已经是净收益，不要重复扣成本。期望收益取大，期望成本取小。", "src": "课件 425–438", "quote": "", "keys": ["14", "13", "选择乙"], "paper": [], "key": false, "brief": "固定成本＋概率 × 损失，取低｜甲 14 ＞ 乙 13，选乙", "chant": "", "links": ""}, {"id": 69, "c": 6, "name": "重大危险源计算", "q": "同一单元汽油和甲苯各 140 吨，题给临界量 200、500 吨。甲苯增至 150 吨会怎样？", "hint": "S 已经是 0.98。甲苯再增加多少吨，刚好补足最后的 0.02？", "a": ["原 S＝140÷200＋140÷500＝0.98＜1，未构成。", "增加后 S＝0.70＋0.30＝1，恰好构成。未给校正数据不能分级。", "若另给加权和为 40、α＝1.5，则 R＝60，判二级。", "课件 407 变式｜两座 50 m³ 液化石油气罐。仅有容积不能直接给出质量。假设同单元且只有这一种物质，Q＝50 吨。每罐按 22 吨算，S＝0.88。每罐按 25 吨算，S＝1。两组质量均为假设。"], "tip": "未构成不代表无风险。按题给临界量与版本答，切勿把 S 直接代作加权和。", "src": "投影 663 · 前问原题，后两问变式", "quote": "", "keys": ["0.98", "二级", "构成"], "paper": [], "key": true, "brief": "汽油 0.70 不变，甲苯 0.28 → 0.30｜S 从 0.98 到 1，刚好构成", "chant": "", "links": ""}, {"id": 70, "c": 6, "name": "油库作业 · 辨识与选法", "q": "油库作业 4 · 汽油罐 4×1 万 m³、煤油罐 3×5000 m³、柴油罐 3×8000 m³。水运进、管输储存、陆运出，远离人口密集区。找主次危险，判定是否构成重大危险源，选择方法并说明理由。", "hint": "道姑查树池", "a": ["物料｜易燃易爆，易蒸发扩散、积聚静电、受热膨胀，并有毒性。主要危险是火灾爆炸。", "分区｜输送区注意管道物理爆炸和火灾爆炸。装卸区还有车辆、机械伤害。储存区补中毒窒息、高处坠落、物体打击和触电。自然因素有高温、台风、雷暴、地震。", "辨识｜课件 405 明确判为构成重大危险源。若要求定量论证，按防火堤划储存单元，把设计最大储量换算成质量，按各自临界量求比值和。远离居民区不改变辨识阈值。", "课件列出五种方法，每个都要会说理由。① 安全检查表核对标准和现场记录。② FMEA 从泵、阀、管道的故障模式追查系统影响。③ 道化法比较单元火灾爆炸危险及可能损失。④ 事故树分析从油库火灾等顶事件追查原因组合。⑤ 池火灾分析评估泄漏液池着火后的热辐射影响范围。"], "tip": "老师估计油库综合题约 10～15 分（11 月 9 日 00:40:42）。11 月 9 日 00:40:32　“我要听你的原因”。考场按要求选用并说明理由，未提供参数时无需虚构评价数值。", "src": "课件 401–405 · 投影 544–546", "quote": "11月09日 00:40:06　“该油库存在哪些危险有害因素，其中主要危险危害因素是什么？是否构成重大危险源？”", "keys": ["火灾爆炸", "构成重大危险源", "安全检查表", "FMEA", "道化法", "事故树分析", "池火灾分析"], "paper": [], "key": true, "brief": "辨危险（物料、设备、环境） → 定主险、判重大危险源 → 选方法、说理由", "chant": "道姑查树池", "links": "道道化指数 姑故障分析 查检查表 树事故树 池池火灾"}, {"id": 71, "c": 1, "name": "系统工程与系统安全", "q": "系统工程、安全工程、系统安全、安全系统工程四者如何区分？", "hint": "四个近似名称里，哪个说的是安全状态？其余三个各解决什么问题？", "a": ["系统工程从系统观点出发，跨学科地用工程方法分析和解决问题，追求整体最优。安全工程用工程技术预知、控制和消除危险。", "系统安全是寿命周期内在约束条件下追求的最佳安全程度。安全系统工程是为实现系统及其全过程安全而分析、评价、控制风险的科学技术。"], "tip": "题单第 3 页印的是“安全系统”。课件第 26 页定义“系统安全”。若问前者，用要素、相互作用、安全功能解释，并举例，勿冒充课件原句。", "src": "题单 3、6 · 课件 19–21、26、29", "quote": "", "keys": ["整体最优", "最佳安全程度", "全过程安全"], "paper": [6], "key": false, "brief": "系统工程求整体最优｜安全工程防危险｜系统安全是状态｜安全系统工程管全过程风险", "chant": "", "links": ""}, {"id": 72, "c": 2, "name": "分析方法选用", "q": "八种系统安全分析方法有哪些？选择先看什么？", "hint": "工厂交来一张检查表、一台故障泵和一条流量偏低的管道。你各选什么方法？", "a": ["① 安全检查表分析　② 预先危险性分析　③ 故障类型和影响分析　④ 危险性和可操作性研究　⑤ 事件树分析　⑥ 事故树分析　⑦ 系统可靠性分析　⑧ 因果分析。", "先看系统寿命阶段，再看分析目的、已有资料、系统特点与危险性，兼顾人员经验、期限和资源。"], "tip": "第 53 页用 SCA 表示检查表分析，第 328 页用 SCL。卷面优先写中文全名。", "src": "题单 7 · 课件 51–55", "quote": "09月28日 01:05:20　“还有我们的原因后果分析，呢还有我们的发展和分析呢是吧？我出的题目肯定是一个综合的，”", "keys": ["寿命阶段", "分析目的", "已有资料", "系统特点", "危险性"], "paper": [7], "key": false, "brief": "查表、预判、故障、偏差｜事件树、事故树、可靠性、因果", "chant": "", "links": ""}, {"id": 73, "c": 2, "name": "检查表注意事项", "q": "四类编制依据、六条注意事项是什么？给宿舍写一行。", "hint": "归案惊喜", "a": ["依据是① 规程规范规定和标准　② 国内外事故案例　③ 本单位经验　④ 系统安全分析结果。", "① 内容系统完整且突出重点。② 对象不同侧重不同。③ 重点危险部位单独编表。④ 项目定义明确便于操作。⑤ 随工艺设备变化更新。⑥ 人员落实、签字反馈、整改责任到人。"], "tip": "宿舍检查示例“疏散通道是否畅通？”记录检查依据、结果、责任人、整改期限、复查结果和签字。", "src": "题单 7 · 课件 63–68、79–82", "quote": "09月21日 02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”", "keys": ["标准", "事故案例", "本单位经验", "系统安全分析结果"], "paper": [7], "key": false, "brief": "依据看规程、案例、经验、分析｜编表抓完整、针对、重点、明确、更新、落实", "chant": "归案惊喜", "links": "归:规程规范标准 案:事故案例 惊:本单位经验 喜:系统安全分析"}, {"id": 74, "c": 2, "name": "预先危险性分析应用", "q": "水厂消毒、实验室气瓶、胶粘剂使用三个场景，怎样迁移 PHA？", "hint": "从水厂走到气瓶间，再到涂胶车间。每换一个场景，先换哪个危险因素？", "a": ["水厂关注有毒物质意外释放导致人员暴露，审查设备完整性及应急准备。实验室关注高压储能及可燃性，审查储存、作业条件和人员管理。胶粘剂使用要兼顾挥发性物质的健康危害与火灾风险。", "以水厂为例，先界定消毒单元，辨识毒性，分析失去密闭等触发条件，列出中毒事故，再追溯设备劣化、检查遗漏等原因，按题表定级并提出检查维护、培训和复核措施。"], "tip": "各步应与具体对象对应。未交代工况和后果时不虚构唯一等级。", "src": "题单 8 · 课件 85–96", "quote": "10月12日 00:07:55　“预先危险性分析主要步骤有哪一些？”", "keys": ["毒性", "高压储能", "可燃性", "健康危害"], "paper": [8], "key": false, "brief": "水厂看毒性、气瓶看高压、胶粘剂看挥发与火灾｜套 PHA 七步", "chant": "", "links": ""}, {"id": 75, "c": 2, "name": "故障分级与风险矩阵", "q": "直接判断法和风险矩阵法差在哪？画图时坐标怎么放？", "hint": "给矩阵蒙住一条轴，只剩后果严重度。还能用哪种判断法？", "a": ["直接判断按后果严重程度划为Ⅰ可忽略、Ⅱ临界、Ⅲ严重、Ⅳ致命。", "风险矩阵法综合故障发生概率与严重度，课件两轴各分四级。纵轴故障概率，横轴严重度，右上角风险最大。"], "tip": "这是 FMEA 的故障分级。PHA 写安全、临界、危险、灾难性。题干给矩阵就按题表读。", "src": "题单 8 · 课件 111–118", "quote": "", "keys": ["可忽略", "临界", "严重", "致命", "故障概率", "严重度"], "paper": [8], "key": false, "brief": "直接判断看严重度｜矩阵纵概率、横严重度，右上最高", "chant": "", "links": ""}, {"id": 76, "c": 3, "name": "事故树分析程序与优缺点", "q": "事故树分析的完整程序与六条编制规则分别是什么？", "hint": "从一张白纸到一棵树，再从树上找措施。建树前后各做什么？", "a": ["① 熟悉系统　② 确定顶上事件　③ 调查事故并收集系统资料　④ 调查原因事件并建造事故树　⑤ 修改简化　⑥ 定性分析　⑦ 定量分析　⑧ 制定安全措施。", "规则依次为① 优先选风险大的事故　② 合理确定边界　③ 确切描述顶事件　④ 逐级展开　⑤ 保持门完整且门间有结果事件　⑥ 及时简化。", "优点是逻辑直观，可分析已发生或预想事故，兼顾定性和定量。缺点是依赖经验和数据，复杂树工作量大且容易遗漏。"], "tip": "顶上事件是研究的结果，中间事件还要向下追查，基本事件到达当前分析边界。", "src": "题单 9 · 课件 155–170、190–193", "quote": "", "keys": ["顶上事件", "定性分析", "定量分析", "保持门完整"], "paper": [9], "key": false, "brief": "熟悉 → 定顶 → 调查 → 建树 → 简化 → 定性 → 定量 → 措施", "chant": "", "links": ""}, {"id": 77, "c": 3, "name": "结构重要度近似排序", "q": "不画真值表，如何按四条原则近似排序？割集和径集各有什么用？", "hint": "两个事件比重要度。集合一样大比什么？出现次数一样又比什么？", "a": ["① 单事件最小割集或径集中的事件最重要。② 仅出现在同一最小集合中的事件等重要。③ 所在各组均同阶时，出现次数多者较大。④ 不同阶且次数相同时，所在集合较小者优先。复杂时对包含该项的各组累加 1÷2^(组内事件数−1)。", "最小割集揭示导致事故的基本组合。最小径集提供预防事故的可选方案，选取时还要比较可行性和成本。"], "tip": "固定使用割集或径集其中一套，按顺序判断。近似分数不能冒充第 23 题的精确系数。", "src": "题单 10 · 课件 255–268", "quote": "10月19日 01:56:23　“结构重要度系数怎么求呢”", "keys": ["单事件", "次数多者", "集合较小者"], "paper": [10], "key": true, "brief": "单事件优先、只同组则同等｜同阶比次数，同次数比集合大小", "chant": "", "links": ""}, {"id": 78, "c": 4, "name": "安全指标与零事故", "q": "为什么不能把零事故当成判定系统安全的唯一标准？", "hint": "一年零事故，能排除运气、漏查、新危险和技术限制吗？", "a": ["事故具有偶然性和必然性。人的认识有限，不能完全识别危险。新工艺、新技术、新材料、新能源会带来新危险。已知危险也受技术和资金约束，难以完全根除。", "安全指标是衡量危险能否接受的界限，受政治、经济、技术及认识水平影响。风险率 R＝S·P，课件中 S 为每次损失，P 为单位时间事故次数。", "教材 PDF 121–122｜安全评价三条基本原理为系统观点、类推和概率推断、惯性原理（趋势外推）。条件变化时要修正外推结果。"], "tip": "零事故可以是努力方向。一段时间没有事故，不能证明系统不存在危险。", "src": "题单 11 · 课件 313、322–330", "quote": "", "keys": ["偶然性和必然性", "认识有限", "新危险", "技术和资金"], "paper": [11], "key": false, "brief": "偶然性、认识有限、新危险、技术资金约束｜零事故不能推出零风险", "chant": "", "links": ""}, {"id": 79, "c": 4, "name": "道化法系数细目", "q": "道化法为什么分一般与特殊工艺危险？各有哪些因素？", "hint": "一张表问损失会有多重，另一张问事故有多容易发生。各查几项？", "a": ["选单元看潜在化学能、物质数量、资金密度、温压、事故史、操作关键性。MF 表示燃烧或化学反应释放能量的内在特性。", "一般六项为① 放热反应　② 吸热反应　③ 物料处理与输送　④ 封闭及室内单元　⑤ 通道　⑥ 排放和泄漏控制。", "特殊十二项为① 毒性物质　② 负压　③ 爆炸极限附近操作　④ 粉尘爆炸　⑤ 释放压力　⑥ 低温　⑦ 易燃及不稳定物质数量　⑧ 腐蚀　⑨ 泄漏　⑩ 明火设备　⑪ 热油交换系统　⑫ 转动设备。"], "tip": "查危害系数时 F₃ 超过 8 按 8 查。此限制不用于此前求原指数。课件第 347 页五档为 1～60 最轻、61～96 较轻、97～127 中等、128～158 很大、＞159 非常大。表中漏列 159，遇临界值按题表。", "src": "题单 11 · 课件 343–350", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["放热反应", "吸热反应", "释放压力", "腐蚀", "泄漏"], "paper": [11], "key": true, "brief": "一般六项偏损害程度，特殊十二项偏发生概率", "chant": "", "links": ""}, {"id": 80, "c": 4, "name": "蒙德法系数比较", "q": "比较两法的物质、一般和特殊工艺系数。两种毒性指数如何换算？", "hint": "把道化的三个系数换成蒙德符号，再补四个新字母。", "a": ["道化法用 MF、F₁、F₂。蒙德法用 B 表示物质系数，另列特殊物质危险值 M。一般工艺危险值 P 还考虑物质输送方式、可移动容器等。特殊工艺危险值 S 细化振动、着火敏感性、静电危险等。", "另计量危险值 Q、设备布置危险值 L 和毒性危险值 T。单元毒性指数 U 反映单元毒性，主毒性指数 C＝U×Q。"], "tip": "这里的 C 与道化安全补偿系数含义不同。道化本身也含腐蚀、泄漏，不要说这两项只在蒙德出现。", "src": "题单 12 · 课件 353–359 · 教材 PDF 141–144", "quote": "11月09日 00:26:06　“指数评价法这是重点重中之重的，是吧？”", "keys": ["特殊物质", "设备布置", "毒性", "U×Q"], "paper": [12], "key": true, "brief": "道化 MF、F₁、F₂ 对应蒙德 B、P、S｜另列 M、Q、L、T｜C＝U × Q", "chant": "", "links": ""}, {"id": 81, "c": 5, "name": "安全决策与一般决策", "q": "问安全决策的具体步骤，该用哪套流程？常见方法有哪些？", "hint": "先定什么，最后反馈什么？", "a": ["安全决策具体过程为① 确定目标　② 确定决策方案　③ 分析潜在问题或后果　④ 实施与反馈。", "常用方法有评分法、决策树法、确定性多属性决策方法、经济技术评价法等。评分法通常按优良中差最差五级，考虑技术、经济、社会指标。"], "tip": "第 427 页是一般决策流程图。第 430 页单列安全决策四步。问要素时写第 428 页四项。", "src": "题单 13 · 课件 426–436", "quote": "", "keys": ["确定目标", "确定决策方案", "分析潜在问题或后果", "实施与反馈"], "paper": [13], "key": false, "brief": "定目标 → 定方案 → 析后果 → 实施反馈｜评分法、决策树、多属性、经济技术", "chant": "", "links": ""}, {"id": 82, "c": 6, "name": "公约与事故启示", "q": "公约里的重大事故、重大危害设施是什么？博帕尔事故给了哪些启示？", "hint": "一个是设施，一个是突发事件。哪个看危险物质数量？哪个看严重危险？", "a": ["《预防重大工业事故公约》所说重大事故，指重大危害设施活动中涉及危险物质的突发事件，给人员或环境带来即时或延迟的严重危险。重大危害设施强调长期或临时涉及超过临界量的危险物质。", "1984 年 12 月印度博帕尔毒气泄漏事故提醒我们重视选址和周边居民风险、危险物质管理、设备维护、社区告知和应急响应。"], "tip": "公约概念与按国内事故后果划分的“重大事故”是两种问题。", "src": "题单 14 · 投影 655–656", "quote": "", "keys": ["突发事件", "临界量", "1984"], "paper": [14], "key": false, "brief": "事故看突发严重危险，设施看超临界量｜选址、管理、维护、告知、应急", "chant": "", "links": ""}, {"id": 83, "c": 6, "name": "单元边界和数量", "q": "按课上 2018 版口径怎么划单元、取实际存在量、处理混合物？", "hint": "从生产车间走到罐区，再走进仓库。在哪儿画三条分界线？", "a": ["生产装置设施之间以切断阀为分隔界限。储罐区以防火堤为界，仓库以独立库房为界。", "储罐等容器、设备或仓储区按设计最大量确定实际存在量。混合物与纯物质危险类别相同，按混合物整体计算。类别不同，按新危险类别考虑临界量。"], "tip": "分级系数 α 看厂区边界向外 500 米常住人口。不要把这个范围拿来当新版划单元的通用距离。", "src": "题单 14 · 投影 660–661", "quote": "11月23日 00:40:33　“啊这里取值这里就不用大家记，然后校正系数阿尔法的取值也不需要你记”", "keys": ["切断阀", "防火堤", "独立库房", "设计最大量"], "paper": [14], "key": true, "brief": "生产看切断阀、储罐看防火堤、仓库看独立库房｜取设计最大量", "chant": "", "links": ""}, {"id": 84, "c": 6, "name": "定量风险评价条件", "q": "何时需要定量风险评价？α 和 β 如何辨认？", "hint": "同为二级，毒性气体和液化易燃气体的判断条件一样吗？", "a": ["情形一，一级或二级重大危险源，且毒性气体在线量与各自临界量之比的和≥1。", "情形二，一级重大危险源，且爆炸品或液化易燃气体在线量与各自临界量之比的和≥1。任一满足，按课上规定做定量评价，确定个人与社会风险值。", "β 看物质危险性，α 看厂区边界向外 500 米范围内常住人口数。"], "tip": "切勿只看级别或直接用所有物质的总 S。个人风险等值线、社会风险 F–N 曲线了解即可，末课未要求展开计算。", "src": "题单 14 · 投影 664–666", "quote": "11月23日 00:15:35　“重大危险源它在什么情况下需要进行定量风险评估？”", "keys": ["一级或二级", "毒性气体", "爆炸品或液化易燃气体", "500"], "paper": [14], "key": true, "brief": "一二级查毒气，一级再查爆炸品或液化易燃气体｜相应在线量比值和 ≥ 1", "chant": "", "links": ""}, {"id": 85, "c": 6, "name": "65 人综合应用原题", "q": "液氯 5 吨、液化石油气 200 吨、汽油 5000 吨，周边 65 人。题给 Q 为 5、50、200 吨，β 为 4、1.5、1，α＝1.5。判定、分级、是否做定量评价？", "hint": "先把三种物质的比值写成一行。哪一步才乘校正系数？最后单查哪种物质？", "a": ["S＝5÷5＋200÷50＋5000÷200＝30，构成重大危险源。", "R＝1.5×(1×4＋4×1.5＋25×1)＝52.5，为二级。", "其中毒性气体液氯的比值为 1，满足二级且毒性气体比值和≥1，需定量评价，确定个人与社会风险值。"], "tip": "投影明写 GB 18218—2009。只复现题给数据。新题遇 2018 版重新查表，尤其不要沿用旧 β。", "src": "投影 667–668 · 旧版教学例题", "quote": "11月23日 00:42:33　“这一这个啊你把它拍下来，这就是一个非常典型的这个综合应用题，”", "keys": ["30", "52.5", "二级", "定量评价"], "paper": [14], "key": true, "brief": "比值和 30 → 加权后 52.5 → 二级｜毒性气体比值达 1，需定量评价", "chant": "", "links": ""}, {"id": 86, "c": 6, "name": "灾难性事故与应急", "q": "如何说明灾难性事故的定义、分类与应急计划目的？", "hint": "活动突然中断。应急计划要控制什么、保护什么、维持什么？", "a": ["生产生活中突然发生、违背意愿、迫使活动暂时或永久停止，造成大量伤亡、经济损失或环境污染的意外事故。", "可按事故形态、伤亡严重程度或经济损失划分。工业常见火灾、爆炸、中毒和窒息。", "事先辨识评价危险，按类别和影响范围制定应急计划，力争排除或局限事态、减少人员和财产损失、尽量维持正常生产经营。", "应急计划五项要求｜按事故类别和影响范围分别制定且相互统一，有法律法规保障，定期演习检查评审，专业培训后上岗，科学实用并符合现场及周边实际。"], "tip": "教材讲灾难性事故的分类思路。若问国务院第 493 号令的生产安全事故等级，按投影 670 和第 69 题作答。", "src": "教材 PDF 203–206 · 投影 669–671", "quote": "11月23日 00:43:33　“啊因为我怕我这到时候拓展了，你不知道看什么，那我就跟你明确说了，灾难性事故这一部分就在书上，”", "keys": ["突然发生", "暂时或永久停止", "污染", "应急计划"], "paper": [], "key": false, "brief": "突发、中断、损失大｜按形态、伤亡、经济损失分类｜控事态、减损失、保运行", "chant": "", "links": ""}, {"id": 87, "c": 6, "name": "预测含义与判断题", "q": "老师末课第二问，预测可用哪三个名词解释？跨度越长精度越高吗？", "hint": "“会下雨”“若降温可能下雨”“周末前搭好雨棚”，哪句是规划？", "a": ["预言是断言未来会发生什么，推测是在一定条件下描述可能状态，规划是先定目标再努力实现。", "教材写长期 5 年以上、中期 1 年以上 5 年以下、短期 1 年以内。跨度越长，宏观战略意义通常越大，不确定性增加。短期更重时效、细节与精度。"], "tip": "问“四组成”按教材写信息、分析、技术、结果。投影 683 的“四要素”为预测者、预测对象、预测信息、预测方法。", "src": "教材 PDF 89–91 · 投影 675–683", "quote": "11月23日 01:27:37　“通常可以用哪几种名词来解释？第三个问题，预测”", "keys": ["预言", "推测", "规划", "不确定性"], "paper": [], "key": true, "brief": "预言断言、推测有条件、规划定目标｜跨度越长，不确定性越大", "chant": "", "links": ""}], "stages": [["先拿简答和填空", "题单第 4 页的三道简答排在最前。接着练七步、浴盆曲线、泵阀题，再补上次漏答的固定术语。", [17, 24, 22, 19, 29, 65, 10, 1, 4, 9, 11]], ["油库与重大危险源", "11 月 9 日 00:40:42，老师估计油库综合题约 10～15 分。先学判定与分级，再用两道案例串起来。", [54, 83, 55, 69, 84, 85, 70]], ["事故树综合计算", "11 月 2 日 02:24:54 提到综合计算。沿题单第 2 页依次练画树、集合、重要度与概率。", [28, 27, 60, 61, 62, 77, 63, 64]], ["指数评价与快速排序", "11 月 9 日 00:26:06 强调指数评价。先背系数和补偿，再做算例，最后对照两种方法。", [35, 34, 37, 36, 39, 66, 38, 80, 79]], ["末课五问与高频辨析", "先按教材复述末课五问、默画预测程序。再记老师举过选择题例子的危险源分类和题单里的控制原则。", [57, 87, 58, 59, 48, 44]], ["名词解释与基础清单", "回到题单第 3 页，补齐剩余名词解释，再连背课件蓝字和几组短清单。", [3, 71, 13, 23, 2, 14, 15, 16, 73, 30, 31, 32, 33, 78, 8, 5, 6, 7]], ["方法辨析与场景应用", "分清每种方法的起点，再用已有案例练选法和说明理由。", [26, 72, 18, 74, 20, 75, 25, 76, 86, 56, 43, 49, 50, 53, 51, 52]], ["决策与补漏", "评分法、决策树先练一遍，再查设备评价、管理评价及发展背景等细节。", [45, 46, 81, 47, 67, 68, 40, 41, 42, 21, 82, 12]]], "order": [17, 24, 22, 19, 29, 65, 10, 1, 4, 9, 11, 54, 83, 55, 69, 84, 85, 70, 28, 27, 60, 61, 62, 77, 63, 64, 35, 34, 37, 36, 39, 66, 38, 80, 79, 57, 87, 58, 59, 48, 44, 3, 71, 13, 23, 2, 14, 15, 16, 73, 30, 31, 32, 33, 78, 8, 5, 6, 7, 26, 72, 18, 74, 20, 75, 25, 76, 86, 56, 43, 49, 50, 53, 51, 52, 45, 46, 81, 47, 67, 68, 40, 41, 42, 21, 82, 12], "priority": [17, 24, 22, 19, 29, 65, 10, 1, 4, 9, 11, 54, 83, 55, 69, 84, 85, 70, 28, 27, 60, 61, 62, 77, 63, 64, 35, 34, 37, 36, 39, 66, 38, 80, 79, 57, 87, 58, 59, 48, 44], "sheets": {"2": [28, 60, 61, 62, 63, 64], "3": [3, 9, 13, 23, 28], "4": [17, 22, 24], "5": [65], "6": [1, 4, 9, 10, 71], "7": [13, 14, 15, 16, 72, 73], "8": [18, 19, 20, 21, 22, 24, 25, 74, 75], "9": [27, 76], "10": [28, 61, 62, 77], "11": [29, 30, 31, 32, 33, 34, 35, 78, 79], "12": [36, 37, 38, 39, 40, 41, 42, 80], "13": [43, 44, 45, 46, 47, 49, 81], "14": [54, 55, 56, 82, 83, 84, 85]}, "chapters": ["", "绪论与基本概念", "系统安全分析", "事故树分析", "系统安全评价", "危险控制与决策", "重大危险源与预测"], "sources": "<h2>先听老师怎么说</h2>\n<p>以下引号内是课堂文字稿节选，保留口语。时间从当次回放开头算。自动转写有错字，术语和公式优先核对教师课件、课堂投影及指定教材。推荐顺序是复习建议，不能据此推算分值。</p>\n<p>09/14　02:20:45　“我蓝色的都是填空的。”先默第 08、09、42、46 题。课件 2、9、14、18 页逐个核对。</p>\n<p>09/21　02:28:58　“所以安全检查表大家一定要去滚瓜烂熟”　配合 02:29:02 的“这个也是经常考题的”，复习第 01、48–50 题。</p>\n<p>09/28　01:05:20　“我出的题目肯定是一个综合的”　10/12　00:07:55　“预先危险性分析主要步骤有哪一些？”先背七步，再做第 63 题。</p>\n<p>10/19　01:56:23　“结构重要度系数怎么求呢”　10/26　01:20:09 起回顾评价概念。分别练第 23、24 和 51 题。精确计算与近似排序分开。</p>\n<p>11/02　02:24:54–02:25:03　“你看我一个综合计算题”“那肯定是事故数”　“事故数”按上下文及题单 2 校读为事故树。后面又提到类似题。练第 21–26 题。</p>\n<p>11/09　00:24:00　“单选题和多选题混在一起的”　之后还提填空、判断、简答、综合应用和计算。00:25:50 点到故障率曲线，00:26:06 说“指数评价法这是重点重中之重的”。00:40:06–00:40:42 油库题聚焦危险、辨识、选法与理由。</p>\n<p>11/09　00:55:43　“这些PPT是给大家只是复习参考，啊不是考试范围”　11/16　00:36:43　“课后思考题我是没有要你写作业，不是说不考”。别把题单等同于封闭范围。可自问，学完本课，怎样把分析、评价和控制用于校园实例？</p>\n<p>11/23　00:40:33–00:41:13　α 的表值不用死背，要会说取值依据。00:42:33　“这是一个非常典型的这个综合应用题”　见第 17 题。00:43:05 个人风险与社会风险不要求展开，00:43:33 指定灾难性事故看书。</p>\n<p>11/23　01:27:10–01:29:40　五问依次为预测四组成、三种含义、按对象和时间分类、画四阶段十步骤、四原则。“答案都是以书上为准。”练第 36–38 题。01:40:19 另问方法分类，见第 39 题。</p>\n<h2>如何查原件</h2><p>页码按项目资料的 PDF 阅读器计数。01 教师课件 470 页，02 十次课堂文字稿，03 课堂投影 683 页，04 林柏泉、张景林《安全系统工程》2007 年版，05 课后练习及手写题单。书中预测是第三章，课件第三章是事故树。卡片含归纳、谐音和自编示例。引文提示对应主题，不代表整张答案逐字出自该时刻。</p>\n<p>模拟卷改编自项目《三轮精背》，分数与时长均为练习设置。</p>\n<p>补充核对　<a href=\"https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/201112/t20111201_405674.shtml\">重大危险源暂行规定第九条</a>　<a href=\"https://www.mem.gov.cn/hd/gzly/lyhf/202201/t20220116_406765.shtml\">设计最大量</a>　<a href=\"https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_8966646.html\">事故报告和调查处理条例第三条</a>。仅点链接时需要联网。</p>", "exam": [["填空 / 10 分", "<p>系统五属性、事故两种应对类型、浴盆曲线三段，各 1 分。</p>"], ["混合选择 / 15 分", "<p>每题 3 分，漏错均不得分。</p><p>①从顶事件倒推用 A ETA B FTA C PHA。</p><p>②快速排序单元有 A 火炬 B 反应 C 财务处 D 过滤。</p><p>③道化补偿有 A 防火 B 物质隔离 C 工艺控制 D 物质系数。</p><p>④教材预测原则含 A 连贯 B 类推 C 实事求是 D 大量观察。</p><p>⑤降低事故频率可用 A 预防维修 B 提高元件可靠性 C 事后损失赔付。</p>"], ["判断 / 10 分", "<p>①最小割集必须同阶。</p><p>②固有危险存在就一定会发生事故。</p><p>③风险型决策可知状态概率。</p><p>④事件树所有路径一律使用无条件概率。</p><p>⑤两个最小割集即使共享基本事件也一定独立。</p>"], ["简答 / 15 分", "<p>写 FMEA 流程。用“冷却水流量过低”给出一条 HAZOP 分析，并比较二者起点。</p>"], ["计算 / 20 分", "<p>T=(X+Y)(X+Z)+XYZ，独立概率 0.2、0.1、0.4。化简、求两类最小集合并写两种等效树、Q、三种重要度。</p>"], ["计算 / 10 分", "<p>独立 A 串 (B 并 C)，可靠度 0.9、0.8、0.7，列互斥成功路径并求和。另给 MF=20，F1=2，F2=3，C=0.6，求原指数与补偿值。</p>"], ["综合 / 20 分", "<p>某在役油库同一储存单元内有汽油 160 吨、甲苯 150 吨，临界量分别 200、500 吨。识别主次危险，判定是否构成重大危险源，选两种方法说明理由，写两项控制和复查办法。</p><p>加练（不计分）｜画预测四阶段十步骤图。再写教材四原则、蒙德六项措施，最后用一句话区分“分级”和“多层次”。</p>"]], "solutions": [["填空 / 10 分", "<p>整体性、相关性、目的性、环境适应性、有序性。问题出发型、问题发现型。早期故障期、偶然故障期、耗损故障期。</p>"], ["混合选择 / 15 分", "<p>①B。②ABD。③ABC，MF 是物质系数。④ACD，类推属课堂扩展。⑤AB。</p>"], ["判断 / 10 分", "<p>错、错、对、错、错。各 2 分。最小性看是否能删，危险需触发，沿树一般取条件概率，共享原因会造成相关。</p>"], ["简答 / 15 分", "<p>FMEA 的明确系统、层次与清单、两图、模式影响、分级、检测、预防、填表各 1 分。HAZOP 写意图、引导词少、流量低、原因如泵故障、后果如温升、建议复核流量监测各1 分。前者从故障模式出发，后者从工艺偏差出发，1 分。</p>"], ["计算 / 20 分", "<p>T=X+YZ，2 分。割集 X、YZ，径集 XY、XZ，各 2 分。顶或下与、顶与下或各 1 分。Q=0.2+0.8×0.1×0.4=0.232，3 分。结构 0.75、0.25、0.25，概率 0.96、0.32、0.08，临界约 0.8276、0.1379、0.1379，三组各 3 分。</p><p>第 3 页同型。XYZ 被 X 吸收。Q=x+(1−x)yz，三项偏导分别为 1−yz、(1−x)z、(1−x)y。临界重要度将各偏导分别乘本项概率，再除以 0.232。</p>"], ["计算 / 10 分", "<p>A成B成=0.72，A成B败C成=0.126，共 0.846。路径各 2 分，总值 1 分。指数 120 得 3分，补偿后 72 得 2 分。</p>"], ["综合 / 20 分", "<p>火灾爆炸并说明泄漏挥发等原因 4 分，次要危险如中毒、车辆伤害各 1 分。S=0.8+0.3=1.1 构成，列式结论共 4 分，无校正数据不可硬定级。SCL 查在役合规、蒙德兼顾毒性及火灾爆炸等，每种方法 1 分、针对性理由 2 分。两项措施各 2 分，如落实泄漏巡检并复查整改记录、分隔人车路线并现场核验。</p><p>加练核对｜预测见第 8 页，六项措施及分级辨析见第 4 页。若公式会背却算错，重新列出事件关系、独立条件和单位。</p>"]]};
+'use strict';
+const {order,stages,cards,priority,sheets,chapters,exam,solutions}=course;
+const $=id=>document.getElementById(id), card=n=>cards[n-1], ids=cards.map(c=>c.id), serial=n=>pad(order.indexOf(Number(n))+1), pad=n=>('0'+n).slice(-2), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={menu:'M3 5h18M3 12h18M3 19h18',read:'M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14',mask:'M3 6h18v12H3zM7 10h3m4 0h3M7 14h10',test:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6',focus:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M8 12h8',star:'M12 2l3 6.4L22 9.5l-5 5 1.1 7L12 18l-6.1 3.5 1.1-7-5-5 7-1.1Z',all:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',notes:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5',weak:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l4 2',flag:'M5 21V4q4-2 7 0t8 0v10q-4 2-8 0t-7 0',ok:'M4 12l5 5L20 6',done:'M21 12a9 9 0 1 1-9-9q2 0 4 1M8 12l4 4 9-10',src:'M4 9q0-3 4-3h1v2q-3 0-3 3h4v7H4zM14 9q0-3 4-3h1v2q-3 0-3 3h4v7h-6z',print:'M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3 3 3-3-3-3',bulb:'M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zM10 21h4',right:'M5 12h14m-6-6 6 6-6 6',left:'M19 12H5m6-6-6 6 6 6',fontsize:'M2 18l5-12 5 12M4 14h6M13 18l4-9 4 9m-6-3h5',tip:'M12 8v5m0 3v.1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'};
+const icon=k=>k?'<svg class="ico" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>':'';
+const btn=(op,label,k='',cls='soft',title='')=>'<button type="button" data-do="'+op+'" class="'+cls+'"'+(title?' title="'+title+'" aria-label="'+title+'"':'')+'>'+icon(k)+label+'</button>';
+const storeKey='scut-sse-2026-v2',prefs='sse-desk-3';
+function load(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+let state=load(storeKey),pref=load(prefs),mode='read',scope='all',active=pref.routeV===1&&order.includes(pref.lastRoute)?pref.lastRoute:(order.find(i=>state[i]!=2)||order[0]),kw='',group=[],size=pref.atlasSize||18,full=false,hinted=false,solution=false,source=false,scores=pref.scores||{},draft={},notes=pref.notes||{},timeID,readingID;
+const titles={key:'前 41 题',all:'建议顺序',weak:'上次漏答',wrong:'待回练',done:'已掌握',calc:'计算与应用',sheet:'题单回练',src:'老师原话',quiz:'闭卷模拟',search:'搜索结果'};
+const sets={key:priority,all:order,weak:[1,4,10,11],calc:[60,61,62,77,63,64,65,66,67,68,69,85,70]};
+const colors=['','#db502e','#ce7e26','#3874b6','#268876','#765fa1','#c74f57'];
+let sheet=Number(pref.sheet)||2;
+function msg(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timeID);timeID=setTimeout(()=>$('toast').hidden=true,1800)}
+function save(){if(scope=='all')pref.lastRoute=active;try{localStorage.setItem(storeKey,JSON.stringify(state));localStorage.setItem(prefs,JSON.stringify({routeV:1,lastRoute:pref.lastRoute,scope:scope=='search'?'key':scope,active,size,atlasSize:size,notes,scores,sheet}))}catch{msg('进度仅在本次打开时保留')}}
+function getSet(k){
+ if(sets[k])return order.filter(i=>sets[k].includes(i));
+ if(k=='search')return order.filter(i=>/^\d{1,2}$/.test(kw)?order[Number(kw)-1]===i:[card(i).name,card(i).q,reading(card(i)).brief,reminder(card(i)),reading(card(i)).links,...card(i).a,card(i).tip,card(i).src].join('').toLowerCase().includes(kw.toLowerCase()));
+ if(k=='sheet')return order.filter(i=>sheets[sheet].includes(i));
+ if(k=='wrong'||k=='done')return order.filter(i=>state[i]==(k=='wrong'?1:2));
+ return order.filter(i=>card(i).c===Number(k))
+}
+function title(){return titles[scope]||chapters[scope]}
+function navButton(k,t,ic='',count=''){return btn('scope:'+k,(ic?'':'<span class="idx">'+pad(k)+'</span>')+t+'<span class="num">'+count+'</span>',ic,'navitem '+(scope==k&&mode!='quiz'&&mode!='src'?'active':''))}
+function nav(){
+ let completed=getSet('done').length, later=getSet('wrong').length;
+ $('modes').innerHTML=[['read','速背','read'],['mask','遮词','mask'],['recall','背诵','focus'],['quiz','模拟卷','test']].map(([k,l,i])=>btn('mode:'+k,l,i,mode==k?'on':'')).join('');
+ $('navlinks').innerHTML=[['all','all'],['first','notes'],['key','star'],['weak','weak'],['wrong','flag']].map(([k,i])=>navButton(k,titles[k],i,k=='first'?'':getSet(k).length)).join('')+'<div class="caption">章节目录</div>'+chapters.slice(1).map((t,j)=>navButton(j+1,t,'',getSet(j+1).length)).join('')+'<div class="caption">专项练习</div>'+navButton('calc','计算与应用','mask',sets.calc.length)+navButton('sheet','题单回练','notes','13 页')+btn('mode:src','老师原话','src','navitem '+(mode=='src'?'active':''))+navButton('done','已掌握','done',completed);
+ $('progress').innerHTML='<div class="spread"><small>整课进度</small><span class="num">'+completed+' / 87</span></div><div class="track"><b style="width:'+completed/87*100+'%"></b></div><div class="spread"><small>'+later+' 待回练</small><small>'+Math.round(completed/87*100)+'% 已掌握</small></div>';
+ $('tools').innerHTML=btn('size','','fontsize','iconbtn','切换正文字号')+btn('print','','print','iconbtn print','打印当前范围')+btn('resume','接着背','right','solid')
+}
+function marks(t,c){
+ let s=esc(t);
+ const keys=[...c.keys].sort((a,b)=>b.length-a.length).map(v=>esc(v).replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&'));
+ return s.replace(new RegExp(keys.join('|'),'g'),k=>mode==='mask'?'<button data-do="gap" class="gap '+(full?'':'closed')+'" aria-label="'+(full?k:'显示关键词')+'">'+k+'</button>':'<mark>'+k+'</mark>')
+}
+function table(h,rows){return '<table class="compare"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function answer(c){
+ if(mode==='mask')return longAnswer(c);
+ return shortView(c)
+}
+const revised=load('sse-mnemonics-v1');
+function reading(c){return revised[c.id]||c}
+function reminder(c){let r=reading(c);return r.chant||(!c.chant?c.hint:r.brief)}
+const rounds=[
+['绪论',[1,4,9,10,11]],
+['系统安全分析',[17,19,22,23,24,29,65]],
+['事故树分析',[28,[27,60],61,[62,77],63,64]],
+['评价与控制',[31,34,35,36,37,[39,66],44]],
+['辨识、预测与案例',[[54,55,83,84,85,69],[57,58,59,87],70]]];
+const units=rounds.flatMap(([t,ns])=>ns.map(r=>[r].flat()));
+sets.first=units.flat();titles.first='首轮 28 模块';
+function coreProgress(){
+ let done=units.filter(ns=>ns.every(n=>state[n]==2)).length;
+ return '<details class="contents"><summary>首轮掌握　'+done+' / 28</summary>'+rounds.map(([t,ns])=>'<h4>'+t+'</h4>'+ns.map(r=>{let a=[r].flat();return '<div class="unit">'+a.map(n=>btn('jump:'+n,(state[n]==2?'✓ ':'')+serial(n)+' '+esc(card(n).name),'','unitbtn')).join('')+'</div>'}).join('')).join('')+'</details>'
+}
+function pair(x){
+ let j=x.indexOf(':');return j>0?[x.slice(0,j),x.slice(j+1)]:[x[0],x.slice(1)]
+}
+function ribbon(r){
+ if(!r.chant&&!r.links)return '';
+ const count=r.links.trim().split(/\s+/).length;
+ return '<div class="rhyme"><strong>'+esc(r.chant)+'</strong>'+(r.links?'<div class="syllables" data-count="'+count+'" style="--cols:'+Math.min(7,count)+'">'+r.links.trim().split(/\s+/).map(pair).map(([a,b])=>'<span><b>'+esc(a)+'</b>'+esc(b)+'</span>').join('')+'</div>':'')+'</div>'
+}
+function editor(c){
+ let n=c.id,r=reading(c);
+ return '<details class="revise"><summary>改背法</summary>'+['最短答案（用｜分行）','口诀','对应词（空格分隔，如 全:全面 国:范围广）'].map((t,i)=>'<label>'+t+'<textarea rows="'+(i?1:2)+'" id="rev'+i+'-'+n+'">'+esc(r[['brief','chant','links'][i]])+'</textarea></label>').join('')+btn('revise:'+n,'保存到本机','','solid')+btn('original:'+n,'恢复本版','','soft')+'</details>'
+}
+function drawing(title,w,h,s){return '<svg class="inkfig" role="img" aria-label="'+title+'" viewBox="0 0 '+w+' '+h+'" fill="none" stroke="currentColor" stroke-width="2">'+s+'</svg>'}
+function special(c){
+ const n=c.id,frame=s=>'<div class="diagram">'+s+'</div>',arrow='<div class="down">↓</div>',cell=(t,v)=>'<div class="station"><small>'+t+'</small><b>'+v+'</b></div>',row=(...v)=>'<div class="stations">'+v.join('')+'</div>';
+ if(n==55){
+ const eq=r=>'<math display="block"><mi>'+(r?'R':'S')+'</mi><mo>=</mo>'+(r?'<mi>α</mi>':'')+'<munder><mo>∑</mo><mi>i</mi></munder>'+(r?'<msub><mi>β</mi><mi>i</mi></msub>':'')+'<mfrac><msub><mi>q</mi><mi>i</mi></msub><msub><mi>Q</mi><mi>i</mi></msub></mfrac></math>';
+ return row(frame('辨识 · 是不是'+eq(false)+'<b>S ≥ 1，构成重大危险源</b>'),frame('分级 · 有多严重'+eq(true)+'<b>根据 R 值确定等级</b>'))+table(['符号','含义'],[['qᵢ','实际存在量，按设计最大量确定'],['Qᵢ','对应临界量'],['α','厂界外 500 米内常住人口校正系数'],['βᵢ','危险化学品危险性校正系数']])+frame(['一级　 R ≥ 100','二级　 50 ≤ R ＜ 100','三级　 10 ≤ R ＜ 50','四级　 R ＜ 10'].map((t,i)=>'<div class="gradeLine" style="border-color:'+['#d85753','#e08746','#d6b44a','#42a184'][i]+'">'+t+'</div>').join(''))
+ }
+ if(n==34)return frame(cell('01','选择评价单元')+arrow+row(cell('物质系数','MF'),cell('一般工艺','F₁'),cell('特殊工艺','F₂'))+arrow+cell('工艺单元危险系数','F₃ ＝ F₁ × F₂')+arrow+'<div class="hot">'+cell('火灾爆炸指数','F&EI ＝ MF × F₃')+'</div>'+arrow+row(cell('确定暴露面积','估算损失'),cell('安全措施补偿','C₁ × C₂ × C₃'))+arrow+cell('估算停产损失','评价结论及讨论'));
+ if(n==30)return frame(row(cell('建设前','预评价'),'→',cell('建成试运行后','验收评价'),'→',cell('运行中','现状评价'))+'<p>按项目阶段答三类。课件另列针对专门问题的专项评价。</p>');
+ if(n==22)return frame(cell('01','明确系统情况与目的')+arrow+row(cell('02','确定分析层次'),cell('03','建立故障模式清单'))+arrow+row(cell('04','画框图'),cell('05','分析模式与影响'),cell('06','评定等级'))+arrow+row(cell('07','研究检测方法'),cell('08','提出预防措施'),cell('09','填写 FMEA 表')));
+ if(n==27)return frame('<div class="glyphs">'+['<rect x="10" y="15" width="80" height="60"/>','<circle cx="50" cy="45" r="34"/>','<path d="M50 5L90 45 50 85 10 45Z"/>','<path d="M17 78V36L50 6 83 36V78Z"/>'].map((shape,i)=>'<div>'+drawing('事件符号',100,90,shape)+'<b>'+['矩形','圆形','菱形','房形'][i]+'</b><small>'+['顶、中间事件','基本事件','未展开事件','正常事件'][i]+'</small></div>').join('')+'</div>')+row(cell('或门 · 任一发生','T ＝ A ＋ B'),cell('与门 · 全部发生','T ＝ AB'));
+ if(n==26)return frame(row('<div class="treeA">'+drawing('初始事件向右展开',220,155,'<rect x="4" y="58" width="70" height="36" rx="6"/><text x="39" y="81">初始事件</text><path d="M74 76H110V38H155V14H205M155 38V62H205M110 76V114H155V90H205M155 114V138H205"/>'+[14,62,90,138].map(y=>'<circle cx="205" cy="'+y+'" r="4" fill="currentColor"/>').join(''))+'事件树 ETA<br>原因 → 结果</div>','<div class="treeB">'+drawing('顶事件向下追因',220,155,'<rect x="71" y="4" width="78" height="34" rx="5"/><text x="110" y="26">顶事件</text><path d="M110 38V56H50V74M110 56H170V74"/>'+[50,170].map(x=>'<g transform="translate('+x+' 74)"><rect x="-20" width="40" height="24" rx="4"/><text x="0" y="17">与</text><path d="M0 24V36H-27V48M0 36H27V48"/><circle cx="-27" cy="60" r="12"/><circle cx="27" cy="60" r="12"/></g>').join(''))+'事故树 FTA<br>结果 → 原因</div>'));
+ if(n==3)return frame(drawing('环境与系统交换物质能量信息',460,160,'<text x="230" y="17">环境约束</text><path d="M230 23V39"/><rect x="145" y="39" width="170" height="112" rx="12"/><text x="230" y="88" style="font-size:22px">系统</text><text x="230" y="118">加工、处理、转化</text>'+['物质','能量','信息'].map((v,i)=>'<g transform="translate(0 '+(60+35*i)+')"><text x="30" y="5">'+v+'</text><text x="430" y="5">'+v+'</text><path d="M55 0H133l-8 -5m8 5-8 5M327 0H405l-8 -5m8 5-8 5"/></g>').join(''))+'<p>环境施加的干扰或限制就是约束条件。</p>');
+ if(n==58)return frame('<div class="forecast">'+['目标任务','输入信息','预测处理','输出结果'].map((t,i)=>cell('3232'[i]+' · '+t,['目的、计划、时间','收集、检验','方法、模型、计算','鉴定、修正'][i])).join('')+'</div>'+'<p>↶　处理后若误差过大，返回预测处理阶段。</p>');
+ if(n==39)return table(['记忆分组','每组四项'],[['物料处理','供料、收集、破碎、泄料'],['化工过程','反应、蒸馏、骤冷、加热或制冷'],['后续处理','压缩、洗涤、过滤、造粒塔'],['回收储存','火炬、回收、大容器、袋瓶桶装场所']]);
+ if(n==32)return table(['类型','特点','示例'],[['定性','用语言描述','风险很高'],['半定量','相对评分','80 分'],['定量','概率或损失量','年期望损失 2 万元']]);
+ if(n==72)return table(['缩写','名称','抓手'],[['SCL','安全检查表','对照标准'],['PHA','预先危险性分析','提前找危险'],['FMEA','故障类型和影响分析','故障影响'],['HAZOP','危险与可操作性研究','工艺偏差'],['ETA','事件树','顺推'],['FTA','事故树','逆推'],['SRA','系统可靠性分析','正常运行'],['CCA','因果分析','因果关系']]);
+ if(n==29)return bath();
+ return ''
+}
+function face(c){
+ const n=c.id,r=reading(c),own=!!revised[n],material=added(c)||readingPanel(c);
+ const quick='<div class="quick">'+r.brief.split('｜').map(s=>'<div>'+esc(s)+'</div>').join('')+'</div>';
+ if(own)return '<div class="atlas">'+quick+ribbon(r)+(material||special(c)||([33,52,60,61,65,75].includes(n)?atlas(c):''))+'</div>';
+ let content;
+ if([50,53].includes(n))content=ribbon(r);
+ else if(n===14)content=ribbon(r)+'<p class="recap">检查形式　一般性、专业、季节性、节假日前后。</p>';
+ else if(n===29)content=ribbon(r)+special(c)+words([['可靠性','规定条件、时间内完成功能的能力。'],['可靠度','完成规定功能的概率 R(t)。'],['故障率','单位时间的条件故障率 λ(t)。']]);
+ else if(n===19)content=ribbon(r)+material;
+ else if(n===24)content=material+ribbon(r)+'<p class="recap">从温度、压力、流量等工艺参数出发，按偏差影响确定措施。常用于化工装置设计审查和运行分析。</p>';
+ else if(n===48)content=ribbon(r)+words([['对应举例','有毒物质、带电体、运动部件、射线、高温。']]);
+ else if(n===44)content=ribbon(r)+words([['多层次','同一危险设置多道防护。'],['动态','工况变化时调整措施。'],['闭环','整改后复查。'],['分级','不同危险等级分别落实责任。']]);
+ 
+
+ else if(material)content=material+ribbon(r);
+ else if([33,52,60,61,65,75].includes(n))content=atlas(c);
+ else if([6,16,49,73,36,44].includes(n))content=ribbon(r)+(n===16?'<p class="recap">使用后签字、整改、复查。</p>':n===73?'<p class="recap">编表抓完整、针对、重点、明确、更新、落实。</p><details class="sample"><summary>宿舍检查表示例</summary>检查项目　离开宿舍时是否关闭照明？<br>检查结果　否　·　责任人　值日生<br>整改期限　当日　·　复查　已关闭，签字确认</details>':'');
+ else if([32,55,72,34].includes(n))content=special(c);
+ else content=quick+ribbon(r)+special(c);
+ return '<div class="atlas">'+content+'</div>'
+}
+function shortView(c){
+ return face(c)+'<details class="verbatim"><summary>完整答案</summary>'+longAnswer(c)+extraPractice(c.id)+'</details>'+editor(c)
+}
+function extraPractice(n){
+ let extra={
+ 60:'布尔化简　A＋A＝AA＝A，A＋AB＝A，A(B＋C)＝AB＋AC。逻辑加表示“或”，不能直接当成概率相加。',
+ 61:'T＝X₁X₂＋X₂X₃＝X₂(X₁＋X₃)。最小割集为 {X₁,X₂}、{X₂,X₃}。最小径集为 {X₂}、{X₁,X₃}。',
+ 62:'T＝X₂(X₁＋X₃)。固定另外两个事件，翻转 X₁、X₂、X₃ 能改变顶事件的情况分别有 1、3、1 种。各除以 4，得 0.25、0.75、0.25。',
+ 63:'T＝X₂(X₁＋X₃)。各事件独立，q₁＝0.4，q₂＝0.2，q₃＝0.3。两割集重叠一次，P(T)＝0.08＋0.06−0.024＝0.116。',
+ 64:'T＝X₂(X₁＋X₃)，q＝(0.4, 0.2, 0.3)。由 P(T)＝q₂(q₁＋q₃−q₁q₃) 分别求偏导，再乘 qᵢ / 0.116。'+table(['事件','结构','概率','临界'],[['X₁','0.25','0.14','0.483'],['X₂','0.75','0.58','1.000'],['X₃','0.25','0.12','0.310']]),
+ 29:'恒定故障率下，R(t)＝e<sup>−λt</sup>，F(t)＝1−R(t)。',
+ 65:'独立串联 R＝R<sub>A</sub>R<sub>B</sub>。独立并联 R＝1−(1−R<sub>A</sub>)(1−R<sub>B</sub>)。',
+ 24:'“多少舞伴不想他”依次对应 More、Less、No、As well as、Part of、Reverse、Other than。',
+ 35:'F₃＝F₁F₂　　F&EI＝MF × F₃　　C＝C₁C₂C₃。按题意对指数或基本最大可能财产损失进行补偿。'
+ }[n];
+ return extra?'<div class="diagram">'+([61,62,63,64].includes(n)?'<h4>首轮另例 · X₂ 为共同事件</h4>':'')+extra+'</div>':''
+}
+function headline(c){
+ const n=c.id, headings={
+ 85:'重大危险源 · 辨识、分级与定量评价',70:'油库案例 · 找危险、作判断、选方法',65:'泵阀系统 · 画事件树，求成功率',66:'道化法与快速排序 · 分开计算',67:'加权评分 · 哪个方案更好？',68:'期望成本 · 哪个方案更低？',69:'临界量 · 增加 10 吨会怎样？',64:'概率重要度与临界重要度',63:'顶事件概率 · 用容斥法复核',60:'两路供水 · 画事故树并化简'
+ };
+ if(!headings[n]||mode!=='read')return '<h2>'+meta(c)+esc(c.q)+'</h2>';
+ return '<h2>'+meta(c)+headings[n]+'</h2><div class="givens">'+esc(c.q)+'</div>'
+}
+function solutionRows(lines){
+ return '<div class="workings">'+lines.map(([label,eq,result])=>'<div><small>'+esc(label)+'</small><span>'+esc(eq)+'</span><b>'+esc(result)+'</b></div>').join('')+'</div>'
+}
+function words(rows){
+ return '<dl class="wordpairs">'+rows.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')+'</dl>'
+}
+function lane(items){
+ return '<ol class="lane">'+items.map((item,i)=>'<li><small>'+pad(i+1)+'</small>'+esc(item)+'</li>').join('')+'</ol>'
+}
+function twoTrees(){
+ const gate=(x,y,s)=>'<rect x="'+(x-17)+'" y="'+(y-12)+'" width="34" height="24" rx="5"/><text x="'+x+'" y="'+(y+5)+'">'+s+'</text>';
+ const node=(x,y,s)=>'<circle cx="'+x+'" cy="'+y+'" r="13"/><text x="'+x+'" y="'+(y+5)+'">'+s+'</text>';
+ function diagram(k){
+ let ink='<rect x="80" y="4" width="60" height="24" rx="4"/><text x="110" y="21">T</text><path d="M110 28V39M110 63V76H52V89M110 76H168V89"/>'+gate(110,51,k?'或':'与');
+ for(let x of [52,168]){
+ if(k&&x===52){ink+=node(52,102,'A');continue}
+ ink+=gate(x,101,k?'与':'或')+'<path d="M'+x+' 113v13h-26v13m26-13h26v13"/>'+node(x-26,152,k?'B':'A')+node(x+26,152,x===52?'B':'C')
+ }
+ return '<div><b>'+(k?'割集式':'径集式')+'</b>'+drawing(k?'上或下与':'上与下或',220,170,ink)+'<span>'+(k?'A ＋ BC':'(A ＋ B)(A ＋ C)')+'</span></div>'
+ }
+ return '<div class="equiv">'+diagram(true)+diagram(false)+'</div>'
+}
+function readingPanel(c){
+ const n=c.id, calc=solutionRows;
+ const note=t=>'<p class="recap">'+esc(t)+'</p>';
+ const facts={
+ 1:[['安全','身心 · 存在状态 · 保障条件'],['风险','可能性 · 严重程度 · 综合指标'],['事故','损失 · 意外事件']],
+ 9:[['理论基础','安全学、系统科学'],['技术手段','安全工程、系统工程、可靠性工程'],['具体工作','分析、评价、控制系统风险'],['最终目标','系统及其全过程安全']],
+ 11:[['研究对象','人—机—环境系统及其相互作用'],['研究内容','分析找危险，评价评风险，决策与控制防事故']],
+ 20:[['故障原因','为什么坏？灯丝断了。'],['故障模式','怎么坏？灯不亮。'],['故障影响','后果如何？房间失去照明。']],
+ 23:[['FMEA','定性，找故障模式、原因和影响'],['CA','定量，分析致命影响的概率和等级'],['FMECA','FMEA ＋ CA']],
+ 28:[['割集','全发生 → 顶事件一定发生'],['径集','全不发生 → 顶事件一定不发生'],['最小性','删去任一项，原来的保证就不成立']],
+ 45:[['确定型','条件、结果明确'],['风险型','有多种结果，各状态概率已知'],['完全不确定型','各状态的概率未知']],
+ 71:[['系统工程','整体最优'],['安全工程','预知、控制和消除危险'],['系统安全','约束条件下的最佳安全程度'],['安全系统工程','分析、评价、控制全过程风险']],
+ 83:[['生产装置','切断阀分隔'],['储罐区','防火堤分隔'],['仓库','按独立库房划分'],['实际存在量','取设计最大量']],
+ 87:[['预言','断言未来会发生什么'],['推测','给定条件下，可能会怎样'],['规划','先定目标，再采取行动']]
+ };
+ if(facts[n])return words(facts[n])+({20:note('故障指在规定条件和时间内未能完成规定功能。'),28:note('结构看位置，概率看等量变化，临界看等比例变化。'),87:note('时间跨度越长，不确定性通常越大。')}[n]||'');
+ switch(n){
+ case 10:return table(['方法','时机','对应工程'],[['问题出发型','事后吸取教训','传统安全工程'],['问题发现型','事前发现危险','安全系统工程']]);
+ case 19:return '<div class="levels">'+['Ⅰ 安全','Ⅱ 临界','Ⅲ 危险','Ⅳ 灾难性'].map(x=>'<span>'+x+'</span>').join('')+'</div>'+note('可能性从高到低　A 频繁 → B 相当可能 → C 偶尔 → D 很少 → E 几乎不发生');
+ case 24:return lane(['工艺参数','引导词','偏差','原因','后果','对策']);
+ case 31:return lane(['准备','辨识','划分','评价','措施','结论','报告']);
+ case 35:return calc([['单元危险系数','F₁ × F₂','F₃'],['火灾爆炸指数','MF × F₃','F&EI'],['安全补偿系数','C₁ × C₂ × C₃','C']])+note('F₁ 一般工艺，F₂ 特殊工艺，MF 物质系数。三个 C 按工艺控制、物质隔离、防火措施记。');
+ case 37:return table(['记忆分组','前一项','后一项'],[['设备与工艺','K₁ 容器设计','K₂ 工艺控制'],['人员与预防','K₃ 态度教育','K₄ 防火措施'],['隔离与消防','K₅ 隔离装置','K₆ 消防措施']])+note('R₂ ＝ R₁ × K₁ × K₂ × K₃ × K₄ × K₅ × K₆');
+ case 38:return table(['方法','侧重','补偿'],[['道化法','火灾爆炸危险与损失','三项 C'],['蒙德法','扩展至毒性等危险','六项 K']])+note('两者都先看单元物质和工艺危险，再考虑补偿。');
+ case 56:return table(['升档下限','较大','重大','特别重大'],[['死亡（人）','3','10','30'],['重伤（人）','10','50','100'],['直接经济损失（万元）','1000','5000','10000']])+note('三项取最高档。均未达到较大事故下限则为一般事故。')+words([['综合预案','统筹全局'],['专项预案','针对某类事故'],['现场处置方案','具体到场所、装置或设施']]);
+ case 59:return words([['经验推断','专家判断，如德尔菲法'],['时间序列','按历史数据推趋势，如指数平滑'],['计量模型','拟合变量间的关系']])+calc([['下期预测','0.25 × 12 ＋ 0.75 × 8','9']]);
+ case 61:return atlas(c)+note('或门分行，与门添列，去重后吸收超集。求径集时交换与或门并取反基本事件，再找成功树的最小割集。');
+ case 65:return atlas(c)+note('元件独立时，串联要求全部成功，并联要求至少一路成功。同一路径相乘，互斥路径相加。');
+ case 62:return twoTrees()+table(['改变项','其余两项的关键组合','结构重要度'],[['A','BC 为 00、01、10','3/4'],['B','AC 为 01','1/4'],['C','AB 为 01','1/4']])+note('翻转次数 ÷ 2ⁿ⁻¹。固定另两项，每次只改变一个事件。A ＞ B ＝ C。');
+ case 63:return calc([['A 发生','a','0.1'],['A 不发生，B、C 同时发生','(1 − a)bc ＝ 0.9 × 0.2 × 0.3','0.054'],['互斥相加','0.1 ＋ 0.054','Q ＝ 0.154'],['容斥复核','0.1 ＋ 0.06 − 0.006','0.154']])+note('减掉的 0.006 是 A、B、C 同时发生的概率，前两项把它算了两次。');
+ case 64:return '<div class="mathpair">'+['概率重要度|<msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo>∂</mo><mi>Q</mi></mrow><mrow><mo>∂</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac>','临界重要度|<msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><msub><mi>I</mi><mi>i</mi></msub></mrow><mi>Q</mi></mfrac>'].map(x=>{let [l,e]=x.split('|');return '<div>'+l+'<math display="block">'+e+'</math></div>'}).join('')+'</div>'+atlas(c);
+ case 66:return calc([['单元系数','1.5 × 3','4.5'],['原指数','16 × 4.5','72'],['补偿系数','0.8 × 0.9 × 0.75','0.54'],['补偿后','72 × 0.54','38.88']])+'<h4>快速排序 · 另用第二组数据</h4>'+calc([['火灾爆炸 F','20 × 1.5 × 3','90 · Ⅱ'],['毒性 T','200 × (1 ＋ 0.5 ＋ 2) ÷ 100','7 · Ⅱ']])+note('两个指标分别定级，取较高者。本题均为 Ⅱ 级。');
+ case 67:return calc([['甲','5 × 0.5 ＋ 3 × 0.3 ＋ 4 × 0.2','4.2'],['乙','4 × 0.5 ＋ 5 × 0.3 ＋ 3 × 0.2','4.1']])+note('同向指标加权求和，得分越高越好。选甲。');
+ case 68:return calc([['甲','8 ＋ 0.2 × 30','14'],['乙','12 ＋ 0.05 × 20','13']])+note('固定成本加期望损失，成本越低越好。选乙。');
+ case 69:return calc([['增量前','140 ÷ 200 ＋ 140 ÷ 500','0.98 ＜ 1'],['增加后','140 ÷ 200 ＋ 150 ÷ 500','1.00 ＝ 1']])+note('恰好达到辨识阈值，构成重大危险源。尚缺校正数据，无法确定等级。');
+ case 84:return table(['条件','物质','在线量比值和'],[['一级或二级','毒性气体','≥ 1'],['一级','爆炸品或液化易燃气体','≥ 1']])+note('任一行同时满足即需定量评价。α 看厂外暴露人口，β 看物质。');
+ case 85:return table(['物质','qᵢ / Qᵢ','βᵢ','加权后'],[['液氯','5 ÷ 5 ＝ 1','4','4'],['液化石油气','200 ÷ 50 ＝ 4','1.5','6'],['汽油','5000 ÷ 200 ＝ 25','1','25']])+calc([['辨识 S','1 ＋ 4 ＋ 25','30 ≥ 1'],['分级 R','1.5 × (4 ＋ 6 ＋ 25)','52.5 · 二级']])+note('二级且毒性气体液氯的比值达到 1，需进行定量风险评价。');
+ }
+ return ''
+}
+function added(c){
+ const n=c.id, note=s=>'<p class="recap">'+s+'</p>';
+ const lookup={
+ 54:[['重大危险源','长期或临时生产、使用或储存危险化学品，且数量达到或超过规定临界量的单元。'],['临界量','判定某种危险化学品是否构成重大危险源的数量阈值。'],['单元','辨识和分级的基本边界，分生产单元与储存单元。']],
+ 2:[['研究对象','事故、危险状态及存在条件'],['内核','过程安全'],['关键','本质安全和基础安全'],['先导','信息论、系统论、控制论']],
+ 13:[['系统安全分析','找出影响系统正常运行的事件、发生条件与后果，寻求消除和控制危险的对策。'],['课件五项','查危险源及联系、分析控制措施、研究实施方法、分析失控后果、研究防护措施。'],['教材六项','在第一项后另列环境条件、设备、人员及其他有关因素。']],
+ 8:[['系统安全','在整个寿命周期内，在性能、时间、成本约束下达到最佳安全程度。'],['三条命题','危险无法根除，危险性可以降低，优先降低总危险性。']],
+ 18:[['定义','在工程活动开始前，对危险因素、出现条件和事故后果作概略的定性分析。'],['何时首选','项目早期、方案尚未确定，或新建、改建、扩建时。']],
+ 86:[['定义','突发、违背意愿、迫使活动中断，造成大量伤亡、经济损失或环境污染的意外事故。'],['分类依据','事故形态、伤亡严重程度、经济损失。'],['应急目的','限制事态、降低损失、尽量维持正常运行。']],
+ 43:[['目的','降低发生频率、减轻事故后果、减少经济损失。'],['宏观','社会或系统整体，运用法制、经济、教育手段。'],['微观','具体危险源，采用工程技术和管理措施。']],
+ 41:[['查什么','责任制、规程、培训、目标、档案、人员与经费。'],['如何核实','查执行记录，对照现场与部门指标核实落实情况。'],['如何评价','按标准评分、加权汇总、确定薄弱环节。']],
+ 21:[['动作时序','过早动作、规定时间不动作、规定时间不停止。'],['其他模式','泵反转、阀门堵塞、电路断路、支承结构松动。']],
+ 82:[['重大事故','涉及危险物质的突发事件，给人员或环境带来即时或延迟的严重危险。'],['重大危害设施','长期或临时涉及超过临界量危险物质的设施。'],['博帕尔启示','选址考虑居民风险，管好危险物质、维护设备、告知社区、做好应急准备。']],
+ 12:[['起源','20 世纪 50 年代美英起步 → 1964 道化法 → 英国蒙德法 → 80 年代我国推广。'],['作用','找薄弱环节、预测危险、优化投入、积累标准与数据、提高人员水平。'],['应用阶段','规划、设计、研制、生产使用、维修、报废。']]
+ };
+ if(lookup[n])return words(lookup[n])+(n===54?note('单种看 q ≥ Q，多种看同一单元的比值和 S ≥ 1。'):'');
+ switch(n){
+ case 83:return readingPanel(c)+note('混合物与纯物质同类时按整体计算，类别不同时按新的危险类别取临界量。');
+ case 45:return note('决策是在客观条件下选择并实施最佳行动方案的过程。')+readingPanel(c);
+ case 48:return '';
+ case 70:return words([['主险','火灾、爆炸。装卸还看车辆和机械伤害，储存还看中毒、窒息等。'],['辨识','按防火堤划分单元，设计最大储量换算成质量后求比值和。课件判定构成重大危险源。']])+table(['选法','理由'],[['道化法','比较火灾爆炸危险和损失'],['FMEA','分析泵阀故障的影响'],['检查表','核对标准与现场记录'],['事故树','倒查火灾原因组合'],['池火灾分析','估计液池火灾热辐射范围']]);
+ case 72:return special(c)+note('先看系统寿命阶段，再看分析目的、资料、系统特点和危险性。');
+ case 75:return atlas(c)+note('直接判断分为 Ⅰ 可忽略、Ⅱ 临界、Ⅲ 严重、Ⅳ 致命。');
+ case 5:return words([['研究谁','研究对象的综合性'],['用什么','科学知识的综合性'],['怎样衡量','考核效益的综合性']]);
+ case 7:return atlas(c)+note('反馈是把结果送回来。封闭还要求调整、再检查，形成完整回路。');
+ case 15:return note('把不安全因素写成可核查的问题，事先列成检查清单。')+words([['按用途分','设计审查用、厂级、车间用、工段及岗位用、专业性安全检查表。']]);
+ case 25:return lane(['组建研究组','收集资料','逐节点分析','记录与复查'])+table(['冷却水','示例'],[['引导词与偏差','少 → 流量低'],['原因与后果','泵性能下降 → 冷却不足'],['措施','复核流量监测和维护记录']]);
+ case 40:return lane(['查本体','看运转','核环境','查检修'])+note('现场查标志、仪表、阀门与管线、警报装置和运维记录。按标准记录偏差、评分、整改后复核。');
+ case 42:return note('固有危险相同，人员、设备、环境和管理状态不同，实际危险程度也会不同。')+solutionRows([['固有危险','Wᵦ × D × P','B'],['内部危险','K × B','H内'],['综合危险','H内 ＋ H外','H']])+note('Wᵦ 看能量，D 看人员，P 看事故概率，K 看可控危险未受控程度。');
+ case 46:return lane(['提出问题','明确目标','构造模型','评价决定','实施或重评'])+words([['四要素','决策单元与决策者、准则体系、结构和环境、决策规则。']]);
+ case 47:return words([['评分法','多指标比较，统一方向与尺度后加权求和。'],['决策树','方案涉及随机状态，从右向左回算。']])+note('○ 机会点算期望　　□ 决策点择优');
+ case 50:return '';
+ case 51:return note('多个部件或通道实现同一功能，提高安全性和可靠性。');
+ case 52:return atlas(c)+note('滑误和遗漏属于无意识失误。选错规则或判断错误，需与故意违规区分。');
+ case 74:return table(['场景','先识别','再检查'],[['水厂消毒','有毒物质暴露','设备完整性、应急准备'],['实验室气瓶','高压储能、可燃性','储存与作业条件'],['胶粘剂','挥发物危害、火灾','人员暴露和现场条件']])+note('按 PHA 七步展开，每个场景都要写清触发条件、事故、原因、等级和措施。');
+ case 76:return lane(['熟悉','定顶','调查','建树','简化','定性','定量','措施'])+words([['选题与边界','优先选高风险事故，合理确定边界。'],['顶事件与展开','准确描述顶事件，逐级展开。'],['逻辑与整理','门要完整，门间有结果事件，及时简化。']]);
+ case 77:return words([['单事件','单事件最小集合中的事件最重要。'],['总是同组','仅出现在同一最小集合中的事件等重要。'],['集合一样大','出现次数多者优先。'],['出现次数一样','所在集合较小者优先。']])+note('割集找事故组合，径集找预防方案。近似排序不代替精确计算。');
+ case 78:return words([['为什么不够','事故有偶然性，人对危险的认识有限。'],['还有什么风险','新技术带来新危险，已知危险也受资金和技术约束。']])+note('零事故不能推出零风险。');
+ case 79:return note('一般工艺偏损害程度，特殊工艺偏发生概率。')+[1,2].map(i=>'<h4>'+(i===1?'一般工艺 · 六项':'特殊工艺 · 十二项')+'</h4><ol class="factors">'+c.a[i].split(/[①-⑳]/).slice(1).map(x=>'<li>'+esc(x.trim().replace(/。$/,''))+'</li>').join('')+'</ol>').join('');
+
+ case 80:return atlas(c)+note('蒙德另计特殊物质 M、量 Q、设备布置 L、毒性 T。');
+ case 81:return lane(['定目标','定方案','析后果','实施反馈'])+note('评分法、决策树法、确定性多属性决策方法、经济技术评价法。');
+ }
+ return ''
+}
+function atlas(c){
+ const n=c.id,a=c.a;
+ const rows=s=>s.split('|').map(r=>r.split('~'));
+ const grid=(s,kind='pairs')=>'<div class="tiles '+kind+'">'+rows(s).map(([k,v],i)=>'<div><b><i>'+pad(i+1)+'</i>'+esc(k)+'</b><span>'+esc(v||'')+'</span></div>').join('')+'</div>';
+ const flow=s=>grid(s,'chain');
+ const compare=(h,s)=>'<div class="ledger">'+table(h.split('~'),rows(s))+'</div>';
+ const line=s=>'<div class="take">'+esc(s)+'</div>';
+ const plot=(svg,html)=>'<div class="beside">'+svg+'<div>'+html+'</div></div>';
+ const grade=()=>'<div class="scale">'+['四级|R ＜ 10','三级|10 ≤ R ＜ 50','二级|50 ≤ R ＜ 100','一级|R ≥ 100'].map(s=>'<div>'+s.replace('|','<b>')+'</b></div>').join('')+'</div>';
+ const parts=s=>s.split(/[①-⑳]/).slice(1).map(t=>t.trim().replace(/。$/,'')).join('|');
+ const meter=(title,x,y,unit='')=>'<div class="meter"><b>'+title+'</b>'+[x,y].map(([l,v],i)=>'<div><span>'+l+'</span><div><i style="width:'+100*v/Math.max(x[1],y[1])+'%"></i></div><strong>'+v+unit+'</strong></div>').join('')+'</div>';
+ const map={
+ 1:'安全~身心免受不利影响的状态及保障条件|风险~可能性与严重程度的综合指标|事故~造成损失的意外事件',
+ 2:'对象~事故及各种危险状态|内核~过程安全|关键~本质安全、基础安全|先导~信息论、系统论、控制论',
+ 3:'要素~相互作用、相互依赖|整体~具有特定功能，也是更大系统的一部分|交换~物质、能量、信息|约束~环境的干扰或限制',
+ 6:'工程逻辑~推事件组合|工程分析~看过程|统计与概率~估频率|运筹学~优化资源配置',
+ 8:'目标~寿命周期内，在性能、时间、成本约束下达到最佳安全程度|前提~危险无法全部根除|可行做法~降低现有危险源的危险性|优先事项~降低总危险性',
+ 9:'理论基础~安全学、系统科学|工程手段~安全工程、系统工程、可靠性工程|任务~分析、评价、控制风险|目标~系统及其全过程安全',
+ 11:'对象~人、机、环境及其相互作用|内容~安全分析、安全评价、安全决策与事故控制|研究方法~系统整体、本质安全、人机匹配、安全经济、系统安全管理',
+ 13:'调查~危险源与相互关系|控制~措施及最佳实施方法|失控~分析后果，研究防护|教材多一项~环境条件、设备、人员及其他因素',
+ 15:'怎么编~把不安全因素改成可核查的问题|什么形式~预先拟好的检查清单|五种用途~设计审查、厂级、车间、工段及岗位、专业性',
+ 17:'全面~查危险因素和薄弱环节，避免遗漏|简明~容易懂、容易学、方便实施|标准化~监督规章制度执行，让检查有统一标准|适用广~设计、施工、验收、在役管理都能用|落实责任~检查记录是履职凭据',
+ 18:'何时~工程活动之前，尤其是开发和设计阶段|分析什么~危险因素、出现条件、事故后果|方法~宏观、概略、定性|目的~尽早从设计、工艺和设备上预防事故',
+ 21:'时序问题~过早动作、到时不动作、到时不停|泵与阀~误启动、反转或无法开闭、泄漏|电气设备~短路、断路|支承结构~变形、松动',
+ 28:'割集~全部发生，顶事件一定发生|径集~全部不发生，顶事件一定不发生|最小性~去掉任意一个，原保证失效',
+ 30:'预评价~可行性研究阶段|验收评价~建成试运行后|现状评价~已在运行|专项评价~针对专门问题',
+ 32:'定性~用词描述，例如风险高|半定量~评分或指数，例如 80 分|定量~带明确含义的量，例如年期望损失 2 万元',
+ 38:'共同点~先看单元物质与工艺危险，再考虑补偿|道化~火灾爆炸与损失，三类补偿|蒙德~扩展毒性等危险，六项抵消',
+ 41:'制度~责任制、规程、目标|资源~人员、经费、培训|执行~档案、现场落实、部门指标|评价~按标准加权评分，找薄弱环节',
+ 43:'目标~降频率、减轻后果、减少经济损失|宏观~社会或系统整体，用法制、经济、教育手段|微观~具体危险源，用工程技术和管理措施',
+ 44:'闭环~整改后复查|动态~工况变化就调整|分级~按危险程度分配责任|多层次~同一危险用多道措施互补',
+ 45:'确定型~条件与结果明确|风险型~多种状态，概率已知|完全不确定型~状态概率未知',
+ 47:'评分法~多指标比较，统一方向后加权求和|决策树~有随机分支，从右向左回算|□ 决策点~选最优方案|○ 机会点~按概率算期望',
+ 51:'并联~同时工作|备用~需要时接替|表决~达到规定票数|串联~串接实现特定功能',
+ 54:'单元~生产单元或储存单元|对象~长期或临时生产、使用、储存危险化学品|临界量~规定的数量阈值|构成条件~单一物质数量达到或超过阈值，多物质看比值和',
+ 57:'定义~由历史与现状推断未来安全状况和趋势|组成~预测信息、预测分析、预测技术、预测结果|时间~长期、中期、短期|范围~教材分宏观、微观，课堂另讲中观',
+ 70:'主危险~火灾、爆炸|分区补充~装卸看车辆与机械，储存看中毒窒息、高坠等|辨识~按防火堤划单元，课件判定构成重大危险源|选法举例~检查表核对标准，事故树追查原因组合，池火灾分析评估热辐射范围',
+ 71:'系统工程~跨学科解决问题，追求整体最优|安全工程~用工程技术预知、控制和消除危险|系统安全~约束条件下追求的最佳安全程度|安全系统工程~通过分析、评价、控制风险实现全过程安全',
+ 74:'水厂~有毒物质暴露，查设备完整性和应急准备|气瓶~高压储能及可燃性，查储存、作业和人员管理|胶粘剂~兼顾挥发物健康危害和火灾风险',
+ 78:'偶然性~没有出事也可能存在危险|认知有限~危险未必都能识别|条件变化~新技术和材料带来新危险|现实约束~技术和资金限制彻底消除危险',
+ 82:'重大事故~突发事件，带来即时或延迟的严重危险|重大危害设施~长期或临时涉及超过临界量的危险物质|博帕尔启示~选址、居民风险、物质管理、维护、社区告知、应急响应',
+ 86:'定义~突发、违背意愿、活动中止、损失严重|分类~事故形态、伤亡程度、经济损失|应急目的~限制事态、减少损失、维持正常生产经营',
+ 87:'预言~断言会发生什么|推测~给定条件下可能怎样|规划~先定目标，努力实现'
+ };
+ const chains={12:'20 世纪 50 年代~美英起步|1964 年~道化法发表|随后~英国发展蒙德法|20 世纪 80 年代~我国推广',20:'原因~为什么发生|模式~表现为什么|影响~本层、上层与系统后果',23:'FMEA~定性分析故障模式与影响|CA~补充致命影响的概率和等级|FMECA~两者结合',25:'设计意图~按量供水|引导词~少|偏差~流量低|后果~冷却不足',34:'选单元~查 MF|算指数~求 F₁、F₂、F₃ 和 F&EI|查损失~暴露范围、财产价值、危害系数|补偿~实际最大可能财产损失|估停产~工作日损失与 BI',35:'F₁ × F₂~一般 × 特殊|F₃ × MF~单元 × 物质|F&EI × C~补偿后指数',40:'划范围~设备本体|查现场~运转、环境、维护|对标准~记录偏差并评分|跟进~整改后复核',42:'Wᵦ × D × P~得到 B|K × B~得到 H内|H内 ＋ H外~得到 H',59:'经验推断~德尔菲法|时间序列~移动平均、指数平滑|计量模型~分析变量间的关系'};
+ const foot={4:'三特征取目的性、整体性、有序性。最重要的观点是整体效应。',8:'先讲寿命周期，再讲约束和整体目标。',11:'五种方法用「整本鸡精罐」回忆。',19:'Ⅰ 安全　Ⅱ 临界　Ⅲ 危险　Ⅳ 灾难性',28:'结构看位置，概率看等量变化，临界看等比例变化。',30:'评价危险性及严重程度，提出对策，使安全性达到公众需求。',35:'C ＝ C₁ 工艺控制 × C₂ 物质隔离 × C₃ 防火',42:'Wᵦ 看能量，D 看人员，P 看事故，K 看未受控程度。',59:'下期预测 ＝ 0.25 × 12 ＋ 0.75 × 8 ＝ 9',78:'风险率 R ＝ 每次损失 S × 单位时间事故次数 P',87:'跨度越长，不确定性通常越大。短期更重时效与精度。'};
+ const tail=foot[n]?line(foot[n]):'';
+ if(map[n])return grid(map[n],n===17?'checklist':n===44||n===51||n===6?'pairs':'bands')+tail;
+ if(chains[n])return (n===59?grid(chains[n],'bands'):flow(chains[n]))+tail;
+ switch(n){
+ case 24:return flow('工艺参数~温度、压力、流量|引导词~无、多、少等|偏差~实际偏离意图|措施~按影响大小提出')+compare('易混词~两种原料应该同时到达','少~两种都到，总量不足|部分~只到了一种')+line('适用于化工、石化装置的设计审查和运行分析。');
+ case 19:case 22:case 31:return flow(a[0].replace(/[①-⑳] |。/g,'').split(' → ').join('|'))+tail+(n===19?line('A 频繁 → B 相当可能 → C 偶尔 → D 很少 → E 几乎不发生'):'');
+ case 29:return plot(bath(),compare('阶段~故障率~对策','早期~下降~磨合筛选|偶发~近似恒定~维护监测|磨损~上升~预防更换'))+line('可靠性是能力，可靠度 R(t) 是概率，故障率 λ 是单位时间的率。');
+ case 65:return plot(branches(),pump()+compare('成功路径~概率','A → B → D~0.7695|A → B 败 → C → D~0.07695'))+line('互斥路径相加　0.7695 ＋ 0.07695 ＝ 0.84645');
+ case 10:return compare('方法~时机~工程思路','问题出发型~事后~传统安全工程，吸取教训防重演|问题发现型~事前~安全系统工程，主动发现并控制危险');
+ case 83:return compare('单元~划分边界','生产装置~切断阀|储罐区~防火堤|仓库~独立库房')+line('取设计最大量。同类混合物按整体计算，异类按新危险类别取临界量。');
+ case 55:return flow('先辨识~S ＝ Σ(qᵢ / Qᵢ)|S ≥ 1~构成重大危险源|再分级~R ＝ αΣ(βᵢ qᵢ / Qᵢ)')+grade()+line('α 看周边暴露人口，β 看物质。');
+ case 69:return meter('辨识阈值 S ＝ 1',['原量',.98],['增加后',1])+line('汽油 0.70 不变，甲苯从 0.28 增至 0.30，刚好达到辨识阈值。');
+ case 84:return compare('级别~物质~在线量比值和','一或二级~毒性气体~≥ 1|一级~爆炸品或液化易燃气体~≥ 1')+line('满足任一行即需定量评价。α 看厂界外 500 米常住人口，β 看物质。');
+ case 85:return flow('辨识~1 ＋ 4 ＋ 25 ＝ 30|分级~1.5 × 35 ＝ 52.5|定量评价~二级，毒性气体比值达 1')+grade();
+ case 27:return compare('符号~事件','▭ 矩形~顶事件或中间事件|○ 圆形~基本事件|◇ 菱形~未展开事件|⌂ 房形~正常事件|△ 三角形~转移')+line('或门满足任一项，与门满足全部，表决门至少满足 k 项。');
+ case 60:case 61:return plot(tree(),n===60?grid('两路都停~(A＋B)(A＋C)|展开~AA＋AC＋AB＋BC|吸收~A＋BC','bands'):grid('最小割集~{A}、{B,C}|最小径集~{A,B}、{A,C}','bands'));
+ case 62:return compare('改变项~其余项的关键组合~结构重要度','A~BC 为 00、01、10~3/4|B~AC 为 01~1/4|C~AB 为 01~1/4')+line('A ＞ B ＝ C　固定其余项，看改变哪一项能使顶事件翻转。');
+ case 63:return flow('A 发生~0.1|A 不发生且 BC 发生~0.9 × 0.2 × 0.3 ＝ 0.054|互斥相加~Q ＝ 0.154')+line('容斥复核　0.1 ＋ 0.06 − 0.006 ＝ 0.154');
+ case 64:return compare('事件~概率重要度 I~临界重要度 qI/Q','A~0.94~0.6104|B~0.27~0.3506|C~0.18~0.3506')+line('等量变化 A ＞ B ＞ C　　等比例变化 A ＞ B ＝ C');
+ case 37:return grid(a.slice(0,2).join('　').split('　').map(x=>x.slice(3)).join('|'))+line(a[2]);
+ case 39:return compare('组别~每组四类',a.map((s,i)=>pad(i+1)+'~'+s.slice(2)).join('|'));
+ case 66:return meter('补偿系数 C ＝ 0.54',['原指数',72],['补偿后',38.88])+line('快速排序　F ＝ 90，T ＝ 7，两项都落在 Ⅱ 级。');
+ case 80:return compare('系数~道化~蒙德','物质~MF~B，另列 M|一般工艺~F₁~P|特殊工艺~F₂~S')+line('主毒性指数 C ＝ 单元毒性指数 U × 量危险值 Q');
+ case 58:return plot(art([['目标和任务','目的 · 计划 · 时间'],['输入信息','收集 · 检验'],['预测处理','方法 · 模型 · 推测或计算'],['输出结果','鉴定 · 修正']].map(([a,b],i)=>box(16,12+i*47,246,35,i==2?'#ffe794':'#fff')+text(64,34+i*47,a,12,'#222',650)+text(180,34+i*47,b,11)+(i==3?'':path('M139 '+(47+i*47)+'v11m-4-4 4 4 4-4'))).join('')+path('M139 147H282V100H141m5-4-5 4 5 4','#c9422c'),201),grid('十步骤~3 → 2 → 3 → 2|反馈~误差过大时返回预测处理','bands'))+grid(parts(a[4]));
+ case 26:return compare('方法~起点~方向~结果','ETA 事件树~初始事件~顺推 →~各种结局|FTA 事故树~顶事件~逆推 ←~原因组合');
+ case 33:return plot(matrix(),meter('期望损失 ＝ 概率 × 损失',['甲',10],['乙',20]))+line('乙的概率更低，期望损失却是甲的两倍。矩阵颜色仅示意趋势。');
+ case 75:return plot(matrix(),grid('直接判断~只看严重度|矩阵判断~纵轴概率，横轴严重度|右上角~两项都高，风险最大','bands'));
+ case 56:return compare('升档下限~较大~重大~特别重大','死亡人数~3~10~30|重伤人数~10~50~100|损失（万元）~1000~5000~10000')+line('任一指标达到就升档，取最高档。预案按全局、事故类型、现场区分。');
+ case 52:return plot(art(path('M30 12V135H282','#aaa')+path('M32 133Q44 101 80 98L212 75Q252 70 273 14','#087965',3)+text(64,76,'磨合')+text(147,59,'正常磨损')+text(234,27,'剧烈')+text(150,155,'时间 →')+text(72,20,'累计磨损量')),grid('技艺型~熟练动作|规则型~信号和规程|知识型~分析陌生情况','bands'));
+ case 67:case 68:return n===67?meter('加权得分 · 取高',['甲',4.2],['乙',4.1])+line('甲胜出　2.5 ＋ 0.9 ＋ 0.8 ＝ 4.2'):meter('期望成本 · 取低',['甲',14],['乙',13])+line('选乙　12 ＋ 0.05 × 20 ＝ 13');
+ case 77:return grid('单事件~最重要|只同组出现~等重要|各组同阶~出现次数多者优先|次数相同、阶数不同~所在集合较小者优先','bands')+line('割集找事故原因组合，径集找预防方案。');
+ case 7:return grid(parts(a.join('')).replaceAll(' → ','~'));
+ case 14:case 46:case 73:case 76:case 79:return a.filter(s=>s.includes('①')).map((s,i)=>'<h4>'+({14:['四查','检查形式'],46:['决策过程','决策要素'],73:['编制依据','注意事项'],76:['分析程序','编制规则'],79:['一般工艺危险','特殊工艺危险']}[n][i])+'</h4>'+grid(parts(s),n===76&&!i?'chain':'pairs')).join('');
+ default:return grid(parts(a[0]),[16,81].includes(n)?'chain':'pairs')+tail
+ }
+}
+function branches(){
+ return art(path('M15 82H51V31H89M51 82V132H89M119 31H171M119 132H147V88H171M147 132V164H171M201 88H221V73H246M221 88V117H246M201 31H221V17H246M221 31V48H246','#668984',1.6)+[[15,82,'A 成'],[104,31,'B 成'],[104,132,'B 败'],[186,31,'D'],[186,88,'C 成'],[186,164,'C 败'],[270,17,'成 ✓'],[270,48,'败 ×'],[270,73,'D 成 ✓'],[270,117,'D 败 ×']].map(([x,y,t])=>box(x-(x===270?25:15),y-11,x===270?50:30,22,t.includes('✓')?'#bde9dc':t.includes('×')||t==='C 败'?'#f7d8ca':'#fff',5)+text(x,y+4,t,11)).join(''),181)
+}
+
+function longAnswer(c){
+ const n=c.id,m=t=>marks(t,c);
+ const numbered=c.a.length>1&&!c.a.some(s=>/[①-⑳]/.test(s))&&![19,22,37,65,84].includes(n);
+ const lines=c.a.map((s,j)=>{
+ const point=numbered||n===44&&j<4||n===70||n===58&&j<4?'<b class="red num">'+pad(j+1)+'　</b>':'';
+ if([19,22,31].includes(n)&&!j)return '<div class="process">'+s.split(' → ').map((v,i)=>'<div><span class="num">'+pad(i+1)+'</span>'+m(v.replace(/^[①②③④⑤⑥⑦] |。$/g,''))+'</div>').join('')+'</div>';
+ if(n==65&&j<2&&mode!='mask')return j?'':table(['互斥成功路径','列式与概率'],[['A 成 → B 成 → D 成','0.95 × 0.9 × 0.9 = 0.7695'],['A 成 → B 败 → C 成 → D 成','0.95 × 0.1 × 0.9 × 0.9 = 0.07695']]);
+ let k=s.indexOf('｜');if(k>0&&k<=12)return '<div class="labelrow"><b>'+point+m(s.slice(0,k))+'</b><span>'+m(s.slice(k+1))+'</span></div>';
+ return '<p>'+point+m(s)+'</p>'
+ }).join('');
+ const memo=false;
+ return '<div class="answer">'+lines+'</div>'+(memo&&mode=='recall'&&!hinted?'<div class="memory"><small>巧记</small>'+esc(reminder(c))+'</div>':'')
+}
+function hasMemo(n){return [4,7,10,11,17,19,22,37,39,49,58].includes(n);
+}
+function meta(c){return '<span class="qno num">'+serial(c.id)+'</span>'}
+function evidence(c){return '<div class="evidence" id="e'+c.id+'" hidden>'+(c.tip?'<b>辨析</b>　'+esc(c.tip)+'<br>':'')+esc(c.src)+(c.paper.length?'　题单第 '+c.paper.join('、')+' 页':'')+(c.quote?'<br>课堂转写　'+esc(c.quote):'')+'</div>'}
+function actions(c){const n=c.id;return '<div class="foot">'+(mode=='mask'||!reading(c).chant?btn('hint:'+n,mode=='mask'?'提示':'联想','bulb',''):'')+btn('cite:'+n,'辨析与出处','src','')+'<div class="right">'+btn('later:'+n,'再练','flag',state[n]==1?'on1':'')+btn('know:'+n,'掌握','ok',state[n]==2?'on2':'')+'</div></div><div id="h'+n+'" class="memory" hidden>'+esc(reminder(c))+'</div>'+evidence(c)}
+function inlineGraphic(n){
+ if(![1,17,29,33,60,65,58,66,85].includes(n)||mode=='mask'&&!full)return '';
+ return '<details class="inlineArt"><summary>查看图解与对照</summary>'+visual(n)+'</details>'
+}
+function routeBar(){
+ return '<div class="routeBar">'+stages.slice(0,scope=='key'?5:8).map(([name,reason,ns],i)=>btn('jump:'+ns[0],'<b>'+pad(i+1)+'</b>'+name+'<small>'+ns.filter(n=>state[n]==2).length+'/'+ns.length+'</small>','','routeLink',reason)).join('')+'</div>'
+}
+function stageInfo(n){
+ if(!['all','key'].includes(scope))return '';
+ const k=stages.findIndex(t=>t[2].includes(n)),[name,reason,ns]=stages[k];
+ if(mode!='recall'&&ns[0]!=n)return '';
+ return '<div class="routeHead"><b>第 '+(k+1)+' 组　'+name+'</b><small>顺序 '+pad(order.indexOf(ns[0])+1)+'–'+pad(order.indexOf(ns.at(-1))+1)+'</small>'+'</div>'
+}
+function entry(n){let c=card(n);return stageInfo(n)+'<section id="q'+n+'" data-n="'+n+'" class="entry '+(n==active?'current':'')+'">'+headline(c)+answer(c)+actions(c)+'</section>'}
+function art(content,h=164){return '<figure class="visual"><svg viewBox="0 0 300 '+h+'" role="img" aria-label="考点示意图" font-family="system-ui,sans-serif" font-size="12" fill="#232323">'+content+'</svg></figure>'}
+function text(x,y,v,size=12,col='#222',w=500){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" font-weight="'+w+'" text-anchor="middle">'+v+'</text>'}
+function path(d,s='#252421',w=1.7){return '<path d="'+d+'" stroke="'+s+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none"/>'}
+function box(x,y,w,h,col='#fff',r=6){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" rx="'+r+'" stroke="#252421" stroke-width="1.3"/>'}
+function battery(){return art('<circle cx="148" cy="78" r="61" fill="#ffe58b"/><g transform="translate(148 78) rotate(-14)">'+box(-71,-31,132,63,'#262523',12)+box(-71,-37,132,63,'white',12)+box(61,-16,9,22,'#343330',3)+box(-63,-29,115,47,'#fffbef',7)+box(-58,-24,25,37,'#e95b3d',4)+path('M-19 -19l8 11-10 10 11 10M-42 -5h-8M33 -6h12m-6-6v12')+'</g>'+path('M39 55l8 7 7-13M236 33l6 10 9-11M65 119v15m-7-8h14M253 100v15m-7-8h14')+'<circle cx="219" cy="103" r="19" fill="#e85836" stroke="#222" stroke-width="1.6"/>'+text(219,111,'!',23,'white',750),153)}
+function bath(){return art(path('M29 14V135H286M89 22V135M215 22V135','#b9b4a9',1)+path('M33 23Q46 104 91 106H211Q256 105 278 21','#d64b2f',3)+text(15,23,'λ',14)+text(280,151,'t',14)+text(59,54,'早期')+text(151,79,'偶发期')+text(245,53,'磨损期')+text(150,124,'近似恒定',11,'#777'))}
+function tree(){return art(box(103,12,94,28,'#f5d66f')+text(150,31,'T · 断水',13)+path('M150 40v8M150 72v7H73v45M150 79h72v13M222 118v9h-32v14M222 127h32v14')+box(129,48,42,24)+text(150,65,'或')+box(179,90,86,28,'#ffe2d5')+text(222,109,'B 与 C')+[[73,142,'A'],[190,159,'B'],[254,159,'C']].map(([x,y,v])=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff" stroke="#333" stroke-width="1.4"/>'+text(x,y+5,v,14)).join('')+text(73,179,'共用电源',11),191)}
+function pump(){return art(path('M9 65H98V32H199V98H98V65M199 65H286M280 60l6 5-6 5')+[[51,65,'A'],[148,32,'B'],[148,98,'C'],[241,65,'D']].map(([x,y,v])=>box(x-18,y-14,36,28,v=='B'||v=='C'?'#ffde7c':'#fff')+text(x,y+5,v,14)).join('')+text(150,137,'A 串 (B 并 C) 串 D',13),151)}
+function matrix(){return art([0,1,2,3].map(r=>[0,1,2,3].map(c=>'<rect x="'+(62+c*49)+'" y="'+(13+r*31)+'" rx="4" width="46" height="28" fill="'+['#b6dfd3','#cce6cc','#f4e6a0','#ffcf7c','#ffa36d','#f17c58','#ce4b37'][3-r+c]+'"/>').join('')+text(47,31+r*31,4-r)+text(85+r*49,151,r+1)).join('')+text(230,31,'最高',11,'white')+text(84,124,'最低',11)+text(160,175,'严重度 →')+'<g transform="rotate(-90 22 78)">'+text(22,78,'发生概率 →')+'</g>',190)}
+function numberSteps(rows){return rows.map((v,i)=>'<div class="step"><span class="num">'+pad(i+1)+'</span><p>'+v+'</p></div>').join('')}
+function bars(rows){return '<div style="margin-top:12px">'+rows.map(([k,v,t])=>'<div class="val"><b>'+k+'</b><span class="num">'+t+'</span></div><div class="track" style="height:8px;margin:5px 0 12px"><b style="background:#de593c;width:'+v+'%"></b></div>').join('')+'</div>'}
+const panel=(t,b,small='')=>'<div class="panel"><div class="titlebar"><h3>'+t+'</h3><small>'+small+'</small></div>'+b+'</div>';
+function visual(n){
+ let c=card(n);
+ if(mode=='recall'&&!solution)return panel('回忆顺序',numberSteps(['合上讲义，先复述题目。','卡住时只看提示，写出关键词。','核对原句后，标记掌握或再练。']),'闭卷');
+ if(n==58)return panel('预测程序 · 图 3-2',art([['目标和任务','目的 · 计划 · 时间'],['输入信息','收集 · 检验'],['预测处理','方法 · 模型 · 推测或计算'],['输出结果','鉴定 · 修正']].map(([a,b],i)=>box(16,12+i*47,246,35,i==2?'#ffe794':'#fff')+text(64,34+i*47,a,12,'#222',650)+text(180,34+i*47,b,11)+(i==3?'':path('M139 '+(47+i*47)+'v11m-4-4 4 4 4-4'))).join('')+path('M139 147H282V100H141m5-4-5 4 5 4','#c9422c'),201)+'<p>处理后发现误差，回到预测处理阶段。默画时按 3、2、3、2 分配十个步骤。</p>','教材 91');
+ if(n==1)return panel('宿舍电池的三个问题',battery()+numberSteps(['<b>危险</b>　电池受损，存在起火的可能。','<b>风险</b>　起火的可能性多大？后果多重？','<b>事故</b>　已经起火并造成了损失。']),'情境辨析');
+ if(n==29)return panel('故障率浴盆曲线',bath()+'<p>纵轴为故障率 λ，横轴为时间 t。累计磨损量的曲线不会先下降。</p>','课件 146');
+ if(n==65)return panel('泵阀系统',pump()+table(['条件','成功概率'],[['不含 D','0.94050'],['再串联 D','0.84645']])+'<p>B 成功时无需再要求 C 成功。第二条路径先写 B 失败。</p>','题单 5');
+ if(c.c==3)return panel('两路供水，共用电源',tree()+'<p><b>T = A + BC</b>　共用电源故障，或两条支路同时故障，都能造成断水。</p>'+table(['事件','结构','概率','临界'],[['A','0.75','0.94','0.6104'],['B','0.25','0.27','0.3506'],['C','0.25','0.18','0.3506']])+'<small>例设 a＝0.1，b＝0.2，c＝0.3，逻辑示意图。</small>','第 21–26 题');
+ if([75,33,23,20,21,22].includes(n))return panel('风险矩阵',matrix()+'<p>两条轴各四级。右上角表示概率和严重度都高。颜色只示意趋势，分级按题表。</p>','课件 117');
+ if([57,58,59,87].includes(n))return panel('四阶段 · 十步骤',numberSteps(['<b>确定目标和任务</b>　目的、计划、时间','<b>输入信息</b>　收集、检验','<b>预测处理</b>　选方法、建模型、推测或计算','<b>输出结果</b>　鉴定、修正'])+'<div class="memory">3　→　2　→　3　→　2</div><p class="tip">误差过大时返回预测处理阶段。教材图 3-2 有反馈箭头。</p>','教材 91');
+ if([54,55,69,70,82,83,84,85].includes(n))return panel('从辨识到分级',numberSteps(['<b>S ≥ 1</b>　同单元逐项求比值并相加。','<b>R = αΣ(βᵢ qᵢ / Qᵢ)</b>　β 对物质，α 对暴露人口。','<b>再判定量评价条件</b>　另查特定物质的比值和。'])+table(['四级','三级','二级','一级'],[['＜10','≥10','≥50','≥100']]),'按下限升档');
+ if([34,35,36,37,38,66,79,80].includes(n))return panel('指数与补偿',bars([['原指数',100,'72.00'],['补偿后',54,'38.88']])+'<p>MF × F₁ × F₂ = 16 × 1.5 × 3</p><p>补偿系数 C = 0.8 × 0.9 × 0.75</p>'+table(['方法','补偿类别'],[['道化','3 项 · 控、隔、防'],['蒙德','6 项 · 容器、工艺、态度、防火、隔离、消防']]),'第 32 题');
+ if(n==39)return panel('快速排序',table(['等级','F','T'],[['Ⅰ','＜65','＜6'],['Ⅱ','65 至不足 95','6 至不足 10'],['Ⅲ','≥95','≥10']])+'<p>先分别定级，单元危险等级取较高者。</p>','课件 367');
+ if(c.c==2)return panel('看到什么，选什么',table(['题目起点','分析工具'],[['规程与现场','SCL'],['早期概查','PHA'],['故障模式','FMEA'],['工艺偏差','HAZOP'],['初始事件','ETA'],['不希望的后果','FTA']]),'方法辨析');
+ if(c.c==5)return panel('四种控制原则',table(['题目线索','原则'],[['整改后复查','闭环'],['工况改变就调整','动态'],['按危险分配责任','分级'],['多道措施互补','多层次']]),'易混题');
+ if(c.c==4)return panel('评价怎么选',numberSteps(['<b>定性</b>　风险很高。','<b>半定量</b>　对照表格得 80 分。','<b>定量</b>　每年期望损失 2 万元。'])+'<p class="tip">评分 80 不等于事故概率 80%。</p>','课件 320');
+ if(c.c==6)return panel('应急预案的范围',numberSteps(['<b>综合应急预案</b>　统筹全局。','<b>专项应急预案</b>　针对一类事故。','<b>现场处置方案</b>　具体到场所与设施。']),'题单 14');
+ return panel('绪论易混清单',table(['问法','还原线索'],[['系统属性 · 5','整箱木耳换女婿'],['主要特征 · 3','目的、整体、有序'],['最重要观点','整体效应'],['常用方法 · 4','逻辑、分析、统计、运筹'],['研究方法 · 5','整本鸡精罐']]),'先审题')
+}
+function rail(){
+ if(!$('rail')||!group.length)return;
+ const n=active,c=card(n),blind=mode=='recall'&&!solution||mode=='mask'&&!full;
+ let map='<div class="jumpgrid">'+group.map(i=>btn('jump:'+i,serial(i),'',(i==active?'picked ':'')+(card(i).key?'key ':'')+'s'+(state[i]||0),card(i).name)).join('')+'</div><p class="tip">红点重点 · 橙色待练 · 绿色掌握</p>';
+
+ const hint=panel('本题笔记','<textarea class="note" id="note" placeholder="写下刚才漏掉的词…" aria-label="本题笔记">'+esc(notes[n]||'')+'</textarea>','自动保存');
+
+ $('rail').innerHTML=(blind?'':coreProgress())+panel('题目定位',map,group.indexOf(n)+1+' / '+group.length)+(blind?'':hint);
+}
+function recall(){
+ const c=card(active),n=active;
+ return '<section class="entry" id="q'+n+'"><div class="flash"><h2>'+meta(c)+esc(c.q)+'</h2>'+(hinted?'<div class="memory">'+esc(reminder(c))+'</div>':'')+'<textarea id="attempt" aria-label="默写区" placeholder="先口述，或在这里默写。换题后仍保留本次输入。">'+esc(draft[n]||'')+'</textarea></div>'+(solution?answer(c)+btn('cite:'+n,'辨析与出处','src','action')+evidence(c):'')+'</section><div class="flashbar">'+(solution?btn('later:'+n,'再练','flag')+btn('know:'+n,'掌握并继续','ok','solid'):btn('hint:'+n,hinted?'收起提示':'看提示','bulb')+btn('solution','核对答案','done','solid'))+btn('next','下一题','right')+'</div>'
+}
+function head(t,small,k){return '<div class="head spread"><div><div class="eyebrow">'+small+'</div><h1>'+esc(t)+'</h1></div><div class="bigcount">'+k+'</div></div>'}
+function paper(){
+ let limits=[10,15,10,15,20,10,20];
+ return '<div class="sheet solo">'+head('闭卷模拟卷','60 分钟作答　/　30 分钟核分','100<small>分</small>')+'<div class="below spread"><span id="grade"></span>'+btn('print','打印','print')+'</div><small>改编自三轮精背练习卷。先在纸上答题，再展开答案逐项自评。未填分的题不计入已评范围。</small>'+exam.map(([t,q],i)=>'<article><h2>'+pad(i+1)+'　'+t+'</h2>'+q+'<details><summary>答案与核分</summary>'+solutions[i][1].replace('第 3 页同型','与第 21 题同型').replace('预测见第 8 页，六项措施及分级辨析见第 4 页','预测见第 38 题，六项措施见第 29 题，控制见第 41 题')+'<label>本题得分　<input type="number" min="0" max="'+limits[i]+'" step=".5" data-score="'+i+'" value="'+esc(scores[i]??'')+'"> / '+limits[i]+'</label></details></article>').join('')+'</div>'
+}
+function grade(){let vals=Object.values(scores);$('grade').textContent='已评 '+vals.length+' / 7　·　累计 '+vals.reduce((s,v)=>s+Number(v),0)+' 分'}
+function render(move=true){
+ document.body.classList.remove('menu');document.documentElement.style.setProperty('--text',size+'px');
+ group=getSet(scope);if(!group.includes(active))active=group[0]||1;
+ nav();if(mode=='quiz'){$('main').innerHTML=paper();grade()}
+ else if(mode=='src')$('main').innerHTML='<div class="sheet solo"><section>'+course.sources+'</section></div>';
+ else {
+ let heading=scope=='search'?'“'+kw+'”':title(),sub=mode=='recall'?'闭卷背诵':mode=='mask'?'关键词填空':'速背';
+ const breadcrumb='<div class="crumb"><span>'+sub+'</span> / '+(scope=='search'?'搜索':title())+'<span class="end">'+(scope=='sheet'?'<select id="pageNo" aria-label="题单页码">'+Object.keys(sheets).map(v=>'<option value="'+v+'" '+(v==sheet?'selected':'')+'>题单第 '+v+' 页</option>').join('')+'</select>':'')+(mode=='mask'?btn('full',full?'重新遮词':'全部揭晓'):mode=='recall'?btn('prev','上一题','left'):btn('goRecall','从这里背','focus'))+(group.length?'<select id="picker" aria-label="跳至题目"><option value="">跳至题目</option>'+group.map(i=>'<option value="'+i+'">'+serial(i)+' '+esc(card(i).name)+'</option>').join('')+'</select>':'')+'</span></div>';
+ let count=mode=='recall'?pad(group.indexOf(active)+1)+'<small>/ '+group.length+'</small>':group.length+'<small>题</small>';
+ const kicker=scope=='all'?'8 组 · 按复习优先级排列':scope=='key'?'建议顺序　/　先练前五组':Number(scope)?'第 '+pad(scope)+' 章　/　'+sub:scope=='weak'?'第一批闭卷　/　4 处漏答':sub+'　/　安全系统工程';
+ const content=group.length?(mode=='recall'?stageInfo(active)+recall():(['all','key'].includes(scope)?'<details class="contents"><summary>分组目录</summary>'+routeBar()+'</details>':'')+group.map(entry).join('')+'<div class="below spread">'+btn('top','回到开头','left')+btn('restart','从头复测','focus','solid')+'</div>'):'<div class="empty"><h2>'+(scope=='wrong'?'没有待回练的题目':scope=='done'?'还没有标记已掌握的题目':'未找到相关题目')+'</h2><p class="muted">'+(scope=='wrong'?'在讲义中点「再练」，下次集中复习。':'试试从全部考点选择。')+'</p>'+btn('scope:all','全部考点','read','solid')+'</div>';
+ $('main').innerHTML=breadcrumb+'<div class="layout"><div class="sheet">'+head(heading,kicker,count)+content+'</div><aside id="rail" class="rightcol"></aside></div>';rail()
+ }
+ if(move){window.scrollTo(0,0);if(!['quiz','src','recall'].includes(mode)&&group.length&&group[0]!=active)scrollToCard(active)}
+ save()
+}
+function scrollToCard(n){const node=$('q'+n);if(!node)return;const prev=node.previousElementSibling;(prev?.classList.contains('routeHead')?prev:node).scrollIntoView({block:'start'})}
+function setActive(n){
+ if(!group.includes(n)||active==n)return;
+ $('q'+active)?.classList.remove('current');active=n;$('q'+active)?.classList.add('current');rail();if($('rail'))$('rail').scrollTop=0;save()
+}
+function jump(n){
+ if(!n)return;
+ if(!group.includes(n)){scope='all';kw='';$('find').value='';active=n;hinted=solution=false;render();return}
+ if(mode=='recall'){active=n;hinted=solution=false;render()}else{setActive(n);scrollToCard(n)}
+}
+function next(delta){if(group.length)jump(group[(group.indexOf(active)+delta+group.length)%group.length])}
+function change(k){scope=k;active=getSet(k)[0]||1;kw='';$('find').value='';if(['quiz','src'].includes(mode))mode='read';full=solution=hinted=false;render()}
+function mark(n,v){
+ let old=state[n],target=group[(group.indexOf(n)+1)%group.length],pos=$('q'+n)?.getBoundingClientRect().top;
+ state[n]=old==v&&mode!='recall'?0:v;save();
+ if(scope=='wrong'||scope=='done'){
+ const after=getSet(scope);if(!after.includes(n)){
+ let anchor=$('q'+target)?.getBoundingClientRect().top;active=after.includes(target)?target:after[0]||1;solution=hinted=false;render(false);
+ if(mode!='recall'&&after.length&&anchor!=null)window.scrollBy(0,($('q'+active)?.getBoundingClientRect().top??pos)-pos);else window.scrollTo(0,0);
+ return
+ }}
+ if(mode=='recall'){msg(v==2?'已掌握':'已加入待回练');next(1);return}
+ const box=$('q'+n);box.querySelector('[data-do="later:'+n+'"]').classList.toggle('on1',state[n]==1);box.querySelector('[data-do="know:'+n+'"]').classList.toggle('on2',state[n]==2);nav();setActive(n);rail();if(['all','key'].includes(scope)){const bar=document.querySelector('.routeBar');if(bar)bar.outerHTML=routeBar()}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(!b)return;const [op,k]=b.dataset.do.split(':'),n=Number(k);
+ if(op=='revise'||op=='original'){
+ let c=card(n),prev=revised[n];
+ if(op=='revise'){
+ let [brief,chant,links]=[0,1,2].map(i=>$('rev'+i+'-'+n).value.trim());
+ if(!brief){msg('最短答案不能为空');return}
+ revised[n]={brief,chant,links}
+ }else delete revised[n];
+ try{localStorage.setItem('sse-mnemonics-v1',JSON.stringify(revised))}catch{revised[n]=prev;msg('浏览器无法保存，请复制背法');return}
+ let y=$('q'+n).getBoundingClientRect().top;
+ const node=$('q'+n);
+ node.querySelector('.atlas').outerHTML=face(c);
+ node.querySelector('.revise').outerHTML=editor(c);
+ if(mode=='recall'&&hinted)node.querySelector('.memory').textContent=reminder(c);
+ if(mode=='read'){
+ const foot=node.querySelector('.foot');
+ foot.outerHTML=actions(c).split('<div id="h')[0];
+ if($('h'+n)){$('h'+n).textContent=reminder(c);$('h'+n).hidden=true}
+ }
+ window.scrollBy(0,$('q'+n).getBoundingClientRect().top-y);msg(op=='original'?'已恢复本版背法':'已保存到本机');return
+ }
+ if(op=='menu'){document.body.classList.toggle('menu');return}
+ if(op=='scope')return change(k);
+ if(op=='mode'){mode=k;solution=hinted=full=false;render();return}
+ if(op=='gap'){b.classList.toggle('closed');b.setAttribute('aria-label',b.classList.contains('closed')?'显示关键词':b.textContent);return}
+ if(op=='top'){window.scrollTo(0,0);setActive(group[0]);return}
+ if(op=='full'){full=!full;document.querySelectorAll('.gap').forEach(t=>{t.classList.toggle('closed',!full);t.setAttribute('aria-label',full?t.textContent:'显示关键词')});b.textContent=full?'重新遮词':'全部揭晓';rail();return}
+ if(op=='later'||op=='know')return mark(n,op=='know'?2:1);
+ if(op=='jump')return jump(n);
+ if(op=='size'){size=size==16?18:size==18?20:16;document.documentElement.style.setProperty('--text',size+'px');msg('正文 '+size+' px');save();return}
+ if(op=='print'){window.print();return}
+ if(op=='next'||op=='prev')return next(op=='next'?1:-1);
+ if(op=='cite'){$('e'+n).hidden=!$('e'+n).hidden;setActive(n);return}
+ if(op=='hint'){if(mode=='recall'){hinted=!hinted;render(false)}else{$('h'+n).hidden=!$('h'+n).hidden;setActive(n)}return}
+ if(op=='solution'){solution=true;render(false);let a=document.querySelector('.atlas');if(a&&a.getBoundingClientRect().top>innerHeight-180)a.scrollIntoView({block:'start'});return}
+ if(['resume','goRecall','restart'].includes(op)){
+ if(!group.length){scope='all';group=order;$('find').value='';kw=''}
+ if(op=='resume'){scope='all';kw='';$('find').value='';active=order.find(i=>state[i]!=2)||order[0]}if(op=='restart')active=group[0]
+ mode='recall';hinted=solution=false;render()
+ }
+})
+document.addEventListener('input',e=>{
+ const t=e.target;if(t.id=='attempt')draft[active]=t.value;
+ if(t.id=='note'){notes[active]=t.value;save()}
+ if(t.dataset.score!==undefined){if(t.value==='')delete scores[t.dataset.score];else{let v=Math.min(+t.max,Math.max(0,+t.value));if(v!=t.value)t.value=v;scores[t.dataset.score]=v}grade();save()}
+})
+document.addEventListener('change',e=>{if(e.target.id=='picker'&&e.target.value){jump(+e.target.value);e.target.value=''}if(e.target.id=='pageNo'){sheet=+e.target.value;change('sheet')}})
+$('find').oninput=e=>{
+ kw=e.target.value.trim();mode='read';scope=kw?'search':'all';active=getSet(scope)[0]||1;
+ let open=document.body.classList.contains('menu');render();if(open){document.body.classList.add('menu');$('find').focus()}
+}
+$('find').onkeydown=e=>{if(e.key=='Enter'){document.body.classList.remove('menu');$('find').blur()}}
+document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'){document.body.classList.remove('menu');if(mode=='recall'){mode='read';render()}return}
+ if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.key=='/'){e.preventDefault();if(innerWidth<=1000)document.body.classList.add('menu');$('find').focus();return}
+ if(mode=='recall'){
+ if(e.key=='ArrowRight')next(1);if(e.key=='ArrowLeft')next(-1);
+ if(e.code=='Space'&&e.target.tagName!='BUTTON'){e.preventDefault();if(solution)next(1);else document.querySelector('[data-do="solution"]')?.click()}
+ }
+})
+window.addEventListener('scroll',()=>{
+ clearTimeout(readingID);readingID=setTimeout(()=>{
+ if(!['read','mask'].includes(mode)||!group.length||document.activeElement.id=='note'||document.activeElement.tagName=='TEXTAREA')return;
+ let line=innerWidth<=760?220:194,last=group[0];if(innerWidth<=760&&$('rail')?.getBoundingClientRect().top<innerHeight)return;
+ for(let n of group){let box=$('q'+n);if(!box||box.getBoundingClientRect().top>line)break;last=n}
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3&&innerWidth>760)last=group.at(-1);
+ setActive(last)
+ },95)
+},{passive:true})
+$('menu').innerHTML=icon('menu');$('searchBox').insertAdjacentHTML('afterbegin',icon('search'));render()
+
+</script></body></html>
