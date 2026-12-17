@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>重置题目标记 · 安全系统工程</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f4;--paper:white;--ink:#20292c;--line:#ddd;--muted:#59666a;--accent:#006d62}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--paper:#181818;--ink:#eeede9;--line:#383838;--muted:#b8b8b8;--accent:#71dbcb}}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 "Songti SC",serif;margin:0;padding:10vh 14px}main{margin:auto;max-width:450px;padding:clamp(18px,5vw,32px);border:1px solid var(--line);background:var(--paper);border-radius:18px}small,a{color:var(--accent)}h1{font-size:26px;margin:4px 0 20px}section{display:flex;justify-content:space-around;text-align:center;padding:15px 0;border-block:1px solid var(--line)}b{display:block;font-size:26px}p{color:var(--muted);font-size:15px}button,a{font:inherit;cursor:pointer;text-decoration:none}button{width:100%;background:#006d62;color:white;border:0;border-radius:10px;padding:11px}footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px}footer button{width:auto;background:none;color:var(--accent);padding:0}button[hidden]{display:none}</style>
+<main><small>安全系统工程　/　我的进度</small><h1>重置题目标记</h1>
+<section><div>稍后背<b id="later">–</b></div><div>待回练<b id="again">–</b></div><div>已掌握<b id="done">–</b></div></section>
+<p id="info" role="status"></p><button id="reset" hidden>全部退回未标记</button>
+<footer><a href="./?part=small">回到小知识点 →</a><button id="undo" hidden>撤销重置</button></footer></main>
+<script>
+const el=id=>document.getElementById(id), mark='scut-sse-2026-v2', hold='sse-paused-v1', backup='sse-last-reset-v1';
+function read(){return [localStorage.getItem(mark)||'{}',localStorage.getItem(hold)||'{"ids":[]}']}
+function counts([m,h]){const a=Object.values(JSON.parse(m));return [JSON.parse(h).ids.length,a.filter(x=>x==1).length,a.filter(x=>x==2).length]}
+function show(message){
+ const c=counts(read()),any=c.some(Boolean);
+ ['later','again','done'].forEach((k,i)=>el(k).textContent=c[i]);
+ el('reset').hidden=!any;el('undo').hidden=any||!localStorage.getItem(backup);
+ el('info').textContent=message||(any?'只重置当前浏览器里的三类题目标记。笔记、自定义口诀和模拟卷分数都会保留。':'当前浏览器没有题目标记。如果数字与预期不符，请在原来的浏览器和用户配置中打开。')
+}
+function write([m,h]){localStorage.setItem(hold,h);localStorage.setItem(mark,m)}
+function change(restore){
+ const before=read(),any=counts(before).some(Boolean);
+ if(restore===any)return show();
+ const next=restore?JSON.parse(localStorage.getItem(backup)):['{}','{"ids":[]}'];
+ if(!next)return show();
+ if(!restore)localStorage.setItem(backup,JSON.stringify(before));
+ try{write(next)}catch(e){write(before);throw e}
+ show(restore?'已恢复上次重置前的标记。':'三项已归零。请从下方重新进入复习页，其他已打开的复习页请刷新。')
+}
+function safe(fn){try{fn()}catch{el('info').textContent='无法读写当前浏览器的进度，请检查网站存储权限。'}}
+el('reset').onclick=()=>safe(()=>change(false));el('undo').onclick=()=>safe(()=>change(true));
+window.addEventListener('storage',e=>{if([hold,mark].includes(e.key))safe(()=>show())});safe(()=>show())
+</script></html>
