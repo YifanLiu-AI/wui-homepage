@@ -390,7 +390,11 @@ function shortHead(n){
  const run=group.filter(id=>part(id)===part(n));
  return '<div class="routeHead"><b>'+pageLink(part(n)[2],part(n)[1]+' ↗')+'</b><small>'+run.length+' 题</small></div>'
 }
-function smallSet(){return order.filter(n=>!bundled.includes(n)&&!paused.has(n))}
+function smallSet(){return order.filter(n=>!bundled.includes(n)&&!paused.has(n)&&state[n]!=2)}
+function emptySmall(){
+ const pending=order.filter(i=>!bundled.includes(i)&&paused.has(i)&&state[i]!=2).length;
+ return '<div class="empty"><h2>'+(pending?'剩余 '+pending+' 题在「稍后背」':'小知识点已全部掌握')+'</h2><p>已掌握的题已收起，可在「已掌握」中取消标记。</p>'+btn(pending?'scope:later':'scope:done',pending?'查看稍后背':'查看已掌握','right','solid')+'</div>'
+}
 function firstSmall(){const a=smallSet();return a.find(n=>!state[n])||a.find(n=>state[n]!=2)||a[0]}
 function pauseBtn(n){return bundled.includes(n)?'':btn('pause:'+n,paused.has(n)?'放回小题':'稍后背','','hold')}
 function togglePause(n){
@@ -937,9 +941,9 @@ function render(move=true){
  else {
  let heading=scope=='search'?'“'+kw+'”':title(),sub=mode=='recall'?'闭卷背诵':mode=='mask'?'关键词填空':'速背';
  const breadcrumb='<div class="crumb"><span>'+sub+'</span> / '+(scope=='search'?'搜索':title())+'<span class="end">'+(scope=='sheet'?'<select id="pageNo" aria-label="题单页码">'+Object.keys(sheets).map(v=>'<option value="'+v+'" '+(v==sheet?'selected':'')+'>题单第 '+v+' 页</option>').join('')+'</select>':'')+(mode=='mask'?btn('full',full?'重新遮词':'全部揭晓'):mode=='recall'?btn('prev','上一题','left'):btn('goRecall','从这里背','focus'))+(group.length?'<select id="picker" aria-label="跳至题目"><option value="">跳至题目</option>'+group.map(i=>'<option value="'+i+'">'+serial(i)+' '+esc(card(i).name)+'</option>').join('')+'</select>':'')+'</span></div>';
- let count=mode=='recall'?pad(group.indexOf(active)+1)+'<small>/ '+group.length+'</small>':group.length+'<small>题</small>';
- const kicker=scope==='small'?'按原题号顺序 · 大题另列':scope==='big'?'四个专题 · 集中复习':scope=='all'?'8 组 · 按复习优先级排列':scope=='key'?'建议顺序　/　先练前五组':Number(scope)?'第 '+pad(scope)+' 章　/　'+sub:scope=='weak'?'第一批闭卷　/　4 处漏答':sub+'　/　安全系统工程';
- const content=group.length?(mode=='recall'?stageInfo(active)+recall():(['all','key'].includes(scope)?'<details class="contents"><summary>分组目录</summary>'+routeBar()+btn('sync','复制进度链接')+'<small>　换设备打开，仅补充未标记的题，保留已有进度。链接含题号和状态，不含笔记。</small></details>':'')+group.map(entry).join('')+'<div class="below spread">'+btn('top','回到开头','left')+btn('restart','从头复测','focus','solid')+'</div>'):'<div class="empty"><h2>'+(scope==='later'?'暂时没有搁置的题目':scope==='small'?'小题都已移到「稍后背」':scope=='wrong'?'没有待回练的题目':scope=='done'?'还没有标记已掌握的题目':'未找到相关题目')+'</h2><p class="muted">'+(scope=='wrong'?'在讲义中点「再练」，下次集中复习。':'试试从全部考点选择。')+'</p>'+btn('scope:all','全部考点','read','solid')+'</div>';
+ let count=mode=='recall'&&group.length?pad(group.indexOf(active)+1)+'<small>/ '+group.length+'</small>':group.length+'<small>题</small>';
+ const kicker=scope==='small'?'已掌握自动收起 · 按原题号排列':scope==='big'?'四个专题 · 集中复习':scope=='all'?'8 组 · 按复习优先级排列':scope=='key'?'建议顺序　/　先练前五组':Number(scope)?'第 '+pad(scope)+' 章　/　'+sub:scope=='weak'?'第一批闭卷　/　4 处漏答':sub+'　/　安全系统工程';
+ const content=group.length?(mode=='recall'?stageInfo(active)+recall():(['all','key'].includes(scope)?'<details class="contents"><summary>分组目录</summary>'+routeBar()+btn('sync','复制进度链接')+'<small>　换设备打开，仅补充未标记的题，保留已有进度。链接含题号和状态，不含笔记。</small></details>':'')+group.map(entry).join('')+'<div class="below spread">'+btn('top','回到开头','left')+btn('restart','从头复测','focus','solid')+'</div>'):scope==='small'?emptySmall():'<div class="empty"><h2>'+(scope==='later'?'暂时没有搁置的题目':scope=='wrong'?'没有待回练的题目':scope=='done'?'还没有标记已掌握的题目':'未找到相关题目')+'</h2><p class="muted">'+(scope=='wrong'?'在讲义中点「再练」，下次集中复习。':'试试从全部考点选择。')+'</p>'+btn('scope:all','全部考点','read','solid')+'</div>';
  $('main').innerHTML=breadcrumb+'<div class="layout"><div class="sheet">'+head(heading,kicker,count)+choices()+content+'</div><aside id="rail" class="rightcol"></aside></div>';rail()
  }
  if(move){window.scrollTo(0,0);if(!['quiz','src','recall'].includes(mode)&&group.length&&group[0]!=active)scrollToCard(active)}
@@ -956,13 +960,14 @@ function jump(n){
  if(mode=='recall'){active=n;hinted=solution=false;render()}else{setActive(n);scrollToCard(n)}
 }
 function next(delta){if(group.length)jump(group[(group.indexOf(active)+delta+group.length)%group.length])}
-function change(k){if(k==='directory')mode='read';scope=k;active=(k==='small'?firstSmall():getSet(k)[0])||1;kw='';$('find').value='';if(['quiz','src'].includes(mode))mode='read';full=solution=hinted=false;render()}
+function change(k){if(k==='directory'||(scope==='small'&&!group.length))mode='read';scope=k;active=(k==='small'?firstSmall():getSet(k)[0])||1;kw='';$('find').value='';if(['quiz','src'].includes(mode))mode='read';full=solution=hinted=false;render()}
 function mark(n,v){
  let old=state[n],target=group[(group.indexOf(n)+1)%group.length],pos=$('q'+n)?.getBoundingClientRect().top;
  state[n]=old==v&&mode!='recall'?0:v;save();if($('groupStats'))$('groupStats').innerHTML=stats();
- if(scope=='wrong'||scope=='done'){
+ if(scope==='small'||scope=='wrong'||scope=='done'){
  const after=getSet(scope);if(!after.includes(n)){
  let anchor=$('q'+target)?.getBoundingClientRect().top;active=after.includes(target)?target:after[0]||1;solution=hinted=false;render(false);
+ if(scope==='small'&&after.length&&mode!=='recall'&&pos<80){scrollToCard(active);return}
  if(mode!='recall'&&after.length&&anchor!=null)window.scrollBy(0,($('q'+active)?.getBoundingClientRect().top??pos)-pos);else window.scrollTo(0,0);
  return
  }}
