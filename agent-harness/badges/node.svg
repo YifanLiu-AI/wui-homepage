@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="165" height="20" role="img" aria-label="Offline checks Node.js 24">
+  <title>Offline checks Node.js 24</title>
+  <rect width="165" height="20" rx="4" fill="#334155"/>
+  <path fill="#236044" d="M90 0h71q4 0 4 4v12q0 4-4 4h-71z"/>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11" fill="white" text-anchor="middle">
+    <text x="45" y="14">Offline checks</text>
+    <text x="127.5" y="14">Node.js 24</text>
+  </g>
+</svg>
