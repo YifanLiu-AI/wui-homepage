@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
+    <title>{{ site.title | escape }} | {{ site.affiliation | escape }}</title>
 
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
+    <meta name="description" content="{{ site.description | escape }}">
     {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
+    <meta name="keywords" content="{{ site.keywords | escape }}">
     {% endif %}
     {% if site.canonical %}
     <link rel="canonical" href="{{ site.canonical }}"/>
@@ -18,53 +18,45 @@
     <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
     <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
 
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
     {% if site.font == "Sans Serif" %}
     <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
     {% endif %}
     {% if site.auto_dark_mode %}
+    <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/publications.css">
     {% else %}
     <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
     <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
     {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/home.css?v=20260917-47' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css?v=48' | relative_url }}">
     {% comment %}
     <link rel="stylesheet" href="{{ '/assets/css/robot-companion.css?v=44' | relative_url }}">
     {% endcomment %}
 
   </head>
-  <body class="op-home">
+  <body class="op-home"{% if site.font == "Sans Serif" %} data-sans{% endif %}{% if site.auto_dark_mode %} data-auto-dark{% endif %}>
     {% comment %}
     <div class="robot-companion" aria-hidden="true"></div>
     {% endcomment %}
     <div class="wrapper">
       <div class="home-hero">
         <div class="hero-identity">
-          <h1>{{ site.title }}</h1>
+          <h1>{{ site.title | escape }}</h1>
+          {% if site.location %}<p class="location">{{ site.location | escape }}</p>{% endif %}
           <p>{{ site.bio | default: "Embodied intelligence & robotic learning." | escape }}</p>
         </div>
       </div>
-      <section class="homepage-content">
-
-
+      <main class="homepage-content">
       {{ content }}
-
-      <br>
 
       {% if site.enable_footnote %}
       <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
       {% endif %}
 
-      </section>
+      </main>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/page-interactions.js?v=45' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/page-interactions.js?v=46' | relative_url }}"></script>
     {% comment %}
     <script type="importmap">{"imports":{"three":"{{ '/assets/js/vendor/three/three.module.min.js' | relative_url }}"}}</script>
     <script type="module" src="{{ '/assets/js/robot-companion.js?v=55' | relative_url }}"></script>

@@ -17,7 +17,7 @@ canonical: https://wui.me/
 # If you don't need one of them, you may delete the corresponding line.
 google_scholar:
 cv_link:
-github_link: https://github.com/sudo-yf
+github_link: https://github.com/YifanLiu-AI
 linkedin:
 twitter:
 
@@ -37,7 +37,7 @@ auto_dark_mode: true
 
 # Font
 # You can use this option to choose between Serif or Sans Serif fonts.
-font: "Sans Serif"
+font: "Serif"
 
 # Google Analytics ID
 # Please remove this if you don't use Google Analytics

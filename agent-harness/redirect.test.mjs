@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import './page-checks.mjs';
 import { inspectBuild, inspectLayout, inspectSource } from './check-redirect.mjs';
 
 const source = readFileSync(new URL('../_layouts/redirect-home.html', import.meta.url), 'utf8');

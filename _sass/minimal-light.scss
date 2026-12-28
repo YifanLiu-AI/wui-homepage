@@ -309,14 +309,13 @@ a:hover small {
 }
 
 blockquote {
-  border-left:1px solid #e5e5e5;
   margin:0;
-  padding:0 0 0 20px;
+  padding:.5em 1em;
   font-style:italic;
 }
 
 code, pre {
-  font-family:Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
+  font-family:Menlo, Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
   color:#333;
 }
 
@@ -626,7 +625,6 @@ footer {
 }
 
 .news-list {
-  border-left: 2px solid #d9e2ec;
   display: grid;
   gap: 10px;
   margin-bottom: 28px;

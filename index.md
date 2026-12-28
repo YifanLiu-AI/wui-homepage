@@ -2,19 +2,19 @@
 layout: redirect-home
 ---
 
-<p class="section-label">About</p>
+<h2 class="section-label" id="about">About</h2>
 
 <div class="about-row">
   <div class="profile-sidebar">
-    {% if site.avatar %}<div class="profile-avatar"><img src="{{ site.avatar }}" alt="Portrait of {{ site.title }}" /></div>{% endif %}
+    {% if site.avatar %}<div class="profile-avatar"><img src="{{ site.avatar | escape }}" alt="Portrait of {{ site.title | escape }}" /></div>{% endif %}
     <div class="profile-contact" aria-label="Contact links">
-      <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:{{ site.email }}">gmail</a>
+      {% if site.github_link %}<a href="{{ site.github_link | escape }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if site.email %}<a href="mailto:{{ site.email | escape }}">Email</a>{% endif %}
     </div>
   </div>
   <div class="about-intro">
-    <p>Hi! I am <strong>{{ site.title }}</strong>, a research student at <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a>, working on <span class="keyword">embodied intelligence</span> and <span class="keyword">robotic learning</span>.</p>
-    <p>Feel free to reach out if you are interested in collaboration or potential opportunities.</p>
+    <p>I am <strong>{{ site.title | escape }}</strong>, {{ site.position | default: "Research Student" | escape }} at {% if site.affiliation_link %}<a href="{{ site.affiliation_link | escape }}">{{ site.affiliation | escape }}</a>{% else %}{{ site.affiliation | escape }}{% endif %}, working on <span class="keyword">embodied intelligence</span> and <span class="keyword">robotic learning</span>.</p>
+    <p>I welcome research collaborations and opportunities in robotics.</p>
   </div>
 </div>
 
@@ -23,7 +23,16 @@ layout: redirect-home
 <div class="news-box">
   <ul class="news-list">
     {% for item in site.data.news %}
-    <li><span class="news-date"><em>{{ item.date }}</em></span><span class="news-brand"><img src="{{ item.logo | relative_url }}" alt="{{ item.logo_name }}" width="72" height="28" loading="lazy" decoding="async"></span><span class="news-text"{% if item.title %} title="{{ item.title | escape }}"{% endif %}>{{ item.text }}</span></li>
+    {% assign logo = item.logo | default: "" | strip %}
+    <li>
+      <span class="news-date"><em>{{ item.date | escape }}</em></span>
+      {% if logo != "" %}
+      <span class="news-brand"><img src="{{ logo | relative_url | escape }}" alt="{{ item.logo_name | escape }}" width="72" height="28" loading="lazy" decoding="async"></span>
+      {% elsif item.logo_name %}
+      <span class="news-brand">{{ item.logo_name | escape }}</span>
+      {% endif %}
+      <span class="news-text"{% if item.title %} title="{{ item.title | escape }}"{% endif %}>{{ item.text }}</span>
+    </li>
     {% endfor %}
   </ul>
 </div>

@@ -5,7 +5,7 @@ const cursor = document.createElement('div');
 cursor.className = 'cursor-dot';
 cursor.setAttribute('aria-hidden', 'true');
 document.body.append(cursor);
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
 function hideCursor() {
   document.body.classList.remove('has-dot-cursor');
 }

@@ -1,7 +1,6 @@
 # WUI · 学术主页与命令行编辑器
 
-[![CLI 与主页构建](https://github.com/YifanLiu-AI/wui-homepage/actions/workflows/bookmarks.yml/badge.svg)](https://github.com/YifanLiu-AI/wui-homepage/actions/workflows/bookmarks.yml)
-[![Minimal Light 主题 CC0 1.0](agent-harness/badges/theme.svg)](LICENSE)
+[`CLI 与主页构建`](https://github.com/YifanLiu-AI/wui-homepage/actions/workflows/bookmarks.yml)  [`Minimal Light 主题 CC0 1.0`](LICENSE)
 
 用一个命令加入近况、更新实验室经历，或者修改个人介绍，再用 Jekyll 看整页效果。编辑器把内容写回原有 YAML 文件，每次修改都能查看历史、撤销和重做。
 

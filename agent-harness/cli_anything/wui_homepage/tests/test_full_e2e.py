@@ -176,7 +176,7 @@ def test_real_jekyll_build_backend(real_site, source_data):
     html = index.read_text(encoding="utf-8")
     assert "window.location.replace(" not in html
     text = _text(html)
-    for field in ("title", "bio", "affiliation"):
+    for field in ("title", "bio", "affiliation", "position", "location"):
         assert source_data["config"][field] in text
     for entry in source_data["experience"]:
         assert entry["role"] in text
@@ -195,6 +195,8 @@ def test_real_jekyll_build_backend(real_site, source_data):
 def test_real_jekyll_experience_without_logo_or_advisor_url(real_site):
     common = ["--project", str(real_site)]
     original = (real_site / "index.md").read_bytes()
+    _json([*common, "news", "add", "--date", "2027.02", "--text", "News with no artwork"])
+    _json([*common, "profile", "set", "--position", "Visitor", "--location", "North Campus"])
     lab = "Research & Design Lab"
     institution = "Test Institute <West>"
     advisor = "A. Example"
@@ -205,6 +207,11 @@ def test_real_jekyll_experience_without_logo_or_advisor_url(real_site):
     ])
     result = _json([*common, "site", "build"])
     html = Path(result["index"]).read_text(encoding="utf-8")
+    assert "Visitor" in _text(html)
+    assert "North Campus" in _text(html)
+    news = html.split('<ul class="news-list">', 1)[1].split("</ul>", 1)[0]
+    (plain,) = [row for row in news.split("</li>") if "News with no artwork" in row]
+    assert "<img " not in plain
     articles = html.split('<article class="experience-card">')[1:]
     cards = [part.split("</article>", 1)[0] for part in articles]
     (card,) = [part for part in cards if advisor in part]
