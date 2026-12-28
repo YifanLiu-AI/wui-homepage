@@ -2,12 +2,10 @@ import json
 import os
 import shutil
 import subprocess
+from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
-
-
-REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
 def _resolve_cli(name):
@@ -27,17 +25,20 @@ def _resolve_cli(name):
 CLI_BASE = _resolve_cli("cli-anything-wui-homepage")
 
 
-@pytest.fixture
-def real_site(tmp_path):
-    target = tmp_path / "homepage"
-    ignored = shutil.ignore_patterns(
-        ".git", ".wui-cli", "_site", "agent-harness", "vendor", "*.egg-info", "__pycache__"
-    )
-    shutil.copytree(REPO_ROOT, target, ignore=ignored)
-    os.symlink(REPO_ROOT / "vendor", target / "vendor", target_is_directory=True)
-    (target / ".bundle").mkdir(exist_ok=True)
-    shutil.copy2(REPO_ROOT / ".bundle/config", target / ".bundle/config")
-    return target
+class _PageText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.chunks = []
+
+    def handle_data(self, data):
+        self.chunks.append(data)
+
+
+def _text(fragment):
+    parser = _PageText()
+    parser.feed(fragment)
+    parser.close()
+    return " ".join("".join(parser.chunks).split())
 
 
 def _run(arguments, check=True):
@@ -57,10 +58,13 @@ def test_installed_help_from_arbitrary_directory(tmp_path, monkeypatch):
     assert "site" in result.stdout
 
 
-def test_json_project_info(real_site):
+def test_json_project_info(real_site, source_data):
     result = _json(["--project", str(real_site), "project", "info"])
-    assert result["canonical"] == "https://wui.me/"
-    assert result["counts"]["experience"] == 2
+    assert result["canonical"] == source_data["config"]["canonical"]
+    assert result["title"] == source_data["config"]["title"]
+    assert result["counts"] == {
+        name: len(source_data[name]) for name in ("experience", "news", "interests")
+    }
     assert result["backend"] == "bundle exec jekyll build"
 
 
@@ -82,7 +86,7 @@ def test_dry_run_profile_is_byte_stable(real_site):
     assert config.read_bytes() == before
 
 
-def test_experience_add_update_remove_workflow(real_site):
+def test_experience_add_update_remove_workflow(real_site, source_data):
     common = ["--project", str(real_site)]
     added = _json(
         [
@@ -103,47 +107,94 @@ def test_experience_add_update_remove_workflow(real_site):
             "Research Assistant (RA)",
         ]
     )
-    assert added["index"] == 3
-    updated = _json([*common, "experience", "update", "3", "--period", "2027.02 - Present"])
+    index = len(source_data["experience"]) + 1
+    assert added["index"] == index
+    updated = _json([*common, "experience", "update", str(index), "--period", "2027.02 - Present"])
     assert updated["experience"]["period"] == "2027.02 - Present"
-    removed = _json([*common, "experience", "remove", "3", "--yes"])
+    removed = _json([*common, "experience", "remove", str(index), "--yes"])
     assert removed["experience"]["lab"] == "TEST Lab"
     listed = _json([*common, "experience", "list"])
-    assert len(listed) == 2
+    assert listed == source_data["experience"]
 
 
 def test_news_history_undo_redo_workflow(real_site):
     common = ["--project", str(real_site)]
+    before = _json([*common, "news", "list"])
     _json([*common, "news", "add", "--date", "2026.08", "--text", "CLI released."])
-    assert _json([*common, "news", "list"])[0]["text"] == "CLI released."
+    after = _json([*common, "news", "list"])
+    assert after == [{"date": "2026.08", "text": "CLI released."}, *before]
     undone = _json([*common, "history", "undo"])
     assert undone["restored"] == "news add: 2026.08"
-    assert _json([*common, "news", "list"])[0]["date"] == "2026.07"
+    assert _json([*common, "news", "list"]) == before
     redone = _json([*common, "history", "redo"])
     assert redone["restored"] == "news add: 2026.08"
-    assert _json([*common, "news", "list"])[0]["date"] == "2026.08"
+    assert _json([*common, "news", "list"]) == after
 
 
-def test_real_jekyll_build_backend(real_site):
-    destination = real_site / "build-output"
-    result = _json(
-        ["--project", str(real_site), "site", "build", "--destination", str(destination)]
-    )
-    index = Path(result["index"])
+@pytest.mark.parametrize("options, layout", [([], "homepage"), (["--published"], "redirect-home")])
+def test_build_plan_is_read_only(real_site, options, layout):
+    destination = real_site.parent / "planned"
+    index = real_site / "index.md"
+    before = index.read_bytes()
+    result = _json([
+        "--project", str(real_site), "--dry-run", "site", "build",
+        *options, "--destination", str(destination),
+    ])
+    assert result["layout"] == layout
+    assert result["dry_run"] is True
+    assert not destination.exists()
+    assert index.read_bytes() == before
+
+
+def test_real_jekyll_build_backend(real_site, source_data):
+    destination = real_site.parent / "academic"
+    original = (real_site / "index.md").read_bytes()
+    result = _json(["--project", str(real_site), "site", "build", "--destination", str(destination)])
+    assert (real_site / "index.md").read_bytes() == original
     assert result["backend"] == "jekyll"
-    assert result["index_size"] > 1000
-    assert index.is_file()
+    assert result["layout"] == "homepage"
+    index = Path(result["index"])
+    assert index == destination / "index.html"
+    assert result["index_size"] == index.stat().st_size > 1000
     html = index.read_text(encoding="utf-8")
-    assert "Research Assistant (RA)" in html
-    assert "Joined RAPID Lab at SLAI." in html
-    print(f"\n  HTML: {index} ({index.stat().st_size:,} bytes)")
+    assert "window.location.replace(" not in html
+    text = _text(html)
+    for field in ("title", "bio", "affiliation"):
+        assert source_data["config"][field] in text
+    for entry in source_data["experience"]:
+        assert entry["role"] in text
+    for entry in source_data["news"]:
+        # Inline emphasis can wrap a lab name, a title or the role itself.
+        assert _text(entry["text"]) in text
+    for entry in source_data["interests"]:
+        assert entry["topic"] in text
+
+
+def test_real_jekyll_published_redirect(real_site):
+    before = (real_site / "index.md").read_bytes()
+    result = _json(["--project", str(real_site), "site", "build", "--published"])
+    assert (real_site / "index.md").read_bytes() == before
+    assert result["layout"] == "redirect-home"
+    assert "--plugins" not in result["command"]
+    index = Path(result["index"])
+    assert index == real_site / "_site/index.html"
+    html = index.read_text(encoding="utf-8")
+    target = "https://yifanliu-ai.github.io/"
+    assert f'rel="canonical" href="{target}"' in html
+    assert f'http-equiv="refresh" content="0;url={target}"' in html
+    assert f'<a href="{target}">yifanliu-ai.github.io</a>' in html
+    assert f'window.location.replace("{target}" + window.location.search + window.location.hash)' in html
+    assert "homepage-content" not in html
 
 
 def test_profile_mutation_round_trip_through_jekyll(real_site):
     common = ["--project", str(real_site)]
-    _json([*common, "profile", "set", "--bio", "CLI-managed academic homepage."])
-    destination = real_site / "profile-build"
+    before = (real_site / "index.md").read_bytes()
+    bio = "Research & teaching <local preview>."
+    _json([*common, "profile", "set", "--bio", bio])
+    destination = real_site.parent / "profile-build"
     result = _json([*common, "site", "build", "--destination", str(destination)])
     html = Path(result["index"]).read_text(encoding="utf-8")
-    assert "CLI-managed academic homepage." in html
-    assert "Shenzhen Loop Area Institute" in html
+    assert "Research &amp; teaching &lt;local preview&gt;." in html
+    assert bio in _text(html)
+    assert (real_site / "index.md").read_bytes() == before

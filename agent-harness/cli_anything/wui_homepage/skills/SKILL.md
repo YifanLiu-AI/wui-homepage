@@ -8,19 +8,22 @@ description: Edit, inspect, undo, and build the wui.me Jekyll academic homepage 
 Use `cli-anything-wui-homepage` whenever an agent or user needs to inspect or
 edit the `wui.me` academic homepage. It edits the site's native YAML sources,
 records exact undo/redo snapshots, and invokes the real Jekyll backend.
+The public root redirects to https://yifanliu-ai.github.io/. Use this project
+for the original academic homepage. Confirm the target repository before
+editing a different site.
 
 ## Prerequisites
 
 - Python 3.10+
-- Ruby, Bundler, and the repository's Jekyll dependencies
+- For HTML builds only, Ruby, Bundler and the gems installed with `bundle install`
 - A homepage repository containing `_config.yml`, `index.md`, `Gemfile`, and the
   structured `_data/experience.yml`, `_data/news.yml`, and
   `_data/interests.yml` files
 
-Install the editable harness with either a virtual environment or pipx:
+Install the CLI in a virtual environment from the repository root.
 
 ```bash
-pipx install --editable /absolute/path/to/homepage/agent-harness
+python -m pip install ./agent-harness
 ```
 
 ## Global Syntax
@@ -44,7 +47,7 @@ ambiguous or needs review.
 | `experience` | `list`, `add`, `update`, `remove` | Manage laboratory and research appointments |
 | `news` | `list`, `add`, `update`, `remove` | Manage dated homepage updates |
 | `interest` | `list`, `add`, `update`, `remove` | Manage research-interest topic/detail pairs |
-| `site` | `status`, `build` | Validate source state or run the real Jekyll build |
+| `site` | `status`, `build` | Check the workspace, build the academic page, or pass `--published` for the redirect |
 | `history` | `list`, `undo`, `redo` | Inspect or restore persisted file snapshots |
 | `repl` | | Enter the interactive editor; also the default with no command |
 
@@ -93,16 +96,22 @@ cli-anything-wui-homepage --project /path/to/homepage --json history redo
 3. Parse stdout as JSON only when `--json` is present.
 4. Treat a nonzero exit code as failure and read stderr before retrying.
 5. Use `--dry-run` when content or the target index is uncertain.
-6. Run `site build --json` after a group of edits and verify `index_size` is
-   nonzero.
+6. Run `--json site build` after editing and verify `layout` is `homepage`.
+   Check the modified content in the file returned as `index`.
 7. Do not claim deployment from `site build`; it validates local Jekyll output
    and does not push Git or GitHub Pages.
 
-## Preview Support
+## Preview and public builds
 
-This harness does not publish CLI-Anything preview bundles. `site build` is the
-truthful producer for real Jekyll HTML. Browser screenshots and live deployment
-checks are separate repository quality gates.
+Use `--json --dry-run site build` for a read-only plan. The default build uses
+a bundled Jekyll plugin to select the academic layout in memory. Keep the
+`redirect-home` front matter in `index.md` unchanged.
+
+Use `--json site build --published` to check the public redirect. It should
+return `layout: redirect-home`. Use `node agent-harness/check-redirect.mjs --built`
+from the project root to verify the public page under `_site/`. Both modes use
+this destination by default. Choose separate output folders with
+`--destination` to keep both builds.
 
 ## Version
 

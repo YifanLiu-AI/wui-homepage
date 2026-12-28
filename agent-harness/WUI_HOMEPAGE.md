@@ -3,7 +3,7 @@
 ## Target
 
 - Source: the repository containing this `agent-harness` directory
-- Application: Jekyll academic homepage deployed at `https://wui.me`
+- Application: Jekyll academic homepage editor with a public redirect at `https://wui.me`
 - Native content: YAML data, Jekyll configuration, Markdown, Liquid, HTML, and CSS
 - Real backend: `bundle exec jekyll build`
 
@@ -19,8 +19,7 @@ is stored in these structured files:
 - `_data/interests.yml`: research-interest topic/detail pairs
 
 The CLI edits YAML through `ruamel.yaml` so comments and ordering are preserved.
-It never renders HTML itself. Site builds are delegated to the repository's real
-Jekyll/Bundler backend and verified by reading the generated `_site/index.html`.
+Site builds run through Jekyll and Bundler. The CLI reads the generated `index.html` to verify the selected layout.
 
 ## Command Map
 
@@ -48,21 +47,20 @@ file lock. Undo and redo restore those snapshots atomically.
 - `--dry-run` returns the proposed result without changing source or history.
 - Destructive list removals require `--yes`.
 
-## Backend Contract
+## Backend contract
 
-`site build` requires Ruby, Bundler, and the repository's Jekyll dependencies.
-It invokes:
+Both modes use `bundle exec jekyll build --source PROJECT --destination DESTINATION`.
+The default destination is `_site/`. A dedicated directory is important because
+Jekyll cleans its destination.
 
-```bash
-bundle exec jekyll build --source PROJECT --destination DESTINATION
-```
+- `site build` loads the [packaged plugin](cli_anything/wui_homepage/utils/preview/homepage.rb)
+  during the local build. The post-read hook changes the root page layout in
+  memory and renders the academic profile, news, experience and interests.
+- `site build --published` omits the preview plugin. The original root layout
+  generates the public redirect with a canonical URL, script, refresh and
+  clickable fallback.
 
-A build is successful only when the subprocess exits with zero, the generated
-`index.html` exists, has nonzero size, and contains the expected Experience,
-News, and Research Interests sections.
-
-## Preview Scope
-
-The first version does not publish CLI-Anything preview bundles. The truthful
-inspection surface is the real Jekyll build output returned by `site build`.
-Visual browser validation remains a separate deployment quality gate.
+The CLI checks the command status and generated HTML, reports the selected
+layout and file path, and leaves `index.md` unchanged. See the
+[CLI guide](cli_anything/wui_homepage/README.md) for both workflows and the
+[test plan](cli_anything/wui_homepage/tests/TEST.md) for independent checks.

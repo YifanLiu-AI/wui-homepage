@@ -47,7 +47,7 @@
       <div class="home-hero">
         <div class="hero-identity">
           <h1>{{ site.title }}</h1>
-          <p>Embodied intelligence &amp; robotic learning.</p>
+          <p>{{ site.bio | default: "Embodied intelligence & robotic learning." | escape }}</p>
         </div>
       </div>
       <section class="homepage-content">

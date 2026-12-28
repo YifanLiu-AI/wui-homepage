@@ -17,7 +17,7 @@ setup(
         ],
     },
     package_data={
-        "cli_anything.wui_homepage": ["skills/*.md"],
+        "cli_anything.wui_homepage": ["skills/*.md", "utils/preview/*.rb"],
     },
     python_requires=">=3.10",
 )

@@ -1,135 +1,45 @@
-# WUI Homepage CLI Test Plan
+# Reproduce the homepage checks
 
-## Test Inventory Plan
+Run the commands from a complete checkout. The tests edit copies of the current YAML, never the author's profile. Counts, dates and rendered news come from the same source files that Jekyll reads.
 
-- `test_core.py`: 18 unit tests planned
-- `test_full_e2e.py`: 7 end-to-end and installed-command tests planned
-- Total planned: 25 tests
+## Editor and build planning
 
-## Unit Test Plan
-
-### `core.project`
-
-- Resolve a valid homepage repository from an explicit path.
-- Reject a directory without required Jekyll files.
-- Return accurate project metadata and content counts.
-- Expected: 3 tests.
-
-### `core.content`
-
-- Read profile fields from `_config.yml`.
-- Update allowed profile fields while preserving unrelated configuration.
-- Reject unknown profile fields.
-- Add, update, and remove experience entries.
-- Reject an out-of-range experience index.
-- Add, update, and remove news entries.
-- Add, update, and remove interest entries.
-- Verify dry-run returns proposed data without writing.
-- Expected: 11 tests.
-
-### `core.session`
-
-- Save and reload locked history state.
-- Undo restores the exact previous file content.
-- Redo restores the exact subsequent file content.
-- Reject undo when history is empty.
-- Expected: 4 tests.
-
-## E2E Test Plan
-
-- Invoke the installed CLI help command from a directory outside the repository.
-- Inspect project info through `--json` and validate the response schema.
-- Run a full experience add/update/remove workflow against a real copied site.
-- Verify `--dry-run` leaves the real YAML file byte-for-byte unchanged.
-- Undo and redo a real news mutation through subprocess commands.
-- Invoke the real Jekyll backend and validate generated HTML content.
-- Run a full profile mutation followed by a real Jekyll build.
-
-## Realistic Workflow Scenarios
-
-### Add a research appointment
-
-- Simulates: adding a future lab role to the academic CV.
-- Operations: inspect experiences, add an entry, update its period, build site.
-- Verified: YAML fields, CLI JSON, generated HTML, and build artifact size.
-
-### Correct a homepage announcement
-
-- Simulates: adding news, noticing an error, undoing, then redoing the change.
-- Operations: news add, history list, undo, redo.
-- Verified: exact file content at every history position.
-
-### Safely revise profile copy
-
-- Simulates: previewing a profile edit before committing it.
-- Operations: profile set with `--dry-run`, real profile set, Jekyll build.
-- Verified: no dry-run write, persisted YAML, and rendered HTML content.
-
-## Backend Requirements
-
-- Python 3.10+
-- Installed `cli-anything-wui-homepage` command
-- Ruby Bundler and Jekyll dependencies available to the target repository
-
-## Test Results
-
-Command:
+Use Python 3.10+ in an activated virtual environment. The installed-command tests launch the executable from the environment's `PATH`.
 
 ```bash
-CLI_ANYTHING_FORCE_INSTALLED=1 \
-agent-harness/.venv/bin/python -m pytest \
-  agent-harness/cli_anything/wui_homepage/tests -v -s --tb=no
+python -m pip install ./agent-harness pytest
+CLI_ANYTHING_FORCE_INSTALLED=1 python -m pytest -q agent-harness/cli_anything/wui_homepage/tests -k "not jekyll"
 ```
 
-Result:
+- [Core tests](test_core.py) check project resolution, editing, file preservation and history.
+- [Build checks](test_build.py) check the arguments passed to Bundler and the layout validator against local fixtures. They also check that a build cannot clean the project root or its source folders.
+- [CLI tests](test_full_e2e.py) exercise help, structured output, changes to copied files, read-only build plans, undo and redo.
 
-```text
-[_resolve_cli] Using installed command: /Users/a123/.local/bin/cli-anything-wui-homepage
-collected 25 items
+## Full suite with Jekyll
 
-test_core.py::test_resolve_explicit_project PASSED
-test_core.py::test_resolve_project_from_child PASSED
-test_core.py::test_reject_invalid_project PASSED
-test_core.py::test_project_info_counts PASSED
-test_core.py::test_show_profile PASSED
-test_core.py::test_update_profile_preserves_comments_and_unrelated_values PASSED
-test_core.py::test_update_profile_rejects_unknown_field PASSED
-test_core.py::test_add_experience PASSED
-test_core.py::test_update_experience PASSED
-test_core.py::test_remove_experience PASSED
-test_core.py::test_experience_index_validation PASSED
-test_core.py::test_news_add_update_remove_workflow PASSED
-test_core.py::test_interest_add_update_remove_workflow PASSED
-test_core.py::test_dry_run_does_not_write_or_create_history PASSED
-test_core.py::test_session_state_is_saved_and_reloaded PASSED
-test_core.py::test_undo_restores_exact_previous_file PASSED
-test_core.py::test_redo_restores_exact_subsequent_file PASSED
-test_core.py::test_empty_undo_and_new_change_truncates_redo PASSED
-test_full_e2e.py::test_installed_help_from_arbitrary_directory PASSED
-test_full_e2e.py::test_json_project_info PASSED
-test_full_e2e.py::test_dry_run_profile_is_byte_stable PASSED
-test_full_e2e.py::test_experience_add_update_remove_workflow PASSED
-test_full_e2e.py::test_news_history_undo_redo_workflow PASSED
-test_full_e2e.py::test_real_jekyll_build_backend PASSED
-test_full_e2e.py::test_profile_mutation_round_trip_through_jekyll PASSED
+Use Ruby 3.1, Bundler 2.5.23 and the repository's Gemfile to match the [CI job](../../../../.github/workflows/bookmarks.yml). The first install downloads dependencies.
 
-============================= 25 passed in 10.18s ==============================
+```bash
+bundle config set --local path vendor/bundle
+bundle install
+CLI_ANYTHING_FORCE_INSTALLED=1 python -m pytest -q agent-harness/cli_anything/wui_homepage/tests
 ```
 
-## Summary Statistics
+The three Jekyll tests render the academic page, render a changed biography and render the public redirect. The academic checks compare visible news text after stripping inline emphasis and check the profile, experience and research interests. The public check verifies the canonical URL, immediate refresh, script and fallback link. Every build must preserve the original `index.md`.
 
-- Total: 25
-- Passed: 25
-- Failed: 0
-- Pass rate: 100%
-- Recorded full-suite time: 10.18 seconds
+The test site contains the source configuration, data, layouts, includes and Sass. It reuses `Gemfile.lock`, `vendor/` and `.bundle/config` only when those exist in the checkout.
 
-## Coverage Notes
+## Check the whole repository
 
-- The suite covers structured edits, dry-run behavior, history locking,
-  undo/redo, installed-command subprocess execution, and real Jekyll builds.
-- Generated HTML content and nonzero artifact size are verified.
-- Interactive terminal keystrokes in the REPL are not automated; the same Click
-  commands used by the REPL are covered through installed-command tests.
-- Browser screenshots and GitHub Pages deployment are outside the harness test
-  suite and remain repository delivery checks.
+These commands build both layouts and use Node.js 24 for the bookmark and animation tests. Use a fresh directory for the academic preview and the default `_site` for the published layout.
+
+```bash
+preview="$(mktemp -d)"
+cli-anything-wui-homepage --json site build --destination "$preview"
+cli-anything-wui-homepage --json site build --published
+node agent-harness/check-redirect.mjs --built
+node --test agent-harness/redirect.test.mjs agent-harness/letter-retry.test.mjs
+git diff --exit-code -- index.md _config.yml _data _layouts/redirect-home.html CNAME
+```
+
+The final comparison assumes those tracked files were clean at the start. These checks run locally or in CI without deploying or probing the live domain.

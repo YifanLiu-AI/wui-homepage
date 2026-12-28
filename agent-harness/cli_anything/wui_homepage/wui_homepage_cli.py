@@ -346,16 +346,22 @@ def site_status(ctx: click.Context) -> None:
 
 
 @site.command("build")
+@click.option("--published", is_flag=True, help="Build the public redirect instead of the academic homepage.")
 @click.option("--destination", type=click.Path(path_type=Path, file_okay=False))
 @click.pass_context
 @guarded
-def site_build(ctx: click.Context, destination: Path | None) -> None:
-    """Build with the repository's real Jekyll backend and verify HTML."""
+def site_build(ctx: click.Context, destination: Path | None, published: bool) -> None:
+    """Build and verify the local academic homepage or the published redirect."""
+    root = _root(ctx)
     if ctx.obj["dry_run"]:
-        data = {"dry_run": True, "project": str(_root(ctx)), "destination": str(destination) if destination else None}
-        _emit(ctx, data, "Would run the Jekyll build")
+        data = {
+            "dry_run": True, "project": str(root),
+            "destination": str(jekyll_backend.build_directory(root, destination)),
+            "layout": "redirect-home" if published else "homepage",
+        }
+        _emit(ctx, data, f"Would build {data['layout']} in {data['destination']}")
         return
-    data = jekyll_backend.build_site(_root(ctx), destination)
+    data = jekyll_backend.build_site(root, destination, published=published)
     _emit(
         ctx,
         data,
