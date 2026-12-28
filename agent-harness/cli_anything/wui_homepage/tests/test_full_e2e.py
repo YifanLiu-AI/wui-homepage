@@ -42,7 +42,13 @@ def _text(fragment):
 
 
 def _run(arguments, check=True):
-    return subprocess.run(CLI_BASE + arguments, text=True, capture_output=True, check=check)
+    result = subprocess.run(CLI_BASE + arguments, text=True, capture_output=True)
+    if check and result.returncode:
+        raise AssertionError(
+            f"Editor exited with {result.returncode} for {arguments!r}\n"
+            f"stdout: {result.stdout}\nstderr: {result.stderr}"
+        )
+    return result
 
 
 def _json(arguments):

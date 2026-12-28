@@ -52,6 +52,7 @@ jobs:
       - name: Exercise the installed editor and both Jekyll layouts
         run: CLI_ANYTHING_FORCE_INSTALLED=1 python -m pytest -q agent-harness/cli_anything/wui_homepage/tests
       - name: Build the academic homepage and check the public redirect
+        if: success() || failure()
         run: |
           cli-anything-wui-homepage --json site build --destination "$RUNNER_TEMP/academic"
           grep -q 'class="homepage-content"' "$RUNNER_TEMP/academic/index.html"
