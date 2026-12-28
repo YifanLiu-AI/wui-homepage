@@ -1,15 +1,19 @@
 <div class="experience-container">
   {% for item in site.data.experience %}
+  {% assign logo = item.logo | default: "" | strip %}
+  {% assign advisor_url = item.advisor_url | default: "" | strip %}
   <article class="experience-card">
     <div class="experience-heading">
-    {% if item.logo %}
-    <img src="{{ item.logo | relative_url }}" alt="{{ item.institution_name }} logo" width="154" height="48" loading="lazy" decoding="async" class="experience-logo{% if item.logo_variant %} experience-logo--{{ item.logo_variant }}{% endif %}">
+    {% if logo != "" %}
+    <img src="{{ logo | relative_url }}" alt="{{ item.institution_name | escape }} logo" width="154" height="48" loading="lazy" decoding="async" class="experience-logo{% if item.logo_variant %} experience-logo--{{ item.logo_variant }}{% endif %}">
+    {% else %}
+    <strong>{{ item.institution_name | default: item.institution | escape }}{% if item.lab and item.lab != "" %} · {{ item.lab | escape }}{% endif %}</strong>
     {% endif %}
     </div>
     <div class="experience-info">
       <div class="experience-details">
         <p class="experience-role">{{ item.role }}</p>
-        <p class="experience-advisor">{{ item.relationship }}: <a href="{{ item.advisor_url }}" target="_blank" rel="noopener">{{ item.advisor }}</a></p>
+        <p class="experience-advisor">{{ item.relationship }}: {% if advisor_url != "" %}<a href="{{ advisor_url | escape }}" target="_blank" rel="noopener">{{ item.advisor | escape }}</a>{% else %}{{ item.advisor | escape }}{% endif %}</p>
         {% if item.summary %}
         <p class="experience-summary">{{ item.summary }}</p>
         {% endif %}

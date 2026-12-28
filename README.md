@@ -45,11 +45,15 @@ cli-anything-wui-homepage history undo
 
 需要恢复时运行 `cli-anything-wui-homepage history redo`。编辑器在 `.wui-cli/session.json` 记录文件快照。列表编号从 1 开始，移除条目需要 `--yes`。连续编辑可以运行 `cli-anything-wui-homepage repl`。
 
-从别的目录调用时，用 `--project` 指定仓库。自动化脚本可以读取 JSON。
+从别的目录调用时，用 `--project` 指定仓库的绝对路径。下面的例子从仓库根目录开始，先记下路径，再到上一级目录查看经历、预演一次简介修改。括号里的命令结束后，终端仍在仓库根目录。
 
 ```bash
-cli-anything-wui-homepage --project "$PWD" --json experience list
-cli-anything-wui-homepage --project "$PWD" --json --dry-run profile set --bio "Research in robotics."
+homepage="$PWD"
+(
+  cd .. || exit 1
+  cli-anything-wui-homepage --project "$homepage" --json experience list
+  cli-anything-wui-homepage --project "$homepage" --json --dry-run profile set --bio "Research in robotics."
+)
 ```
 
 ## 在本地看完整学术主页
@@ -64,7 +68,9 @@ cli-anything-wui-homepage site build
 python -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
-修改内容后重新构建，再刷新页面。只想查看生成文件，可以直接检查 `_site/index.html`。默认构建通过[本地预览插件](agent-harness/cli_anything/wui_homepage/utils/preview/homepage.rb)在 Jekyll 读取页面后切换到[学术布局](_layouts/homepage.html)，保留 [index.md](index.md) 原文。
+修改内容后重新构建，再刷新页面。新增经历时，省略 `--logo` 会显示机构和实验室名称，省略 `--advisor-url` 会直接显示导师姓名。
+
+只想查看生成文件，可以直接检查 `_site/index.html`。默认构建通过[本地预览插件](agent-harness/cli_anything/wui_homepage/utils/preview/homepage.rb)在 Jekyll 读取页面后切换到[学术布局](_layouts/homepage.html)，保留 [index.md](index.md) 原文。
 
 ## 检查公开入口
 

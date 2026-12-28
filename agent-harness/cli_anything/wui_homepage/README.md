@@ -40,6 +40,8 @@ cli-anything-wui-homepage --dry-run interest add --topic "Planning" --detail "Mo
 
 Use `experience add --help` to see all required fields for an appointment. The `experience`, `news` and `interest` groups each support `list`, `add`, `update` and `remove`. Indices start at 1. News is prepended. Experiences and interests are appended. Removing an entry requires an explicit `--yes`.
 
+Without `--logo`, the academic preview shows the institution and lab names in the heading. Without `--advisor-url`, the advisor's name appears as plain text.
+
 ## History and interactive editing
 
 ```bash

@@ -13,7 +13,7 @@ CLI_ANYTHING_FORCE_INSTALLED=1 python -m pytest -q agent-harness/cli_anything/wu
 
 - [Core tests](test_core.py) check project resolution, editing, file preservation and history.
 - [Build checks](test_build.py) check the arguments passed to Bundler and the layout validator against local fixtures. They also check that a build cannot clean the project root or its source folders.
-- [CLI tests](test_full_e2e.py) exercise help, structured output, changes to copied files, read-only build plans, undo and redo.
+- [CLI tests](test_full_e2e.py) exercise help, structured output, editing from outside the checkout with `--project`, read-only build plans, undo and redo.
 
 ## Full suite with Jekyll
 
@@ -25,7 +25,7 @@ bundle install
 CLI_ANYTHING_FORCE_INSTALLED=1 python -m pytest -q agent-harness/cli_anything/wui_homepage/tests
 ```
 
-The three Jekyll tests render the academic page, render a changed biography and render the public redirect. The academic checks compare visible news text after stripping inline emphasis and check the profile, experience and research interests. The public check verifies the canonical URL, immediate refresh, script and fallback link. Every build must preserve the original `index.md`.
+The Jekyll tests render the academic page, a changed biography, a new appointment and the public redirect. The academic checks compare visible news text after stripping inline emphasis and check the profile, experience and research interests. They verify existing logos and advisor links, then check that an appointment with only required fields shows the institution, lab and advisor without an empty link. The public check verifies the canonical URL, immediate refresh, script and fallback link. Every build must preserve the original `index.md`.
 
 The test site contains the source configuration, data, layouts, includes and Sass. It reuses `Gemfile.lock`, `vendor/` and `.bundle/config` only when those exist in the checkout.
 

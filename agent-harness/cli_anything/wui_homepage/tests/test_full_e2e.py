@@ -2,6 +2,7 @@ import json
 import os
 import shutil
 import subprocess
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -72,6 +73,16 @@ def test_json_project_info(real_site, source_data):
         name: len(source_data[name]) for name in ("experience", "news", "interests")
     }
     assert result["backend"] == "bundle exec jekyll build"
+
+
+def test_explicit_project_from_parent_directory(real_site, source_data, monkeypatch):
+    # The README saves the checkout's absolute path before changing directories.
+    common = ["--project", str(real_site)]
+    monkeypatch.chdir(real_site.parent)
+    assert _json([*common, "experience", "list"]) == source_data["experience"]
+    result = _json([*common, "--dry-run", "profile", "set", "--bio", "Research in robotics."])
+    assert result["dry_run"] is True
+    assert not (real_site.parent / ".wui-cli").exists()
 
 
 def test_dry_run_profile_is_byte_stable(real_site):
@@ -169,11 +180,42 @@ def test_real_jekyll_build_backend(real_site, source_data):
         assert source_data["config"][field] in text
     for entry in source_data["experience"]:
         assert entry["role"] in text
+        if entry.get("logo"):
+            assert f'src="{entry["logo"]}"' in html
+            assert 'class="experience-logo' in html
+        if entry.get("advisor_url"):
+            assert f'href="{escape(entry["advisor_url"])}"' in html
     for entry in source_data["news"]:
         # Inline emphasis can wrap a lab name, a title or the role itself.
         assert _text(entry["text"]) in text
     for entry in source_data["interests"]:
         assert entry["topic"] in text
+
+
+def test_real_jekyll_experience_without_logo_or_advisor_url(real_site):
+    common = ["--project", str(real_site)]
+    original = (real_site / "index.md").read_bytes()
+    lab = "Research & Design Lab"
+    institution = "Test Institute <West>"
+    advisor = "A. Example"
+    _json([
+        *common, "experience", "add", "--lab", lab,
+        "--institution", "TEST", "--institution-name", institution,
+        "--period", "2027.01 - Present", "--advisor", advisor, "--role", "Visiting student",
+    ])
+    result = _json([*common, "site", "build"])
+    html = Path(result["index"]).read_text(encoding="utf-8")
+    articles = html.split('<article class="experience-card">')[1:]
+    cards = [part.split("</article>", 1)[0] for part in articles]
+    (card,) = [part for part in cards if advisor in part]
+    visible = _text(card)
+    assert f"{institution} · {lab}" in visible
+    assert f"Supervisor: {advisor}" in visible
+    assert "Visiting student" in visible
+    assert "2027.01 - Present" in visible
+    assert "<img " not in card
+    assert "<a " not in card
+    assert (real_site / "index.md").read_bytes() == original
 
 
 def test_real_jekyll_published_redirect(real_site):
